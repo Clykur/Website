@@ -198,11 +198,11 @@ export function HeroVisual() {
 
   const logoMark = (
     <Image
-      src="/Clykur Logo.svg"
+      src="/ClykurLogo.png"
       alt="Clykur logo"
-      width={44}
-      height={44}
-      className="h-10 w-10 object-contain md:h-11 md:w-11"
+      width={1192}
+      height={392}
+      className="h-7 w-auto object-contain md:h-9"
       priority
       unoptimized
     />

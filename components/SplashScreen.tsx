@@ -123,11 +123,13 @@ function SplashScreenDevInner() {
     >
       <div className="absolute inset-0 flex min-h-0 flex-col">
         <div className="flex min-h-0 flex-1 items-center justify-center overflow-hidden px-4 py-6 sm:p-8">
-          {/* eslint-disable-next-line @next/next/no-img-element -- dev splash SVG */}
+          {/* eslint-disable-next-line @next/next/no-img-element -- dev splash PNG */}
           <img
-            src="/Clykur Logo.svg"
+            src="/ClykurLogo.png"
             alt=""
-            className="h-auto max-h-full w-[88vw] max-w-[88vw] object-contain"
+            width={1192}
+            height={392}
+            className="h-auto max-h-[50vh] w-auto max-w-[min(86vw,680px)] object-contain"
           />
         </div>
 

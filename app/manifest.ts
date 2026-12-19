@@ -14,7 +14,7 @@ export default function manifest(): MetadataRoute.Manifest {
     icons: [
       {
         src: "/ClykurLogo.webp",
-        sizes: "512x512",
+        sizes: "512x168",
         type: "image/webp",
         purpose: "any",
       },
