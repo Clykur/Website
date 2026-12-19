@@ -357,7 +357,7 @@ export function Navigation() {
               alt="Clykur"
               width={1192}
               height={392}
-              className="h-9 w-auto object-contain sm:h-10 md:h-11 lg:h-12"
+              className="h-9 w-auto object-contain sm:h-10 md:h-9 lg:h-11 xl:h-12"
               priority
               unoptimized
             />
