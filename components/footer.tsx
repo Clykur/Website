@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { primaryGradientCtaClassName } from "@/lib/cta-styles";
 import { FOOTER_LINKS } from "@/lib/site-navigation";
@@ -53,11 +54,20 @@ export function Footer() {
 
         <div className="grid grid-cols-1 gap-12 sm:gap-14 md:grid-cols-2 md:gap-x-12 lg:grid-cols-12 lg:gap-x-8">
           <div className="flex flex-col gap-6 md:col-span-1 lg:col-span-3">
-            <div className="border-l-2 border-[#ff3b1f]/25 pl-5">
-              <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-foreground/45">
-                Clykur
-              </p>
-            </div>
+            <Link
+              href="/"
+              className="flex w-fit shrink-0 items-center"
+              aria-label="Clykur home"
+            >
+              <Image
+                src="/ClykurLogo.png"
+                alt="Clykur"
+                width={1192}
+                height={392}
+                className="h-9 w-auto object-contain sm:h-10 md:h-9 lg:h-11 xl:h-12"
+                unoptimized
+              />
+            </Link>
             <p className="text-[14px] leading-[1.75] text-foreground/70">
               Product engineering and software delivery for teams that need
               execution done right. Building AI-native digital products that
