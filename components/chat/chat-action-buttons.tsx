@@ -39,7 +39,7 @@ export function ChatActionButtons({
               className={cn(
                 "inline-flex min-h-[36px] items-center rounded-xl px-3.5 py-1.5 text-[12px] font-semibold tracking-[-0.01em] transition-transform hover:-translate-y-0.5",
                 action.variant === "primary"
-                  ? "bg-[#ff3b1f] text-white shadow-sm hover:bg-[#e6351c]"
+                  ? "bg-brand text-white shadow-sm hover:bg-[#e6351c]"
                   : "border border-foreground/[0.1] bg-white/80 text-foreground/85 hover:border-foreground/[0.16]",
               )}
             >
@@ -51,7 +51,7 @@ export function ChatActionButtons({
 
       {hasPages ? (
         <div>
-          <p className="mb-1.5 font-mono text-[9px] font-semibold uppercase tracking-[0.14em] text-foreground/38">
+          <p className="mb-1.5 font-mono text-[9px] font-semibold uppercase tracking-[0.14em] text-foreground/[0.38]">
             Related pages
           </p>
           <ul className="flex flex-col gap-1">
@@ -59,7 +59,7 @@ export function ChatActionButtons({
               <li key={page.href}>
                 <Link
                   href={page.href}
-                  className="text-[12px] font-medium text-[#ff3b1f] underline-offset-2 hover:underline"
+                  className="text-[12px] font-medium text-brand underline-offset-2 hover:underline"
                 >
                   {page.label}
                 </Link>
@@ -71,7 +71,7 @@ export function ChatActionButtons({
 
       {hasFollowUps ? (
         <div>
-          <p className="mb-1.5 font-mono text-[9px] font-semibold uppercase tracking-[0.14em] text-foreground/38">
+          <p className="mb-1.5 font-mono text-[9px] font-semibold uppercase tracking-[0.14em] text-foreground/[0.38]">
             Suggested follow-ups
           </p>
           <div className="flex flex-wrap gap-1.5">
@@ -80,7 +80,7 @@ export function ChatActionButtons({
                 key={q}
                 type="button"
                 onClick={() => onQuickReply!(q)}
-                className="rounded-full border border-foreground/[0.1] bg-white/60 px-3 py-1 text-[11px] font-medium text-foreground/70 transition-colors hover:border-[#ff3b1f]/30 hover:text-[#ff3b1f]"
+                className="rounded-full border border-foreground/[0.1] bg-white/60 px-3 py-1 text-[11px] font-medium text-foreground/70 transition-colors hover:border-brand/30 hover:text-brand"
               >
                 {q}
               </button>

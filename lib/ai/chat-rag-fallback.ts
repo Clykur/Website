@@ -11,7 +11,7 @@ export function getLlmUnavailableReply(): {
 
 • [Services](/services)
 • [Process](/process)
-• [About Clykur](/about)
+• [About CLYKUR](/about)
 • [Contact](/contact)`,
   );
   return {

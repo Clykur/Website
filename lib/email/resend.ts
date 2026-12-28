@@ -14,21 +14,46 @@ function getResendClient(): Resend {
   return resendClient;
 }
 
+function normalizeDomain(value: string | undefined): string {
+  if (!value) return "";
+  return value
+    .trim()
+    .replace(/^https?:\/\//i, "")
+    .replace(/\/.*$/, "")
+    .replace(/:\d+$/, "");
+}
+
+export function getEmailDomain(): string {
+  return (
+    normalizeDomain(process.env.DOMAIN) ||
+    normalizeDomain(process.env.NEXT_PUBLIC_DOMAIN)
+  );
+}
+
+function sanitizeHeaderValue(value: string): string {
+  return value.replace(/[\r\n]+/g, " ").trim();
+}
+
 export const sendEmail = async (payload: EmailPayload) => {
-  const domain = process.env.DOMAIN;
+  const domain = getEmailDomain();
   if (!domain) {
-    throw new Error("DOMAIN environment variable is not set.");
+    throw new Error(
+      "Email domain environment variable (DOMAIN or NEXT_PUBLIC_DOMAIN) is not set.",
+    );
   }
 
-  const { to, subject, html, text } = payload;
+  const { to, subject, html, text, fromName, replyTo } = payload;
+  const senderLabel = sanitizeHeaderValue(fromName ?? "CLYKUR");
+  const safeSubject = sanitizeHeaderValue(subject);
 
   try {
     const { data, error } = await getResendClient().emails.send({
-      from: `Careers <noreply@${domain}>`,
+      from: `${senderLabel} <noreply@${domain}>`,
       to,
-      subject,
+      subject: safeSubject,
       html,
       text,
+      ...(replyTo ? { replyTo } : {}),
     });
 
     if (error) {

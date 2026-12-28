@@ -21,15 +21,15 @@ function ComparisonColumn({
     <div
       className={
         isAi
-          ? "flex flex-col rounded-xl border-2 border-[#ff3b1f]/30 bg-gradient-to-b from-white to-[#fff8f7] p-6 md:p-8"
+          ? "flex flex-col rounded-xl border-2 border-brand/30 bg-gradient-to-b from-white to-[#fff8f7] p-6 md:p-8"
           : "flex flex-col rounded-xl border border-foreground/[0.08] bg-white p-6 md:p-8"
       }
     >
       <p
         className={
           isAi
-            ? "font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-[#ff3b1f]/85"
-            : "font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-foreground/42"
+            ? "font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-brand/85"
+            : "font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-foreground/[0.42]"
         }
       >
         {title}
@@ -40,18 +40,18 @@ function ComparisonColumn({
             <span
               className={
                 isAi
-                  ? "mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-md border border-[#ff3b1f]/35 bg-[#ff3b1f]/[0.06]"
+                  ? "mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-md border border-brand/35 bg-brand/[0.06]"
                   : "mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-md border border-foreground/[0.1] bg-[#fafaf9]"
               }
               aria-hidden
             >
               {isAi ? (
-                <Check className="h-3 w-3 text-[#ff3b1f]" strokeWidth={2.5} />
+                <Check className="h-3 w-3 text-brand" strokeWidth={2.5} />
               ) : (
                 <Minus className="h-3 w-3 text-foreground/35" strokeWidth={2} />
               )}
             </span>
-            <span className="text-[14px] leading-relaxed text-foreground/62 md:text-[15px]">
+            <span className="text-[14px] leading-relaxed text-foreground/[0.62] md:text-[15px]">
               {item}
             </span>
           </li>
@@ -72,7 +72,7 @@ export function DevComparisonSection() {
         aria-hidden
       />
 
-      <ScrollReveal className="clykur-story-shell relative z-10 max-w-6xl">
+      <ScrollReveal className="clykur-story-shell relative z-10">
         <HomeSectionHeader
           eyebrow="Compare"
           title="Traditional Development vs AI-Native Engineering"

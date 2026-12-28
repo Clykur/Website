@@ -1,3 +1,5 @@
+import Link from "next/link";
+import { LEGAL_ENTITY, LEGAL_MAILTO } from "@/lib/legal-entity";
 import {
   LEGAL_VENUE_CITY,
   LegalPageShell,
@@ -10,61 +12,68 @@ import {
 } from "./legal-page-shell";
 import { cn } from "@/lib/utils";
 
-const UPDATED = "16 April 2026";
+const UPDATED = "29 December 2026";
 
 export function RefundPage() {
   return (
     <LegalPageShell
-      title="Refund Policy"
-      introSummary="This policy explains when payments are refundable, when they are not, and how we handle billing disputes."
-      intro="This Refund Policy explains how Clykur treats payments for professional services. Engagements are usually milestone-based or time-and-materials, with invoicing set out in your statement of work (SOW). The Policy is transparent for clients in India and abroad: it describes when money may be returned or credited, when it will not, and how disagreements are escalated. It does not replace stricter or more favourable remedies in your SOW when those apply."
+      title="Refund & Cancellation Policy"
+      introSummary="How CLYKUR handles milestone payments, deposits, cancellations, chargebacks, and billing reviews for Indian and international clients."
+      intro={`This Refund & Cancellation Policy governs payments made to ${LEGAL_ENTITY.legalName} (Indian sole proprietorship), for custom software engineering and consulting services. Engagements are milestone-based or time-and-materials under a written statement of work (SOW). If your signed SOW states stricter or more favourable refund terms, that SOW controls.`}
       lastUpdated={UPDATED}
     >
-      <LegalSection id="nature" title="1. Nature of our fees">
+      <LegalSection id="nature" title="1. Nature of professional engineering fees">
         <p className={legalPClass}>
-          Software services are intangible. Value is delivered through
-          expertise, time, and artefacts, not through a physical product you can
-          send back.
+          Custom software engineering and consulting are bespoke intangible
+          services where value is delivered through time, architecture, code,
+          and documentation rather than physical goods. Fairness comes from
+          written milestones, objective acceptance criteria, and change control.
         </p>
         <p className={legalPClass}>
-          Fairness therefore comes from clear milestones, acceptance criteria,
-          and change control, not from open-ended refund rights after work is
-          delivered.
-        </p>
-        <p className={legalPClass}>
-          Unless the SOW says otherwise, invoices fall due on the dates or
-          events written there, such as milestone acceptance, a monthly cycle,
-          or approved expenses.
-        </p>
-        <p className={legalPClass}>
-          You must pay even if you have not yet deployed deliverables to end
-          users, unless the SOW makes deployment an express condition before
-          payment is due.
+          Invoices fall due on the dates or events recorded in the SOW. Unless
+          the SOW expressly makes public launch a payment condition, milestone
+          payment depends on meeting the written deliverable criteria rather
+          than whether the client has deployed the work publicly.
         </p>
       </LegalSection>
 
       <hr className={legalDividerClass} />
 
-      <LegalSection id="milestone" title="2. Milestone and retainer mechanics">
+      <LegalSection id="milestone" title="2. Milestones, deposits, taxes, and bank fees">
         <ul className={legalUlClass}>
           <li>
-            <strong className="text-foreground/78">Milestone payments:</strong>{" "}
-            Usually invoiced when outputs meet objective criteria, or when
-            deemed acceptance applies under the Engagement Terms.
-          </li>
-          <li>
-            <strong className="text-foreground/78">
-              Retainers and deposits:
+            <strong className="text-foreground/[0.78]">
+              Milestone payments:
             </strong>{" "}
-            May reserve calendar time or fund discovery. Amounts already applied
-            to completed work or third-party costs are not refundable. Unused
-            portions are credited or refunded only if the SOW says so.
+            Invoiced upon agreed milestone acceptance (or deemed acceptance as
+            defined in the signed SOW and{" "}
+            <Link
+              href="/engagement-terms"
+              className="text-brand hover:underline"
+            >
+              Engagement Terms
+            </Link>
+            ).
           </li>
           <li>
-            <strong className="text-foreground/78">Taxes and bank fees:</strong>{" "}
-            Indian GST and similar taxes follow statute. Cross-border wire fees
-            and correspondent bank charges are normally paid by the payer unless
-            we agree otherwise.
+            <strong className="text-foreground/[0.78]">
+              Deposits &amp; booking retainers:
+            </strong>{" "}
+            Reserve founder engineering capacity or fund initial discovery.
+            Amounts already applied to completed work or approved third-party
+            expenses are non-refundable. Any unused balance is refunded or
+            credited as agreed in the SOW.
+          </li>
+          <li>
+            <strong className="text-foreground/[0.78]">
+              GST &amp; cross-border charges:
+            </strong>{" "}
+            Indian GST is charged only if and when CLYKUR holds active GST
+            registration and the supply is taxable. Eligible exports of services
+            may be zero-rated under Section 16 of the IGST Act, 2017 subject to
+            statutory conditions. International wire fees, FX conversion
+            spreads, and intermediary bank charges are borne by the payer unless
+            agreed otherwise in writing.
           </li>
         </ul>
       </LegalSection>
@@ -73,93 +82,70 @@ export function RefundPage() {
 
       <LegalSection
         id="eligibility"
-        title="3. When refunds or credits may be granted"
+        title="3. When refunds or credits apply"
       >
         <p className={legalPClass}>
-          We may offer a{" "}
-          <strong className="text-foreground/78">refund or credit</strong> (your
-          choice, where that is practical) only when all of the following apply:
+          A refund or credit may be granted in the following situations:
         </p>
         <ul className={legalUlClass}>
           <li>
-            After good-faith effort, we materially fail to perform a prepaid
-            milestone, and the shortfall is not due to your conduct or
-            omissions.
-          </li>
-          <li>
-            We cannot cure the failure within a reasonable remedy period that we
-            confirm in writing.
-          </li>
-          <li>
-            You support the review with proportionate records, for example the
-            SOW, ticket or email history, repository or artefact state, and
-            relevant invoices.
-          </li>
-        </ul>
-        <p className={legalPClass}>We may also:</p>
-        <ul className={legalUlClass}>
-          <li>
-            <strong className="text-foreground/78">
-              Correct duplicate charges:
+            <strong className="text-foreground/[0.78]">
+              Material non-performance:
             </strong>{" "}
-            Reverse or credit verified duplicate payments promptly.
+            CLYKUR materially fails to deliver a prepaid milestone through no
+            fault or delay of the client, and cannot cure the shortfall within a
+            written remedy window.
           </li>
           <li>
-            <strong className="text-foreground/78">
-              Clykur-initiated cancellation:
+            <strong className="text-foreground/[0.78]">
+              Duplicate or erroneous payments:
             </strong>{" "}
-            If we end the engagement for reasons other than your breach and you
-            prepaid for work not yet delivered, we refund or credit the unused
-            balance after deducting non-recoverable costs we identify to you.
+            Verified duplicate charges or overpayments are refunded or credited
+            promptly after bank reconciliation.
           </li>
           <li>
-            <strong className="text-foreground/78">
-              Respect mandatory law:
+            <strong className="text-foreground/[0.78]">
+              CLYKUR-initiated cancellation:
             </strong>{" "}
-            Nothing in this Policy limits non-waivable rights under the Consumer
-            Protection Act, 2019, other Indian statutes, or foreign consumer law
-            where it governs your transaction.
+            If CLYKUR cancels an engagement for reasons other than client
+            breach, any prepaid balance for undelivered work is refunded or
+            credited (net of verified, authorised non-recoverable third-party
+            pass-through costs).
+          </li>
+          <li>
+            <strong className="text-foreground/[0.78]">
+              Mandatory statutory rights:
+            </strong>{" "}
+            Nothing in this Policy limits non-waivable remedies under the
+            Consumer Protection Act, 2019 or applicable foreign consumer law
+            where a transaction legally qualifies as a consumer transaction.
           </li>
         </ul>
       </LegalSection>
 
       <hr className={legalDividerClass} />
 
-      <LegalSection
-        id="nonrefund"
-        title="4. Non-refundable and high-friction scenarios"
-      >
+      <LegalSection id="nonrefund" title="4. Non-refundable scenarios">
         <p className={legalPClass}>
-          The items below are{" "}
-          <strong className="text-foreground/78">
-            generally non-refundable
-          </strong>{" "}
-          because work has been delivered, risk has moved to you, or the spend
-          cannot fairly be unwound:
+          Payments are generally non-refundable for:
         </p>
         <ul className={legalUlClass}>
           <li>
-            Fees for milestones you accepted or that were deemed accepted,
-            including if you put deliverables into production without timely
-            objection.
+            Completed milestones accepted in writing, deemed accepted under the
+            SOW, or put into production use without timely written objection.
           </li>
           <li>
-            Time-and-materials charges for hours actually worked, recorded as
-            the SOW requires.
+            Time-and-materials hours actually worked and documented under the
+            SOW.
           </li>
           <li>
-            Pass-through costs we incurred with your authority: software
-            licences, cloud usage, domains, paid APIs, or similar contractor
-            pass-throughs.
+            Authorised third-party pass-through costs (cloud hosting, domains,
+            paid APIs, fonts, or software licences) once purchased or consumed.
           </li>
           <li>
-            Deposits or initiation fees the SOW clearly marks as non-refundable
-            to cover planning, legal review, or reserved capacity.
-          </li>
-          <li>
-            Situations where you step back after work has started, such as long
-            silence, reprioritisation, or internal reorganisation, without
-            releasing you from fees for effort already spent.
+            Client change of mind, internal reprioritisation, or prolonged
+            inactivity after engineering work has commenced (fees for effort
+            completed remain payable).
           </li>
         </ul>
       </LegalSection>
@@ -168,144 +154,94 @@ export function RefundPage() {
 
       <LegalSection
         id="cancellation"
-        title="5. Termination for convenience or cause"
+        title="5. Cancellation and termination"
       >
-        <h3 className={legalH3Class}>
-          If you end the engagement for convenience
-        </h3>
+        <h3 className={legalH3Class}>Client termination for convenience</h3>
         <p className={legalPClass}>
-          You pay for all work completed through the termination date, any
-          in-flight milestone amount the SOW prorates, and third-party
-          commitments we cannot cancel.
+          Either party may terminate an engagement on the written notice stated
+          in the SOW. On client termination for convenience, the client pays for
+          work completed through the termination date, any pro-rated in-progress
+          milestone work documented in the SOW, and authorised non-cancellable
+          third-party costs.
         </p>
-        <h3 className={legalH3Class}>
-          If we end the engagement for your material breach
-        </h3>
+        <h3 className={legalH3Class}>Termination for material breach</h3>
         <p className={legalPClass}>
-          That includes material breach such as non-payment, as described in the
-          SOW.
-        </p>
-        <p className={legalPClass}>
-          Outstanding invoices remain due immediately to the extent permitted by
+          On termination for uncured material breach (such as non-payment or
+          persistent refusal to supply essential inputs), undisputed amounts due
+          remain payable. CLYKUR may pause active access or defer unassigned
+          deliverables following written notice as permitted by contract and
           law.
-        </p>
-        <p className={legalPClass}>
-          After reasonable notice, we may{" "}
-          <strong className="text-foreground/78">temporarily suspend</strong>{" "}
-          Services where the contract and statute allow.
         </p>
       </LegalSection>
 
       <hr className={legalDividerClass} />
 
-      <LegalSection id="chargeback" title="6. Chargebacks and payment disputes">
-        <h3 className={legalH3Class}>Contact us first</h3>
+      <LegalSection id="chargeback" title="6. Payment disputes and chargebacks">
+        <p className={legalPClass}>
+          Please contact{" "}
+          <a
+            href={LEGAL_MAILTO.general}
+            className="font-medium text-brand hover:underline"
+          >
+            {LEGAL_ENTITY.email}
+          </a>{" "}
+          before filing a bank reversal or card chargeback so billing errors can
+          be resolved quickly. Where a chargeback is filed on an undisputed,
+          contractually due invoice without prior notice, CLYKUR reserves the
+          right to pause ongoing work and pursue lawful recovery of the overdue
+          amount.
+        </p>
+      </LegalSection>
+
+      <hr className={legalDividerClass} />
+
+      <LegalSection id="process" title="7. How to request a billing review">
         <p className={legalPClass}>
           Email{" "}
           <a
-            href="mailto:info@clykur.com"
-            className="font-medium text-[#ff3b1f] underline-offset-2 hover:underline"
+            href={`mailto:${LEGAL_ENTITY.email}?subject=${encodeURIComponent("Refund or billing review")}`}
+            className="font-medium text-brand hover:underline"
           >
-            info@clykur.com
+            {LEGAL_ENTITY.email}
           </a>{" "}
-          before you ask your bank for a chargeback or reversal. Many billing
-          issues are honest mistakes we can fix quickly together.
+          with your invoice number, SOW reference, a concise factual summary,
+          and supporting correspondence.
         </p>
-        <h3 className={legalH3Class}>
-          If you dispute payment without contacting us first
-        </h3>
-        <p className={legalPClass}>
-          If you initiate a card chargeback or bank reversal on an undisputed,
-          contractually due invoice without first contacting us, we may:
-        </p>
-        <ul className={legalUlClass}>
-          <li>
-            <strong className="text-foreground/78">
-              Temporarily suspend Services
-            </strong>
-            , where permitted.
-          </li>
-          <li>
-            <strong className="text-foreground/78">Seek recovery</strong> of the
-            invoiced amounts plus reasonable administrative costs, where the law
-            allows.
-          </li>
-          <li>
-            <strong className="text-foreground/78">
-              Pursue legal remedies
-            </strong>{" "}
-            where appropriate.
-          </li>
-        </ul>
-        <h3 className={legalH3Class}>Your responsibilities in a dispute</h3>
-        <p className={legalPClass}>
-          Give a clear factual summary, cite invoice and SOW references, and
-          keep copies of agreements and payment records. That helps us decide
-          fairly and quickly.
-        </p>
-      </LegalSection>
-
-      <hr className={legalDividerClass} />
-
-      <LegalSection id="process" title="7. How to request a formal review">
-        <p className={legalPClass}>
-          Send email to{" "}
-          <a
-            href="mailto:info@clykur.com?subject=Refund%20or%20billing%20review"
-            className="font-medium text-[#ff3b1f] underline-offset-2 hover:underline"
-          >
-            info@clykur.com
-          </a>{" "}
-          with:
-        </p>
-        <ul className={legalUlClass}>
-          <li>Invoice numbers and SOW references.</li>
-          <li>A concise, factual timeline of what happened.</li>
-          <li>Any attachments that fairly support your position.</li>
-        </ul>
-        <h3 className={legalH3Class}>Target response timelines</h3>
         <div className={legalCalloutClass}>
-          <ul className={cn(legalUlClass, "mb-0 space-y-3")}>
+          <ul className={cn(legalUlClass, "mb-0 space-y-2.5")}>
             <li>
-              <strong className="text-foreground/78">Acknowledgement:</strong>{" "}
-              We aim to reply within{" "}
-              <strong className="text-foreground/78">
-                five (5) Indian business days
+              <strong className="text-foreground/[0.78]">
+                Target acknowledgement:
               </strong>{" "}
-              of receipt.
+              within five (5) Indian business days of receipt.
             </li>
             <li>
-              <strong className="text-foreground/78">Internal review:</strong>{" "}
-              We aim to finish within{" "}
-              <strong className="text-foreground/78">
-                twenty (20) business days
+              <strong className="text-foreground/[0.78]">
+                Target review completion:
               </strong>{" "}
-              where that is practical, then we propose a refund, credit, further
-              delivery, or a written explanation if we deny the request.
+              within twenty (20) Indian business days (longer only if complex
+              third-party or bank records are required, in which case we will
+              notify you). Approved refunds are initiated back to the original
+              payment method; bank settlement times vary.
             </li>
           </ul>
         </div>
         <p className={legalPClass}>
-          Complex matters involving counsel, forensics, or third parties may
-          need longer; we will tell you if that applies.
+          Note: CLYKUR provides bespoke B2B software services rather than an
+          inventory or marketplace e-commerce platform under the Consumer
+          Protection (E-Commerce) Rules, 2020; any statutory consumer rights
+          that apply to a particular transaction remain unaffected.
         </p>
       </LegalSection>
 
       <hr className={legalDividerClass} />
 
-      <LegalSection id="law" title="8. Governing framework">
+      <LegalSection id="law" title="8. Governing law">
         <p className={legalPClass}>
-          This Policy is governed by the laws of India.
-        </p>
-        <p className={legalPClass}>
-          Fee disputes may be filed with competent courts at{" "}
-          <strong className="text-foreground/78">{LEGAL_VENUE_CITY}</strong>,
-          unless your SOW names arbitration or a different forum.
-        </p>
-        <p className={legalPClass}>
-          If you are an international client, you may still rely on non-waivable
-          protections in your home jurisdiction when those laws apply to our
-          relationship.
+          This Policy is governed by the laws of India. Subject to mandatory
+          consumer forums or arbitration agreed in a signed SOW, courts at{" "}
+          <strong className="text-foreground/[0.78]">{LEGAL_VENUE_CITY}</strong>{" "}
+          have exclusive jurisdiction over billing disputes.
         </p>
       </LegalSection>
     </LegalPageShell>

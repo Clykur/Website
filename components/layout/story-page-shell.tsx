@@ -1,11 +1,10 @@
 import type { ReactNode } from "react";
-import { Breadcrumbs } from "@/components/seo/breadcrumbs";
 import type { SeoBreadcrumbItem } from "@/lib/seo/types";
 import { cn } from "@/lib/utils";
 
 export function eyebrowFromPath(path: string): string {
   const segment = path.replace(/^\//, "").split("/")[0];
-  if (!segment) return "Clykur";
+  if (!segment) return "CLYKUR";
   return segment
     .split("-")
     .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
@@ -25,7 +24,7 @@ export function StoryPageBackdrop({
   return (
     <div className={cn("relative isolate min-h-full w-full", className)}>
       <div
-        className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_100%_70%_at_50%_-20%,rgba(255,59,31,0.07),transparent_55%)]"
+        className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_100%_70%_at_50%_-20%,rgba(var(--brand-rgb),0.07),transparent_55%)]"
         aria-hidden
       />
       <div
@@ -41,13 +40,13 @@ export const storyHeroH1Class =
   "font-poppins text-[clamp(2.5rem,6vw,3.75rem)] font-medium leading-[1.05] tracking-[-0.035em] text-foreground";
 
 export const storyHeroLedeClass =
-  "mt-6 max-w-2xl text-pretty text-justify [hyphens:auto] text-[15px] leading-[1.8] text-foreground/48 md:text-lg";
+  "mt-6 max-w-2xl text-pretty text-justify [hyphens:auto] text-[15px] leading-[1.8] text-foreground/[0.48] md:text-lg";
 
 export const storySectionH2Class =
   "font-poppins text-[clamp(1.5rem,3vw,2rem)] font-medium tracking-[-0.02em] text-foreground text-left";
 
 export const storyBodyProseClass =
-  "text-pretty text-justify [hyphens:auto] text-[15px] leading-[1.85] text-foreground/62 md:text-[16px]";
+  "text-pretty text-justify [hyphens:auto] text-[15px] leading-[1.85] text-foreground/[0.62] md:text-[16px]";
 
 export const storySurfaceCardClass =
   "rounded-2xl border border-foreground/[0.08] bg-white shadow-[0_1px_0_rgba(255,255,255,1)_inset,0_24px_48px_-32px_rgba(10,10,10,0.08)]";
@@ -76,7 +75,6 @@ export function StoryPageHero({
   titleId,
   lede,
   eyebrow,
-  breadcrumbs,
   actions,
   headerExtra,
   centered = false,
@@ -92,13 +90,11 @@ export function StoryPageHero({
       )}
       aria-labelledby={titleId}
     >
-      <div className="clykur-story-shell mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        {breadcrumbs?.length ? <Breadcrumbs items={breadcrumbs} /> : null}
+      <div className="clykur-container">
         <div
           className={cn(
             contentWidth === "wide" ? "max-w-none" : "max-w-3xl",
             centered && "mx-auto text-center",
-            breadcrumbs?.length ? undefined : "pt-0",
           )}
         >
           {eyebrow ? (
@@ -109,10 +105,10 @@ export function StoryPageHero({
               )}
             >
               <span
-                className="h-px w-12 shrink-0 bg-gradient-to-r from-[#ff3b1f] to-transparent"
+                className="h-px w-12 shrink-0 bg-gradient-to-r from-brand to-transparent"
                 aria-hidden
               />
-              <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.28em] text-foreground/40">
+              <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.24em] text-foreground/40">
                 {eyebrow}
               </p>
             </div>
@@ -151,8 +147,8 @@ type StoryPageMainProps = {
 
 const widthClass = {
   narrow: "max-w-4xl",
-  default: "max-w-6xl",
-  wide: "max-w-6xl",
+  default: "max-w-7xl",
+  wide: "max-w-7xl",
 } as const;
 
 export function StoryPageMain({
@@ -164,8 +160,8 @@ export function StoryPageMain({
   return (
     <Tag
       className={cn(
-        "clykur-story-section clykur-story-shell mx-auto w-full min-w-0 px-4 pb-[max(4rem,env(safe-area-inset-bottom))] pt-10 sm:px-6 sm:pb-28 md:pt-12 lg:px-8",
-        widthClass[width],
+        "clykur-story-section clykur-container min-w-0 pb-[max(4rem,env(safe-area-inset-bottom))] pt-10 sm:pb-28 md:pt-12",
+        width === "narrow" && widthClass.narrow,
         className,
       )}
     >

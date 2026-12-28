@@ -32,6 +32,9 @@ export function CaseStudyStructuredData({
       description: study.seoDescription,
       path,
       datePublished: study.datePublished,
+      ...(study.featuredImage
+        ? { image: `${SITE_URL}${study.featuredImage}` }
+        : {}),
     }),
   ];
 

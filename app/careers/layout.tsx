@@ -3,7 +3,7 @@ import { buildPageMetadata } from "@/lib/seo/metadata";
 export const metadata = buildPageMetadata({
   title: "Careers",
   description:
-    "Join Clykur in building the next generation of software products. Product engineering roles, startup culture, ownership, and remote-first positions.",
+    "Current staffing status at CLYKUR. One-person, founder-led Indian sole proprietorship with no open positions right now.",
   path: "/careers",
 });
 

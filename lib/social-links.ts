@@ -54,4 +54,4 @@ export function formatSocialLinksMarkdown(): string {
 
 /** Footer / inline: text links, no underline. */
 export const footerSocialLinkClassName =
-  "inline-block min-h-[44px] py-1 text-[13px] leading-relaxed text-foreground/65 no-underline decoration-transparent transition-colors duration-300 hover:text-[#ff3b1f] hover:no-underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff3b1f]/25 focus-visible:ring-offset-2 focus-visible:ring-offset-[#faf9f6] rounded-sm";
+  "inline-flex min-h-[40px] items-center rounded-sm py-1 text-left text-[13px] leading-snug text-foreground/65 no-underline decoration-transparent transition-colors duration-200 hover:text-brand hover:no-underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/25 focus-visible:ring-offset-2 focus-visible:ring-offset-[#faf9f6] sm:min-h-[34px] sm:py-0.5";

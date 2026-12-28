@@ -4,18 +4,17 @@ import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import {
-  ChevronDown,
-  ChevronRight,
-  Menu,
-  X,
-  type LucideIcon,
-} from "lucide-react";
+import { ArrowUpRight, ChevronDown, Menu, X } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 import { primaryGradientCtaClassName } from "@/lib/cta-styles";
+import { MarketSelector } from "@/components/market/market-selector";
+import {
+  CONTACT_EMAIL,
+  CONTACT_PHONE_DISPLAY,
+  CONTACT_PHONE_E164,
+} from "@/lib/site-config";
 import {
   flattenGroupItems,
-  MOBILE_QUICK_LINKS,
   NAV_STRUCTURE,
   type NavGroup,
   type NavItem,
@@ -24,17 +23,69 @@ import { cn } from "@/lib/utils";
 
 const PAGE_SECTION_ORDER = [
   "services",
-  "about",
-  "process",
+  "how-we-build",
+  "why-ai-native",
+  "ai-capabilities",
+  "technology-stack",
   "client-works",
+  "about",
   "case-studies",
-  "faq",
   "trust",
+  "faq",
   "contact",
 ] as const;
 
+const NAV_GROUP_META: Record<
+  string,
+  { eyebrow: string; summary: string; footerLink?: { href: string; label: string } }
+> = {
+  services: {
+    eyebrow: "Capabilities",
+    summary: "Custom software engineered in-house, end to end.",
+    footerLink: { href: "/services", label: "Explore all services" },
+  },
+  work: {
+    eyebrow: "Showcase",
+    summary: "Internal builds, prototypes, and architecture breakdowns.",
+  },
+  industries: {
+    eyebrow: "Sectors",
+    summary: "Product engineering tailored to domain constraints.",
+    footerLink: { href: "/industries", label: "View all industries" },
+  },
+  resources: {
+    eyebrow: "Learn",
+    summary: "Practical guides, FAQs, and how delivery works.",
+  },
+  company: {
+    eyebrow: "CLYKUR",
+    summary: "Founder-led sole proprietorship based in Bengaluru.",
+  },
+};
+
+const NAV_ITEM_DESCRIPTIONS: Record<string, string> = {
+  "svc-web": "Fast, accessible web apps and business platforms.",
+  "svc-mobile": "Cross-platform mobile apps built for reliability.",
+  "svc-product": "Full-stack architecture from spec to production.",
+  "svc-mvp": "Scoped first releases ready to test with real users.",
+  "work-portfolio": "Internal builds, prototypes, and UI systems.",
+  "work-cases": "Technical walkthroughs and design decisions.",
+  "ind-saas": "Multi-tenant dashboards, billing, and role access.",
+  "ind-startups": "Focused build cycles for early product launches.",
+  "ind-health": "Privacy-conscious clinic and patient interfaces.",
+  "ind-edu": "Course platforms, portals, and workflow tools.",
+  "ind-fintech": "Secure web tools and structured data flows.",
+  "res-blog": "Engineering guides on MVPs, stacks, and security.",
+  "res-faq": "Answers on pricing bands, ownership, and process.",
+  "res-process": "Written milestones, review cycles, and handover.",
+  "co-about": "Background, principles, and registration details.",
+  "co-careers": "Current staffing status and open role updates.",
+  "co-contact": "Send a project brief in INR or USD bands.",
+};
+
 function mapScrollSectionToNavId(raw: string): string {
   if (!raw) return "";
+  if (raw === "how-we-build") return "process";
   const navSectionIds = new Set([
     "services",
     "about",
@@ -88,30 +139,7 @@ function getOpenNavGroup(openId: string | null): NavGroup | null {
   return block && block.type === "group" ? block : null;
 }
 
-function NavIconBadge({
-  icon: Icon,
-  active,
-}: {
-  icon: LucideIcon;
-  active?: boolean;
-}) {
-  return (
-    <span
-      className={cn(
-        "flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border shadow-[0_1px_0_rgba(255,255,255,0.95)_inset] transition-[border-color,background-color,color,transform] duration-200",
-        active
-          ? "border-[#ff3b1f]/35 bg-gradient-to-br from-[#ff3b1f]/14 via-[#ff3b1f]/[0.06] to-white text-[#ff3b1f]"
-          : "border-foreground/[0.08] bg-gradient-to-br from-white via-[#fafaf9] to-[#f5f5f4] text-foreground/50 group-hover/nav-row:border-[#ff3b1f]/22 group-hover/nav-row:text-[#ff3b1f] group-hover/nav-row:shadow-[0_8px_20px_-12px_rgba(255,59,31,0.35)]",
-      )}
-      aria-hidden
-    >
-      <Icon className="h-[18px] w-[18px]" strokeWidth={1.65} />
-    </span>
-  );
-}
-
-/** Premium dropdown panel: header, coral rule, icon tiles, optional two-column grid. */
-function NavProcessSheet({
+function DesktopDropdownPanel({
   group,
   activeSection,
   pathname,
@@ -122,107 +150,160 @@ function NavProcessSheet({
   pathname: string;
   onPick: () => void;
 }) {
-  const GroupIcon = group.icon;
-  const allItems = group.sections.flatMap((s) => s.items);
-  const viewAllItems = allItems.filter((i) =>
-    i.label.toLowerCase().includes("view all"),
-  );
+  const meta = NAV_GROUP_META[group.id] ?? {
+    eyebrow: group.label,
+    summary: "",
+  };
+  const allItems = flattenGroupItems(group);
   const linkItems = allItems.filter(
     (i) => !i.label.toLowerCase().includes("view all"),
   );
+  const footerLink = meta.footerLink;
+  const footerActive = footerLink ? pathname === footerLink.href : false;
+
+  // Include footerLink as a closing grid tile when it fills an odd 3-col row cleanly (e.g., Industries: 5 + 1 = 6).
+  const foldFooterIntoGrid = Boolean(footerLink && linkItems.length === 5);
+  const gridColClass =
+    linkItems.length === 2
+      ? "grid-cols-2"
+      : linkItems.length === 3
+        ? "grid-cols-1 md:grid-cols-3"
+        : linkItems.length === 4
+          ? "grid-cols-2"
+          : "grid-cols-2 lg:grid-cols-3";
 
   return (
-    <div className="w-full">
-      <div className="flex w-full flex-col overflow-hidden rounded-2xl border border-foreground/[0.1] bg-white/95 shadow-[0_1px_0_rgba(255,255,255,1)_inset,0_28px_64px_-32px_rgba(10,10,10,0.16)] backdrop-blur-xl">
-        <div className="flex items-center gap-3.5 border-b border-foreground/[0.08] bg-gradient-to-r from-[#fafaf9] via-white to-[#fafaf9] px-5 py-4 sm:px-6">
-          <NavIconBadge icon={GroupIcon} active />
-          <div className="min-w-0">
-            <p className="font-poppins text-[14px] font-semibold tracking-[-0.02em] text-foreground">
+    <div className="overflow-hidden rounded-2xl border border-foreground/[0.09] bg-surface-base shadow-[0_24px_60px_-24px_rgba(10,10,10,0.18)]">
+      <div className="grid grid-cols-1 lg:grid-cols-12">
+        <div className="flex flex-col justify-between gap-4 border-b border-foreground/[0.07] bg-secondary/75 px-6 py-5 lg:col-span-4 lg:border-b-0 lg:border-r lg:px-7 lg:py-6">
+          <div>
+            <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.22em] text-brand">
+              {meta.eyebrow}
+            </p>
+            <p className="mt-1.5 font-poppins text-[17px] font-medium tracking-[-0.02em] text-foreground">
               {group.label}
             </p>
-            <p className="font-mono text-[9px] font-medium uppercase tracking-[0.16em] text-foreground/40">
-              Explore
-            </p>
+            {meta.summary ? (
+              <p className="mt-1.5 max-w-xs text-[13px] leading-[1.6] text-foreground/[0.58]">
+                {meta.summary}
+              </p>
+            ) : null}
           </div>
+
+          {footerLink && !foldFooterIntoGrid ? (
+            <Link
+              href={footerLink.href}
+              role="menuitem"
+              onClick={onPick}
+              className={cn(
+                "group/footer inline-flex w-fit items-center gap-1.5 text-[13px] font-semibold tracking-[-0.01em] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/35",
+                footerActive
+                  ? "text-brand"
+                  : "text-foreground/[0.78] hover:text-brand",
+              )}
+            >
+              <span>{footerLink.label}</span>
+              <ArrowUpRight
+                className="h-3.5 w-3.5 shrink-0 text-brand transition-transform duration-200 group-hover/footer:-translate-y-0.5 group-hover/footer:translate-x-0.5"
+                strokeWidth={2}
+                aria-hidden
+              />
+            </Link>
+          ) : null}
         </div>
 
-        <div
-          className="h-[3px] w-full bg-gradient-to-r from-[#ff3b1f]/90 via-[#ff3b1f]/40 to-transparent"
-          aria-hidden
-        />
+        <ul
+          className={cn(
+            "grid gap-px bg-foreground/[0.07] lg:col-span-8",
+            gridColClass,
+          )}
+        >
+          {linkItems.map((item) => {
+            const itemActive = isNavItemActive(item, pathname, activeSection);
+            const desc = NAV_ITEM_DESCRIPTIONS[item.id];
 
-        <div className="flex min-h-[15.5rem] flex-col bg-white p-3 sm:p-4">
-          <ol className="grid flex-1 grid-cols-1 content-start gap-2 sm:grid-cols-2">
-            {linkItems.map((item) => {
-              const itemActive = isNavItemActive(item, pathname, activeSection);
-              const ItemIcon = item.icon;
-
-              return (
-                <li key={item.id}>
-                  <Link
-                    href={item.href}
-                    role="menuitem"
-                    onClick={onPick}
-                    className={cn(
-                      "group/nav-row grid h-full min-h-[3.75rem] grid-cols-[auto_minmax(0,1fr)_1.125rem] items-center gap-3 rounded-xl px-3 py-3 transition-all duration-200",
-                      itemActive
-                        ? "bg-[#ff3b1f]/[0.07] ring-1 ring-[#ff3b1f]/15"
-                        : "hover:bg-[#fafaf9] hover:ring-1 hover:ring-foreground/[0.06]",
-                    )}
-                  >
-                    <NavIconBadge icon={ItemIcon} active={itemActive} />
-                    <span className="min-w-0 font-poppins text-[14px] font-medium leading-snug tracking-[-0.02em] text-foreground">
+            return (
+              <li key={item.id}>
+                <Link
+                  href={item.href}
+                  role="menuitem"
+                  onClick={onPick}
+                  className={cn(
+                    "group/nav-row flex h-full min-h-[5.5rem] flex-col justify-between px-5 py-4 transition-colors duration-150 focus-visible:relative focus-visible:z-10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand/35 lg:px-6 lg:py-5",
+                    itemActive
+                      ? "bg-brand/[0.05]"
+                      : "bg-surface-base hover:bg-secondary/65",
+                  )}
+                >
+                  <div className="flex items-start justify-between gap-3">
+                    <span
+                      className={cn(
+                        "font-poppins text-[14.5px] font-medium leading-snug tracking-[-0.015em] transition-colors",
+                        itemActive
+                          ? "text-brand"
+                          : "text-foreground group-hover/nav-row:text-brand",
+                      )}
+                    >
                       {item.label}
                     </span>
-                    <span
-                      className="flex h-full items-center justify-end"
-                      aria-hidden
-                    >
-                      <ChevronRight
-                        className={cn(
-                          "h-4 w-4 shrink-0 text-foreground/30 transition-colors duration-200 group-hover/nav-row:text-[#ff3b1f]/55",
-                          itemActive && "text-[#ff3b1f]/70",
-                        )}
-                        strokeWidth={2}
-                      />
-                    </span>
-                  </Link>
-                </li>
-              );
-            })}
-          </ol>
-
-          {viewAllItems.length > 0 ? (
-            <div className="mt-3 grid gap-2 border-t border-foreground/[0.06] pt-3">
-              {viewAllItems.map((item) => {
-                const itemActive = isNavItemActive(
-                  item,
-                  pathname,
-                  activeSection,
-                );
-                return (
-                  <Link
-                    key={item.id}
-                    href={item.href}
-                    role="menuitem"
-                    onClick={onPick}
-                    className={cn(
-                      "group/nav-row relative flex min-h-[3rem] items-center justify-center rounded-xl border border-dashed border-foreground/[0.12] bg-[#fafaf9]/60 px-4 py-2.5 pr-11 text-[14px] font-semibold tracking-[-0.01em] text-foreground/70 transition-colors hover:border-[#ff3b1f]/25 hover:text-[#ff3b1f]",
-                      itemActive && "border-[#ff3b1f]/30 text-[#ff3b1f]",
-                    )}
-                  >
-                    {item.label}
-                    <ChevronRight
-                      className="absolute right-4 top-1/2 h-4 w-4 -translate-y-1/2 shrink-0 text-foreground/35 group-hover/nav-row:text-[#ff3b1f]/60"
+                    <ArrowUpRight
+                      className={cn(
+                        "mt-0.5 h-3.5 w-3.5 shrink-0 transition-transform duration-200 group-hover/nav-row:-translate-y-0.5 group-hover/nav-row:translate-x-0.5",
+                        itemActive
+                          ? "text-brand"
+                          : "text-foreground/[0.3] group-hover/nav-row:text-brand",
+                      )}
                       strokeWidth={2}
                       aria-hidden
                     />
-                  </Link>
-                );
-              })}
-            </div>
+                  </div>
+                  {desc ? (
+                    <p className="mt-1.5 text-left text-[12.5px] leading-[1.5] text-foreground/[0.54]">
+                      {desc}
+                    </p>
+                  ) : null}
+                </Link>
+              </li>
+            );
+          })}
+
+          {footerLink && foldFooterIntoGrid ? (
+            <li>
+              <Link
+                href={footerLink.href}
+                role="menuitem"
+                onClick={onPick}
+                className={cn(
+                  "group/footer flex h-full min-h-[5.5rem] flex-col justify-between px-5 py-4 transition-colors duration-150 focus-visible:relative focus-visible:z-10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand/35 lg:px-6 lg:py-5",
+                  footerActive
+                    ? "bg-brand/[0.06]"
+                    : "bg-secondary/55 hover:bg-secondary",
+                )}
+              >
+                <div className="flex items-start justify-between gap-3">
+                  <span
+                    className={cn(
+                      "font-poppins text-[14.5px] font-medium leading-snug tracking-[-0.015em] transition-colors",
+                      footerActive
+                        ? "text-brand"
+                        : "text-foreground/[0.82] group-hover/footer:text-brand",
+                    )}
+                  >
+                    {footerLink.label}
+                  </span>
+                  <ArrowUpRight
+                    className="mt-0.5 h-3.5 w-3.5 shrink-0 text-brand transition-transform duration-200 group-hover/footer:-translate-y-0.5 group-hover/footer:translate-x-0.5"
+                    strokeWidth={2}
+                    aria-hidden
+                  />
+                </div>
+                <p className="mt-1.5 text-left text-[12.5px] leading-[1.5] text-foreground/[0.52]">
+                  Browse every sector we support.
+                </p>
+              </Link>
+            </li>
           ) : null}
-        </div>
+        </ul>
       </div>
     </div>
   );
@@ -236,7 +317,111 @@ export function Navigation() {
   const navActiveSection = pathname === "/" ? activeSection : "";
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
   const [mobileOpenGroup, setMobileOpenGroup] = useState<string | null>(null);
+  const [prevPathname, setPrevPathname] = useState(pathname);
   const dropdownContainerRef = useRef<HTMLDivElement>(null);
+  const desktopMenuRef = useRef<HTMLDivElement>(null);
+  const triggerRefs = useRef<Record<string, HTMLButtonElement | null>>({});
+  const mobileDrawerRef = useRef<HTMLDivElement>(null);
+  const mobileToggleRef = useRef<HTMLButtonElement>(null);
+  const wasMobileMenuOpenRef = useRef(false);
+
+  const focusFirstMenuItem = () => {
+    requestAnimationFrame(() => {
+      const first = desktopMenuRef.current?.querySelector<HTMLElement>(
+        '[role="menuitem"]',
+      );
+      first?.focus();
+    });
+  };
+
+  const handleTriggerKeyDown = (
+    e: React.KeyboardEvent<HTMLButtonElement>,
+    blockId: string,
+  ) => {
+    if (e.key === "ArrowDown") {
+      e.preventDefault();
+      setOpenDropdown(blockId);
+      focusFirstMenuItem();
+    } else if (e.key === "Escape" && openDropdown === blockId) {
+      e.preventDefault();
+      setOpenDropdown(null);
+    }
+  };
+
+  const handleMenuKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
+    const items = Array.from(
+      desktopMenuRef.current?.querySelectorAll<HTMLElement>(
+        '[role="menuitem"]',
+      ) ?? [],
+    );
+    if (items.length === 0) return;
+    const currentIndex = items.indexOf(document.activeElement as HTMLElement);
+
+    if (e.key === "ArrowDown") {
+      e.preventDefault();
+      const next = items[(currentIndex + 1) % items.length];
+      next?.focus();
+    } else if (e.key === "ArrowUp") {
+      e.preventDefault();
+      const prev = items[(currentIndex - 1 + items.length) % items.length];
+      prev?.focus();
+    } else if (e.key === "Home") {
+      e.preventDefault();
+      items[0]?.focus();
+    } else if (e.key === "End") {
+      e.preventDefault();
+      items[items.length - 1]?.focus();
+    } else if (e.key === "Escape" && openDropdown) {
+      e.preventDefault();
+      const activeTrigger = triggerRefs.current[openDropdown];
+      setOpenDropdown(null);
+      activeTrigger?.focus();
+    }
+  };
+
+  // Close menus cleanly when route changes (no effect needed).
+  if (prevPathname !== pathname) {
+    setPrevPathname(pathname);
+    setIsMobileMenuOpen(false);
+    setMobileOpenGroup(null);
+    setOpenDropdown(null);
+  }
+
+  useEffect(() => {
+    if (isMobileMenuOpen) {
+      wasMobileMenuOpenRef.current = true;
+      const drawer = mobileDrawerRef.current;
+      if (!drawer) return;
+      const focusableSelector =
+        'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+      const firstFocusable =
+        drawer.querySelector<HTMLElement>(focusableSelector);
+      firstFocusable?.focus();
+
+      const handleTrap = (e: KeyboardEvent) => {
+        if (e.key !== "Tab") return;
+        const focusables = Array.from(
+          drawer.querySelectorAll<HTMLElement>(focusableSelector),
+        ).filter((el) => el.offsetParent !== null);
+        if (focusables.length === 0) return;
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      };
+
+      document.addEventListener("keydown", handleTrap);
+      return () => document.removeEventListener("keydown", handleTrap);
+    } else if (wasMobileMenuOpenRef.current) {
+      wasMobileMenuOpenRef.current = false;
+      mobileToggleRef.current?.focus();
+    }
+  }, [isMobileMenuOpen]);
 
   useEffect(() => {
     const sentinel = document.getElementById("nav-scroll-sentinel");
@@ -333,43 +518,54 @@ export function Navigation() {
     };
   }, [pathname]);
 
-  const iconStroke = 1.5;
+  const iconStroke = 1.65;
   const openNavGroup = getOpenNavGroup(openDropdown);
 
   return (
     <nav
+      aria-label="Primary"
       className={cn(
-        "fixed left-0 right-0 top-0 z-[100] transition-[background-color,border-color,box-shadow,backdrop-filter] duration-500 [transition-timing-function:cubic-bezier(0.22,1,0.36,1)]",
+        "fixed left-0 right-0 top-0 z-[100] transform-gpu transition-[background-color,border-color,box-shadow] duration-300 [transition-timing-function:cubic-bezier(0.22,1,0.36,1)]",
         isScrolled
-          ? "border-b border-foreground/[0.06] bg-white/72 shadow-[0_1px_0_rgba(255,255,255,0.85)_inset,0_8px_32px_-8px_rgba(10,10,10,0.06)] backdrop-blur-xl supports-[backdrop-filter]:bg-white/60"
-          : "border-b border-transparent bg-gradient-to-b from-white via-white/85 to-white/0",
+          ? "border-b border-foreground/[0.07] bg-surface-base/[0.9] shadow-[0_8px_28px_-14px_rgba(10,10,10,0.08)] backdrop-blur-md supports-[backdrop-filter]:bg-surface-base/[0.82]"
+          : "border-b border-transparent bg-gradient-to-b from-surface-base via-surface-base/85 to-surface-base/0",
       )}
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="relative flex h-16 items-center justify-between md:h-20">
+      <div className="clykur-container">
+        <div
+          ref={dropdownContainerRef}
+          onMouseLeave={() => setOpenDropdown(null)}
+          onBlur={(e) => {
+            if (
+              openDropdown &&
+              !dropdownContainerRef.current?.contains(
+                e.relatedTarget as Node | null,
+              )
+            ) {
+              setOpenDropdown(null);
+            }
+          }}
+          className="relative flex h-16 items-center justify-between gap-2 md:h-20"
+        >
           <Link
             href="/"
             className="relative z-[102] flex shrink-0 items-center py-1"
-            aria-label="Clykur home"
+            aria-label="CLYKUR home"
           >
             <Image
               src="/ClykurLogo.png"
-              alt="Clykur"
+              alt="CLYKUR"
               width={1192}
               height={392}
-              className="h-9 w-auto object-contain sm:h-10 md:h-9 lg:h-11 xl:h-12"
+              className="h-9 w-auto object-contain sm:h-10 md:h-8 lg:h-10 xl:h-11"
               priority
               unoptimized
             />
           </Link>
 
-          <div className="pointer-events-none absolute inset-x-0 top-1/2 z-[101] hidden -translate-y-1/2 justify-center md:flex">
-            <div
-              ref={dropdownContainerRef}
-              className="pointer-events-auto relative w-max max-w-[calc(100vw-10rem)] sm:max-w-[calc(100vw-12rem)] lg:max-w-[calc(100vw-18rem)]"
-              onMouseLeave={() => setOpenDropdown(null)}
-            >
-              <div className="flex flex-wrap items-center justify-center gap-0.5 lg:gap-1">
+          <div className="z-[101] hidden flex-1 justify-center px-2 md:flex lg:px-6">
+            <div className="w-max max-w-full">
+              <div className="flex items-center justify-center gap-0.5 lg:gap-1">
                 {NAV_STRUCTURE.map((block) => {
                   if (block.type === "link") {
                     const isActive = isNavItemActive(
@@ -388,10 +584,10 @@ export function Navigation() {
                         key={block.id}
                         href={block.href}
                         className={cn(
-                          "group relative shrink-0 rounded-lg px-2.5 py-2 text-[12px] font-medium tracking-[-0.01em] transition-colors duration-300 ease-out lg:px-3 lg:text-[13px]",
+                          "group relative shrink-0 rounded-lg px-2 py-2 text-[12px] font-medium tracking-[-0.01em] transition-colors duration-200 lg:px-3 lg:text-[13px]",
                           isActive
                             ? "text-foreground"
-                            : "text-foreground/48 hover:text-foreground/88",
+                            : "text-foreground/[0.56] hover:text-foreground",
                         )}
                       >
                         <span className="relative z-10 whitespace-nowrap">
@@ -399,7 +595,7 @@ export function Navigation() {
                         </span>
                         <span
                           className={cn(
-                            "pointer-events-none absolute bottom-0.5 left-2.5 right-2.5 h-[2px] origin-center rounded-full bg-gradient-to-r from-[#ff5a3c] via-[#ff3b1f] to-[#ff5a3c] transition-[transform,opacity] duration-300 [transition-timing-function:cubic-bezier(0.22,1,0.36,1)] lg:left-3 lg:right-3",
+                            "pointer-events-none absolute bottom-0.5 left-2 right-2 h-[2px] origin-center rounded-full bg-brand transition-[transform,opacity] duration-250 lg:left-3 lg:right-3",
                             isActive
                               ? "scale-x-100 opacity-100"
                               : "scale-x-0 opacity-0 group-hover:scale-x-100 group-hover:opacity-100",
@@ -410,6 +606,7 @@ export function Navigation() {
                     );
                   }
 
+                  const isOpen = openDropdown === block.id;
                   const groupActive = groupContainsActive(
                     block,
                     navActiveSection,
@@ -418,35 +615,39 @@ export function Navigation() {
                   return (
                     <div key={block.id} className="relative">
                       <button
+                        ref={(el) => {
+                          triggerRefs.current[block.id] = el;
+                        }}
                         type="button"
-                        aria-expanded={openDropdown === block.id}
+                        aria-expanded={isOpen}
                         aria-haspopup="menu"
                         onMouseEnter={() => setOpenDropdown(block.id)}
+                        onKeyDown={(e) => handleTriggerKeyDown(e, block.id)}
                         onClick={() =>
                           setOpenDropdown((d) =>
                             d === block.id ? null : block.id,
                           )
                         }
                         className={cn(
-                          "group relative flex shrink-0 items-center gap-1 rounded-lg px-2.5 py-2 text-left text-[12px] font-medium tracking-[-0.01em] transition-colors duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ff3b1f]/25 lg:gap-1.5 lg:px-3 lg:text-[13px]",
-                          groupActive || openDropdown === block.id
+                          "group relative flex shrink-0 items-center gap-1 rounded-lg px-2 py-2 text-left text-[12px] font-medium tracking-[-0.01em] transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand/30 lg:gap-1.5 lg:px-3 lg:text-[13px]",
+                          groupActive || isOpen
                             ? "text-foreground"
-                            : "text-foreground/48 hover:text-foreground/88",
+                            : "text-foreground/[0.56] hover:text-foreground",
                         )}
                       >
                         <span className="whitespace-nowrap">{block.label}</span>
                         <ChevronDown
                           className={cn(
-                            "h-3.5 w-3.5 shrink-0 opacity-55 transition-transform duration-300 lg:h-4 lg:w-4",
-                            openDropdown === block.id && "rotate-180",
+                            "h-3.5 w-3.5 shrink-0 opacity-55 transition-transform duration-200",
+                            isOpen && "rotate-180 text-brand opacity-100",
                           )}
                           strokeWidth={iconStroke}
                           aria-hidden
                         />
                         <span
                           className={cn(
-                            "pointer-events-none absolute bottom-0.5 left-2.5 right-2.5 h-[2px] origin-center rounded-full bg-gradient-to-r from-[#ff5a3c] via-[#ff3b1f] to-[#ff5a3c] transition-[transform,opacity] duration-300 [transition-timing-function:cubic-bezier(0.22,1,0.36,1)] lg:left-3 lg:right-3",
-                            groupActive
+                            "pointer-events-none absolute bottom-0.5 left-2 right-2 h-[2px] origin-center rounded-full bg-brand transition-[transform,opacity] duration-250 lg:left-3 lg:right-3",
+                            groupActive || isOpen
                               ? "scale-x-100 opacity-100"
                               : "scale-x-0 opacity-0 group-hover:scale-x-100 group-hover:opacity-100",
                           )}
@@ -457,41 +658,45 @@ export function Navigation() {
                   );
                 })}
               </div>
-
-              <AnimatePresence mode="wait">
-                {openNavGroup ? (
-                  <div className="absolute left-1/2 top-full z-[110] w-[min(calc(100vw-2rem),32rem)] -translate-x-1/2 pt-2.5 sm:w-[min(calc(100vw-2rem),38rem)] lg:w-[min(calc(100vw-2rem),44rem)]">
-                    <motion.div
-                      key={openNavGroup.id}
-                      role="menu"
-                      initial={{ opacity: 0, y: 6, scale: 0.99 }}
-                      animate={{ opacity: 1, y: 0, scale: 1 }}
-                      exit={{ opacity: 0, y: 4, scale: 0.99 }}
-                      transition={{
-                        duration: 0.2,
-                        ease: [0.22, 1, 0.36, 1],
-                      }}
-                      className="origin-top w-full rounded-[1.15rem] bg-gradient-to-b from-white/80 to-[#f8f8f7]/90 p-[1px] shadow-[0_24px_56px_-28px_rgba(10,10,10,0.2)] ring-1 ring-foreground/[0.06]"
-                    >
-                      <NavProcessSheet
-                        group={openNavGroup}
-                        activeSection={navActiveSection}
-                        pathname={pathname ?? ""}
-                        onPick={() => setOpenDropdown(null)}
-                      />
-                    </motion.div>
-                  </div>
-                ) : null}
-              </AnimatePresence>
             </div>
           </div>
 
-          <div className="relative z-[102] ml-auto flex shrink-0 items-center gap-2">
+          <AnimatePresence mode="wait">
+            {openNavGroup ? (
+              <div className="absolute inset-x-0 top-full z-[110] hidden pt-2 md:block">
+                <motion.div
+                  ref={desktopMenuRef}
+                  key={openNavGroup.id}
+                  role="menu"
+                  aria-label={`${openNavGroup.label} menu`}
+                  onKeyDown={handleMenuKeyDown}
+                  initial={{ opacity: 0, y: 6, scale: 0.992 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  exit={{ opacity: 0, y: 4, scale: 0.995 }}
+                  transition={{
+                    duration: 0.18,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                  className="origin-top"
+                >
+                  <DesktopDropdownPanel
+                    group={openNavGroup}
+                    activeSection={navActiveSection}
+                    pathname={pathname ?? ""}
+                    onPick={() => setOpenDropdown(null)}
+                  />
+                </motion.div>
+              </div>
+            ) : null}
+          </AnimatePresence>
+
+          <div className="relative z-[102] ml-auto flex shrink-0 items-center gap-2 lg:gap-3">
+            <MarketSelector variant="navbar" className="hidden md:inline-flex" />
             <Link
-              href="/contact"
+              href="/contact#inquiry-form"
               className={cn(
                 primaryGradientCtaClassName,
-                "shrink-0 !px-4 !py-2 text-[12px] xl:!px-5",
+                "hidden shrink-0 whitespace-nowrap !px-3.5 !py-2 text-[12px] lg:inline-flex xl:!px-5",
               )}
             >
               Start a project
@@ -499,21 +704,23 @@ export function Navigation() {
           </div>
 
           <button
+            ref={mobileToggleRef}
             type="button"
             onClick={() => setIsMobileMenuOpen((p) => !p)}
             aria-expanded={isMobileMenuOpen}
+            aria-controls="mobile-navigation-drawer"
             aria-label={isMobileMenuOpen ? "Close menu" : "Open menu"}
             className={cn(
-              "relative z-[101] rounded-xl p-2.5 transition-colors duration-300 md:hidden",
+              "relative z-[101] -mr-2 flex h-10 w-10 items-center justify-center rounded-xl transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand/30 md:hidden",
               isMobileMenuOpen
                 ? "text-foreground"
-                : "text-foreground/70 hover:bg-foreground/[0.04] hover:text-foreground",
+                : "text-foreground/75 hover:text-brand",
             )}
           >
             {isMobileMenuOpen ? (
-              <X className="h-5 w-5" strokeWidth={1.75} />
+              <X className="h-5 w-5" strokeWidth={1.85} />
             ) : (
-              <Menu className="h-5 w-5" strokeWidth={1.75} />
+              <Menu className="h-5 w-5" strokeWidth={1.85} />
             )}
           </button>
         </div>
@@ -527,41 +734,31 @@ export function Navigation() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              transition={{ duration: 0.25 }}
-              className="fixed inset-0 z-[98] bg-foreground/[0.12] backdrop-blur-[2px] md:hidden"
+              transition={{ duration: 0.2 }}
+              className="fixed inset-0 z-[98] bg-foreground/[0.18] backdrop-blur-[2px] md:hidden"
               aria-label="Close menu"
               onClick={() => setIsMobileMenuOpen(false)}
             />
             <motion.div
-              initial={{ opacity: 0, y: -12 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -8 }}
-              transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-              className="fixed left-0 right-0 top-[4rem] z-[99] mx-3 flex max-h-[min(85vh,calc(100dvh-4.5rem))] flex-col overflow-hidden rounded-2xl border border-foreground/[0.08] bg-white/95 shadow-[0_24px_64px_-28px_rgba(10,10,10,0.18)] backdrop-blur-xl md:hidden"
+              ref={mobileDrawerRef}
+              id="mobile-navigation-drawer"
+              role="dialog"
+              aria-modal="true"
+              aria-label="Mobile navigation menu"
+              initial={{ opacity: 0, y: -10, scale: 0.99 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: -8, scale: 0.99 }}
+              transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+              className="fixed left-0 right-0 top-[4.5rem] z-[99] mx-3 flex max-h-[min(82vh,calc(100dvh-5.5rem))] flex-col overflow-hidden rounded-2xl border border-foreground/[0.09] bg-surface-base shadow-[0_24px_64px_-24px_rgba(10,10,10,0.22)] md:hidden"
             >
-              <div className="flex flex-1 flex-col gap-1 overflow-y-auto p-2 pb-3 pt-3">
-                <div className="mb-2 grid grid-cols-2 gap-2 px-1">
-                  {MOBILE_QUICK_LINKS.map((item) => {
-                    const QuickIcon = item.icon;
-                    return (
-                      <Link
-                        key={item.id}
-                        href={item.href}
-                        onClick={() => setIsMobileMenuOpen(false)}
-                        className="flex min-h-[48px] flex-col items-center justify-center gap-1.5 rounded-xl border border-foreground/[0.08] bg-gradient-to-b from-white to-[#fafaf9] px-2 py-3 text-center text-[12px] font-semibold leading-tight text-foreground/85 shadow-[0_1px_0_rgba(255,255,255,1)_inset] transition-all hover:border-[#ff3b1f]/25 hover:shadow-[0_12px_28px_-18px_rgba(255,59,31,0.35)]"
-                      >
-                        <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#ff3b1f]/15 bg-[#ff3b1f]/[0.06]">
-                          <QuickIcon
-                            className="h-4 w-4 text-[#ff3b1f]"
-                            strokeWidth={1.65}
-                            aria-hidden
-                          />
-                        </span>
-                        {item.label}
-                      </Link>
-                    );
-                  })}
-                </div>
+              <div className="flex items-center justify-between gap-3 border-b border-foreground/[0.07] bg-secondary/70 px-4 py-3">
+                <MarketSelector
+                  variant="mobile"
+                  onSelect={() => setIsMobileMenuOpen(false)}
+                />
+              </div>
+
+              <div className="flex-1 divide-y divide-foreground/[0.07] overflow-y-auto">
                 {NAV_STRUCTURE.map((block) => {
                   if (block.type === "link") {
                     return (
@@ -569,9 +766,13 @@ export function Navigation() {
                         key={block.id}
                         href={block.href}
                         onClick={() => setIsMobileMenuOpen(false)}
-                        className="min-h-[48px] rounded-xl px-4 py-3.5 text-[16px] font-medium tracking-[-0.02em] text-foreground/85 transition-colors duration-200 hover:bg-[#ff3b1f]/[0.06] hover:text-foreground"
+                        className="flex min-h-[52px] items-center justify-between px-5 py-3.5 text-[15.5px] font-medium tracking-[-0.015em] text-foreground transition-colors hover:bg-secondary/60"
                       >
                         {block.label}
+                        <ArrowUpRight
+                          className="h-4 w-4 text-foreground/35"
+                          aria-hidden
+                        />
                       </Link>
                     );
                   }
@@ -582,104 +783,156 @@ export function Navigation() {
                     navActiveSection,
                     pathname ?? "",
                   );
+                  const panelId = `mobile-group-${block.id}`;
+                  const items = flattenGroupItems(block);
 
                   return (
-                    <div
-                      key={block.id}
-                      className="rounded-xl border border-transparent"
-                    >
+                    <div key={block.id}>
                       <button
                         type="button"
+                        aria-expanded={expanded}
+                        aria-controls={panelId}
                         onClick={() =>
                           setMobileOpenGroup((g) =>
                             g === block.id ? null : block.id,
                           )
                         }
                         className={cn(
-                          "flex min-h-[48px] w-full items-center justify-between rounded-xl px-4 py-3.5 text-left text-[16px] font-medium tracking-[-0.02em] transition-colors",
-                          groupActive
-                            ? "bg-[#ff3b1f]/[0.07] text-foreground"
-                            : "text-foreground/85 hover:bg-foreground/[0.04]",
+                          "flex min-h-[54px] w-full items-center justify-between px-5 py-3.5 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand/35",
+                          expanded ? "bg-secondary/55" : "bg-surface-base hover:bg-secondary/40",
                         )}
                       >
-                        <span className="flex items-center gap-3">
-                          <NavIconBadge
-                            icon={block.icon}
-                            active={groupActive}
-                          />
-                          {block.label}
+                        <span className="flex items-center gap-2.5">
+                          <span
+                            className={cn(
+                              "font-poppins text-[15.5px] font-medium tracking-[-0.015em]",
+                              groupActive || expanded
+                                ? "text-foreground"
+                                : "text-foreground/[0.85]",
+                            )}
+                          >
+                            {block.label}
+                          </span>
+                          {groupActive ? (
+                            <span
+                              className="h-1.5 w-1.5 rounded-full bg-brand"
+                              aria-hidden
+                            />
+                          ) : null}
                         </span>
                         <ChevronDown
                           className={cn(
-                            "h-5 w-5 shrink-0 opacity-50 transition-transform duration-300",
-                            expanded && "rotate-180",
+                            "h-4 w-4 shrink-0 text-foreground/45 transition-transform duration-200",
+                            expanded && "rotate-180 text-brand",
                           )}
-                          strokeWidth={1.75}
+                          strokeWidth={2}
+                          aria-hidden
                         />
                       </button>
+
                       <AnimatePresence initial={false}>
-                        {expanded && (
+                        {expanded ? (
                           <motion.div
+                            id={panelId}
                             initial={{ height: 0, opacity: 0 }}
                             animate={{ height: "auto", opacity: 1 }}
                             exit={{ height: 0, opacity: 0 }}
                             transition={{
-                              duration: 0.25,
+                              duration: 0.22,
                               ease: [0.22, 1, 0.36, 1],
                             }}
-                            className="overflow-hidden pl-2"
+                            className="overflow-hidden border-t border-foreground/[0.06] bg-secondary/45"
                           >
-                            <div className="border-l border-foreground/[0.08] pb-2 pl-3 pt-1">
-                              {flattenGroupItems(block).map((item) => {
+                            <ul className="divide-y divide-foreground/[0.05]">
+                              {items.map((item) => {
                                 const itemActive = isNavItemActive(
                                   item,
                                   pathname ?? "",
                                   navActiveSection,
                                 );
+                                const desc = NAV_ITEM_DESCRIPTIONS[item.id];
                                 return (
-                                  <Link
-                                    key={item.id}
-                                    href={item.href}
-                                    onClick={() => {
-                                      setIsMobileMenuOpen(false);
-                                      setMobileOpenGroup(null);
-                                    }}
-                                    className="group/ms flex min-h-[48px] items-center gap-3 rounded-xl px-3 py-3 text-[15px] font-medium text-foreground/85 transition-colors hover:bg-[#ff3b1f]/[0.06] hover:text-[#ff3b1f]"
-                                  >
-                                    <NavIconBadge
-                                      icon={item.icon}
-                                      active={itemActive}
-                                    />
-                                    {item.label}
-                                  </Link>
+                                  <li key={item.id}>
+                                    <Link
+                                      href={item.href}
+                                      onClick={() => {
+                                        setIsMobileMenuOpen(false);
+                                        setMobileOpenGroup(null);
+                                      }}
+                                      className={cn(
+                                        "flex min-h-[48px] items-center justify-between gap-3 px-5 py-3 transition-colors active:bg-secondary",
+                                        itemActive
+                                          ? "bg-brand/[0.05]"
+                                          : "hover:bg-secondary/75",
+                                      )}
+                                    >
+                                      <div className="min-w-0">
+                                        <p
+                                          className={cn(
+                                            "font-poppins text-[14px] font-medium leading-snug",
+                                            itemActive
+                                              ? "text-brand"
+                                              : "text-foreground/[0.88]",
+                                          )}
+                                        >
+                                          {item.label}
+                                        </p>
+                                        {desc ? (
+                                          <p className="mt-0.5 text-[12px] leading-snug text-foreground/[0.52]">
+                                            {desc}
+                                          </p>
+                                        ) : null}
+                                      </div>
+                                      <ArrowUpRight
+                                        className={cn(
+                                          "h-3.5 w-3.5 shrink-0",
+                                          itemActive
+                                            ? "text-brand"
+                                            : "text-foreground/[0.3]",
+                                        )}
+                                        aria-hidden
+                                      />
+                                    </Link>
+                                  </li>
                                 );
                               })}
-                            </div>
+                            </ul>
                           </motion.div>
-                        )}
+                        ) : null}
                       </AnimatePresence>
                     </div>
                   );
                 })}
               </div>
-              <div className="shrink-0 border-t border-foreground/[0.08] bg-white/95 p-3">
+
+              <div className="shrink-0 border-t border-foreground/[0.08] bg-secondary/50 p-4">
                 <Link
-                  href="/contact"
+                  href="/contact#inquiry-form"
                   onClick={() => setIsMobileMenuOpen(false)}
                   className={cn(
                     primaryGradientCtaClassName,
-                    "mb-2 w-full justify-center py-3.5",
+                    "w-full justify-center py-3",
                   )}
                 >
                   Start a project
                 </Link>
-                <Link
-                  href="/contact#inquiry-form"
-                  onClick={() => setIsMobileMenuOpen(false)}
-                  className="flex min-h-[44px] w-full items-center justify-center rounded-xl border border-foreground/15 text-[13px] font-semibold text-foreground/75"
-                >
-                  Project brief form
-                </Link>
+                <div className="mt-3 flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 text-[12px] text-foreground/[0.56]">
+                  <a
+                    href={`mailto:${CONTACT_EMAIL}`}
+                    className="hover:text-brand"
+                  >
+                    {CONTACT_EMAIL}
+                  </a>
+                  <span className="text-foreground/25" aria-hidden>
+                    ·
+                  </span>
+                  <a
+                    href={`tel:${CONTACT_PHONE_E164}`}
+                    className="hover:text-brand"
+                  >
+                    {CONTACT_PHONE_DISPLAY}
+                  </a>
+                </div>
               </div>
             </motion.div>
           </>

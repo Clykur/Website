@@ -1,12 +1,13 @@
-/* TEAM */
-Company: Clykur
+/* FOUNDER & PROPRIETOR */
+Name: Chandu Kalluru
+Company: CLYKUR (Sole proprietorship)
 Site: https://www.clykur.com
 Contact: info@clykur.com
-Location: Bengaluru, Karnataka, India (remote-first, global clients)
+Location: Bengaluru, Karnataka, India (remote-first, India & international)
 
 /* THANKS */
 Built with: Next.js, React, TypeScript, Tailwind CSS, Vercel
 
 /* SITE */
-Last update: 2026-06-02
+Last update: 2026-12-28
 Standards: HTML5, WCAG-oriented patterns, structured data (Organization, Service, FAQ, Breadcrumb)

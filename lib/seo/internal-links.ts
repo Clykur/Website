@@ -19,11 +19,6 @@ const SERVICE_EXTRA: Record<string, SeoRelatedLink[]> = {
   "startup-mvp-development": [
     { href: "/blog/mvp-development-cost-2026", label: "MVP cost guide 2026" },
     { href: "/mvp-for-us-saas-founders", label: "MVP for US SaaS founders" },
-    { href: "/services/mvp-development", label: "MVP development" },
-  ],
-  "mvp-development": [
-    { href: "/blog/mvp-development-cost-2026", label: "MVP cost guide 2026" },
-    { href: "/industries/startups", label: "Startups" },
   ],
   "ui-ux-design": [
     { href: "/services/web-development", label: "Web development" },
@@ -53,7 +48,7 @@ export function mergeRelatedLinks(page: SeoLandingPage): SeoRelatedLink[] {
 
   push({
     href: "/contact",
-    label: "Contact Clykur",
+    label: "Contact CLYKUR",
     description: "Start a project",
   });
   if (!seen.has("/case-studies")) {

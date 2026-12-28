@@ -1,275 +1,469 @@
 import Link from "next/link";
-import { LEGAL_MAILTO } from "@/lib/legal-entity";
+import { LEGAL_ENTITY, LEGAL_MAILTO } from "@/lib/legal-entity";
+import { SITE_URL } from "@/lib/site-config";
+import { PrivacyPreferencesButton } from "@/components/analytics/privacy-preferences-button";
 import {
   LEGAL_VENUE_CITY,
   LegalPageShell,
   LegalSection,
+  legalCalloutClass,
   legalDividerClass,
   legalH3Class,
   legalPClass,
   legalUlClass,
 } from "./legal-page-shell";
-import { cn } from "@/lib/utils";
 
-const UPDATED = "16 April 2026";
+const UPDATED = "29 December 2026 (draft pending owner & legal review)";
 
-const cookieCategoryListClass = cn(legalUlClass, "space-y-6 md:space-y-7");
+const PROCESSORS = [
+  {
+    provider: "Vercel",
+    role: "Hosting, CDN, serverless & edge execution, operational request logs",
+    status: "Active in production",
+    data: "IP address, HTTP request metadata, server logs, static/SSR delivery",
+    region: "Global edge & configured deployment region (confirm in dashboard)",
+  },
+  {
+    provider: "Supabase",
+    role: "PostgreSQL database, RAG knowledge vector store, private resume file storage",
+    status: "Active when env vars are set",
+    data: "RAG chunks (public site content); careers application rows & private resume files (if hiring is open)",
+    region: "Configured Supabase project region (confirm in dashboard)",
+  },
+  {
+    provider: "Resend",
+    role: "Transactional email delivery for contact inquiries and careers acknowledgments",
+    status: "Active when env vars are set",
+    data: "Sender/recipient name, email address, message content, inquiry metadata",
+    region: "USA / global email infrastructure (verify DPA)",
+  },
+  {
+    provider: "Google Gemini API",
+    role: "AI chatbot embeddings and streaming response generation",
+    status: "Active when API key is set and a visitor uses chat",
+    data: "User-submitted chat prompts and retrieved public site context (do not enter confidential or sensitive data)",
+    region: "USA / Google global infrastructure",
+  },
+  {
+    provider: "Cloudflare Turnstile",
+    role: "Bot and spam verification on contact, chat, and careers forms",
+    status: "Optional / active when Turnstile keys are set",
+    data: "Challenge token, browser/device risk signals, IP address",
+    region: "Global Cloudflare edge network",
+  },
+  {
+    provider: "Upstash Redis",
+    role: "Distributed rate limiting for contact, chat, and careers submissions",
+    status: "Optional / active when Upstash vars are set (in-memory fallback otherwise)",
+    data: "IP address / hashed rate-limit keys, optional chat session key, request counts (Ratelimit analytics enabled)",
+    region: "Configured Upstash database region (confirm in dashboard)",
+  },
+  {
+    provider: "Sentry",
+    role: "Error reporting and limited performance tracing (10% sample rate)",
+    status: "Configured in client, server, and edge runtimes",
+    data: "Sanitized error messages, stack traces, route paths. sendDefaultPii is false, Session Replay is disabled, console logs are not forwarded, and sensitive headers/inputs/emails are scrubbed before send.",
+    region: "USA (ingest.us.sentry.io)",
+  },
+  {
+    provider: "Google Analytics 4",
+    role: "Aggregated traffic and page-view analytics (ad signals disabled)",
+    status: "Optional; loads ONLY if env ID is set AND visitor opts in",
+    data: "Page views, pseudonymous client ID, device/browser metadata, approximate location (anonymize_ip enabled)",
+    region: "USA / Google global infrastructure",
+  },
+  {
+    provider: "Microsoft Clarity",
+    role: "Interaction heatmaps and usability diagnostics",
+    status: "Optional; loads ONLY if env ID is set AND visitor opts in",
+    data: "Aggregated interaction events, scroll/click patterns, device/viewport metadata",
+    region: "USA / Microsoft global infrastructure",
+  },
+  {
+    provider: "PostHog",
+    role: "Product event analytics (autocapture and session recording disabled)",
+    status: "Optional; loads ONLY if env key is set AND visitor opts in",
+    data: "Page-view events, pseudonymous distinct ID, masked text/attributes",
+    region: "Configured PostHog host (default: us.i.posthog.com)",
+  },
+] as const;
 
 export function PrivacyPage() {
   return (
     <LegalPageShell
       title="Privacy Policy"
-      introSummary="This policy explains what data we collect, why we use it, and how we protect it."
-      intro="This Privacy Policy describes how Clykur collects, processes, stores, and shares personal data when you visit our website, communicate with us, or contract for our services. We align with the Digital Personal Data Protection Act, 2023 (“DPDP Act”) and rules thereunder (as and when notified and enforceable). We also follow sensible practice for transparency, security, and legitimate business needs, for clients in India and overseas, while respecting your rights."
+      introSummary="Draft policy describing what personal data CLYKUR processes, which service providers are wired into this website, how consent works, and your rights."
+      intro={`This Privacy Policy explains how CLYKUR, a one-person, founder-led Indian sole proprietorship operated by ${LEGAL_ENTITY.proprietorName}, handles personal data when you visit ${SITE_URL}, submit an inquiry, use the website assistant, or contact us by email or WhatsApp. It is prepared as a transparent operational draft aligned with India's Digital Personal Data Protection Act, 2023 (DPDP Act), Digital Personal Data Protection Rules, 2025 (Gazette Notification G.S.R. 846(E)), transitional IT Act / SPDI Rules, 2011, and applicable international privacy principles. This page does not constitute legal certification.`}
       lastUpdated={UPDATED}
     >
       <LegalSection id="controller" title="1. Data fiduciary and contact">
         <p className={legalPClass}>
-          Clykur operates from{" "}
-          <strong className="text-foreground/78">{LEGAL_VENUE_CITY}</strong>. We
-          act as the{" "}
-          <strong className="text-foreground/78">data fiduciary</strong> for
-          personal data processed through this website and for typical
-          business-development activities.
+          <strong className="text-foreground/[0.78]">
+            {LEGAL_ENTITY.legalName}
+          </strong>{" "}
+          ({LEGAL_ENTITY.businessStructure}, trade name{" "}
+          <strong className="text-foreground/[0.78]">
+            {LEGAL_ENTITY.tradeName}
+          </strong>
+          ) operates from{" "}
+          <strong className="text-foreground/[0.78]">{LEGAL_VENUE_CITY}</strong>.
+          For personal data collected through this website and direct project
+          inquiries, CLYKUR acts as the{" "}
+          <strong className="text-foreground/[0.78]">data fiduciary</strong> (or
+          controller under GDPR/UK GDPR where applicable).
         </p>
         <p className={legalPClass}>
-          If a separate agreement names another entity (for example a group
-          company) as controller for a specific product, that document controls
-          for that product.
-        </p>
-        <p className={legalPClass}>
-          For privacy rights requests, security incidents involving your data,
-          or questions about this Policy, contact{" "}
+          For privacy requests, questions about this Policy, or data-related
+          concerns, email{" "}
           <a
             href="mailto:info@clykur.com?subject=Privacy%20request"
-            className="font-medium text-[#ff3b1f] underline-offset-2 hover:underline"
+            className="font-medium text-brand underline-offset-2 hover:underline"
           >
             info@clykur.com
           </a>{" "}
-          with the subject line “Privacy request”.
+          with the subject line &quot;Privacy request&quot;. Reasonable identity
+          verification may be requested before fulfilling access, correction, or
+          erasure requests.
         </p>
-        <p className={legalPClass}>
-          We may ask reasonable questions to confirm your identity before we
-          disclose or correct information.
-        </p>
-        <p className={legalPClass}>
-          Where the DPDP Act requires a named grievance or data protection
-          contact, the same channel applies until we publish a dedicated role on
-          this page. We will respond within timelines the law prescribes when
-          those rules are in force.
-        </p>
+        <div className={legalCalloutClass}>
+          <p className="text-[13.5px] leading-relaxed text-foreground/[0.72]">
+            <strong className="font-semibold text-foreground/[0.9]">
+              Owner input required (DPDP Grievance Contact):
+            </strong>{" "}
+            A separate named Grievance Officer or Data Protection Officer has not
+            yet been appointed or published. Until the business owner designates
+            a dedicated contact (required ahead of DPDP Rules Phase 3
+            enforcement on 13 May 2027), privacy inquiries are routed to{" "}
+            <a
+              href="mailto:info@clykur.com?subject=Privacy%20grievance"
+              className="font-medium text-brand hover:underline"
+            >
+              info@clykur.com
+            </a>{" "}
+            for review by Chandu Kalluru.
+          </p>
+        </div>
       </LegalSection>
 
       <hr className={legalDividerClass} />
 
-      <LegalSection id="collect" title="2. Categories of personal data">
+      <LegalSection id="collect" title="2. Data we collect and sources">
         <p className={legalPClass}>
-          The data we process depends on how you interact with us. We practise{" "}
-          <strong className="text-foreground/78">data minimisation</strong>: we
-          collect what is necessary, relevant, and not excessive for the
-          purposes we state.
+          We follow data minimisation and collect only what is relevant to each
+          website interaction:
         </p>
         <ul className={legalUlClass}>
           <li>
-            <strong className="text-foreground/78">
-              Identifiers and professional context:
+            <strong className="text-foreground/[0.78]">
+              Contact form &amp; direct inquiries:
             </strong>{" "}
-            full name, work email, telephone, job title, organisation, industry,
-            billing address, GSTIN or other tax identifiers you provide, and
-            names of signatories.
+            name, email address, optional company name, optional timeline and
+            budget band, and project message details you submit through{" "}
+            <Link href="/contact" className="text-brand hover:underline">
+              /contact
+            </Link>{" "}
+            or send directly via email or WhatsApp.
           </li>
           <li>
-            <strong className="text-foreground/78">
-              Usage and device data:
+            <strong className="text-foreground/[0.78]">
+              Website AI assistant (/api/chat):
             </strong>{" "}
-            IP address, cookie IDs, browser type and language, device category,
-            approximate location from IP, referring URL, pages viewed, scroll or
-            click analytics where we use them, timestamps, and diagnostic logs
-            we need for security.
+            messages you type into the chat widget and an ephemeral chat session
+            identifier used solely for rate limiting. Chat messages are sent to
+            the Google Gemini API to generate responses grounded in public site
+            content. Please do not submit passwords, payment details, government
+            IDs, health records, or confidential business information in the
+            chat.
           </li>
           <li>
-            <strong className="text-foreground/78">
-              Engagement and project data:
+            <strong className="text-foreground/[0.78]">
+              Careers applications (when hiring is open):
             </strong>{" "}
-            messages; call recordings only if you consent; meeting notes you
-            share; support tickets; repository identifiers; and configuration
-            details we need to deliver Services.
+            CLYKUR currently has{" "}
+            <strong className="text-foreground/[0.78]">no open positions</strong>
+            . If a role is opened in the future, application submissions collect
+            name, email, phone, optional LinkedIn/portfolio URLs, optional cover
+            note, and an uploaded resume (PDF, DOC, or DOCX, max 5 MB) stored in
+            a private bucket.
           </li>
           <li>
-            <strong className="text-foreground/78">
-              Financial and compliance:
+            <strong className="text-foreground/[0.78]">
+              Security &amp; operational logs:
             </strong>{" "}
-            bank or payment metadata, invoices, credit checks where the law
-            allows, and know-your-customer documents if a higher-risk engagement
-            requires them.
+            IP address and request metadata processed transiently for rate
+            limiting, origin checks, spam mitigation, and sanitized error
+            diagnostics.
+          </li>
+          <li>
+            <strong className="text-foreground/[0.78]">
+              Optional analytics (only with explicit consent):
+            </strong>{" "}
+            if you click Accept on the privacy banner or enable analytics in
+            Privacy Preferences, configured analytics tools may collect
+            pseudonymous page-view, device, browser, and interaction metrics.
+            Without opt-in consent, these scripts do not initialize.
           </li>
         </ul>
-        <p className={legalPClass}>
-          We do not knowingly collect sensitive personal data within the meaning
-          of the DPDP Act through our marketing website unless you send it
-          voluntarily (for example health information in an unsolicited email).
-        </p>
-        <p className={legalPClass}>
-          Please do not share unnecessary sensitive data through unsecured
-          channels.
-        </p>
       </LegalSection>
 
       <hr className={legalDividerClass} />
 
-      <LegalSection id="bases" title="3. Purposes and lawful bases">
-        <p className={legalPClass}>
-          We process personal data for purposes that include:
-        </p>
+      <LegalSection id="bases" title="3. Purposes and lawful grounds">
         <ul className={legalUlClass}>
           <li>
-            <strong className="text-foreground/78">
+            <strong className="text-foreground/[0.78]">
+              Responding to inquiries &amp; pre-contract steps:
+            </strong>{" "}
+            reviewing project briefs, replying to emails, and preparing proposals
+            when you voluntarily contact us.
+          </li>
+          <li>
+            <strong className="text-foreground/[0.78]">
               Contract performance:
             </strong>{" "}
-            negotiating, executing, and delivering statements of work;
-            invoicing; and support.
+            delivering agreed software engineering services, invoicing, and
+            project communication.
           </li>
           <li>
-            <strong className="text-foreground/78">Consent:</strong> marketing
-            communications, non-essential cookies, or optional surveys. If you
-            withdraw consent, we stop that processing unless another lawful
-            basis applies.
-          </li>
-          <li>
-            <strong className="text-foreground/78">
-              Legitimate interests:
+            <strong className="text-foreground/[0.78]">
+              Explicit consent (opt-in):
             </strong>{" "}
-            securing networks, keeping the website reliable, limited business
-            analytics, and asserting legal claims, while respecting your rights.
+            optional website analytics (GA4, Microsoft Clarity, PostHog). You
+            may withdraw consent at any time; continued browsing is never
+            treated as consent.
           </li>
           <li>
-            <strong className="text-foreground/78">Legal obligation:</strong>{" "}
-            tax and accounting; responding to lawful government requests after
-            appropriate review; and complying with court orders.
+            <strong className="text-foreground/[0.78]">
+              Security, abuse prevention &amp; site reliability:
+            </strong>{" "}
+            rate limiting, honeypot/Turnstile checks, and PII-scrubbed Sentry
+            error monitoring (Session Replay disabled; 10% trace sampling).
+          </li>
+          <li>
+            <strong className="text-foreground/[0.78]">
+              Legal obligations:
+            </strong>{" "}
+            Indian tax, MSME, accounting records, and lawful regulatory or court
+            requests.
           </li>
         </ul>
         <p className={legalPClass}>
-          Automated decision-making that produces legal or similarly significant
-          effects is not central to how we run this website today.
-        </p>
-        <p className={legalPClass}>
-          If that changes, we will update this Policy and give clear information
-          about the logic involved and your rights.
+          The website assistant provides automated informational replies only.
+          We do not use automated decision-making or profiling that produces
+          legal or similarly significant effects.
         </p>
       </LegalSection>
 
       <hr className={legalDividerClass} />
 
-      <LegalSection id="cookies" title="4. Cookies and similar technologies">
+      <LegalSection id="cookies" title="4. Cookies, storage, and preferences">
         <p className={legalPClass}>
-          We use cookies, local storage, pixels, or SDKs where needed to operate
-          and measure our digital properties.
-        </p>
-        <p className={legalPClass}>
-          You can control many cookies in your browser. If you block strictly
-          necessary cookies, some features (such as login or security) may not
-          work.
+          Non-essential analytics cookies and scripts are{" "}
+          <strong className="text-foreground/[0.78]">
+            blocked by default
+          </strong>{" "}
+          until you affirmatively opt in. Rejecting non-essential cookies
+          prevents analytics scripts from loading and clears known analytics
+          cookies if previously set.
         </p>
         <h3 className={legalH3Class}>Strictly necessary</h3>
-        <ul className={cookieCategoryListClass}>
-          <li>Session continuity and secure operation.</li>
-          <li>Load balancing and bot mitigation.</li>
+        <ul className={legalUlClass}>
           <li>
-            Storing your cookie or consent preferences where we offer a choice.
+            <code className="rounded bg-foreground/[0.05] px-1 py-0.5 font-mono text-[12px]">
+              clykur_consent
+            </code>{" "}
+            cookie and{" "}
+            <code className="rounded bg-foreground/[0.05] px-1 py-0.5 font-mono text-[12px]">
+              clykur_consent_v1
+            </code>{" "}
+            localStorage entry (180-day duration,{" "}
+            <code className="rounded bg-foreground/[0.05] px-1 py-0.5 font-mono text-[12px]">
+              SameSite=Lax
+            </code>
+            ) recording your consent choice.
+          </li>
+          <li>
+            <code className="rounded bg-foreground/[0.05] px-1 py-0.5 font-mono text-[12px]">
+              clykur_market
+            </code>{" "}
+            cookie (1-year duration,{" "}
+            <code className="rounded bg-foreground/[0.05] px-1 py-0.5 font-mono text-[12px]">
+              SameSite=Lax
+            </code>
+            ) remembering your selected India or Global market experience so
+            pages render consistently with matching INR or USD qualification
+            defaults.
+          </li>
+          <li>
+            <code className="rounded bg-foreground/[0.05] px-1 py-0.5 font-mono text-[12px]">
+              clykur_intro_brush_seen
+            </code>{" "}
+            sessionStorage flag (current browser tab session only) so the
+            opening brand animation plays once per session instead of repeating
+            on every navigation.
+          </li>
+          <li>
+            Security and bot-mitigation tokens set by Cloudflare Turnstile when
+            enabled on forms or chat.
           </li>
         </ul>
-        <h3 className={legalH3Class}>Analytics</h3>
-        <ul className={cookieCategoryListClass}>
+        <h3 className={legalH3Class}>Optional analytics (off by default)</h3>
+        <ul className={legalUlClass}>
           <li>
-            Aggregated or pseudonymous insight into navigation paths and
-            conversion funnels, so we can improve the site.
+            Google Analytics 4, Microsoft Clarity, and PostHog load only if both
+            (a) the corresponding environment ID is configured in production,
+            and (b) you explicitly choose to accept analytics.
+          </li>
+          <li>
+            PostHog is configured with autocapture disabled, session recording
+            disabled, text/attribute masking enabled, and{" "}
+            <code className="rounded bg-foreground/[0.05] px-1 py-0.5 font-mono text-[12px]">
+              person_profiles: &apos;identified_only&apos;
+            </code>
+            . Google Analytics ad signals and personalization signals are
+            disabled.
           </li>
         </ul>
-        <h3 className={legalH3Class}>Functional</h3>
-        <ul className={cookieCategoryListClass}>
-          <li>
-            Remembering UI choices such as language, where we provide that
-            option.
-          </li>
-        </ul>
+        <p className={legalPClass}>
+          You can review, accept, reject, or withdraw analytics consent at any
+          time:{" "}
+          <PrivacyPreferencesButton className="font-semibold text-brand underline underline-offset-2 hover:opacity-85" />
+          .
+        </p>
       </LegalSection>
 
       <hr className={legalDividerClass} />
 
       <LegalSection
         id="sharing"
-        title="5. Processors, sharing, and cross-border transfers"
+        title="5. Service providers (processors) in this application"
       >
         <p className={legalPClass}>
-          We share personal data with vendors who process it on our instructions
-          (“processors”). That includes providers of cloud infrastructure,
-          email, CRM, analytics, accounting, and collaboration tools.
+          The table below lists every third-party provider referenced in the
+          CLYKUR codebase, its role, and whether processing is conditional on
+          environment configuration or visitor consent. The business owner must
+          verify which optional environment variables are actively set in the
+          live hosting dashboard before treating any optional provider as active
+          in production.
         </p>
+        <div className="overflow-x-auto rounded-xl border border-foreground/[0.08]">
+          <table className="w-full min-w-[640px] border-collapse text-left text-[13px] leading-relaxed">
+            <thead>
+              <tr className="border-b border-foreground/[0.08] bg-secondary/70 text-[11px] font-semibold uppercase tracking-[0.12em] text-foreground/[0.62]">
+                <th className="px-4 py-3">Provider</th>
+                <th className="px-4 py-3">Role</th>
+                <th className="px-4 py-3">Activation status</th>
+                <th className="px-4 py-3">Data handled</th>
+                <th className="px-4 py-3">Region / notes</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-foreground/[0.06] text-foreground/[0.68]">
+              {PROCESSORS.map((row) => (
+                <tr key={row.provider} className="align-top">
+                  <td className="px-4 py-3 font-semibold text-foreground/[0.86]">
+                    {row.provider}
+                  </td>
+                  <td className="px-4 py-3">{row.role}</td>
+                  <td className="px-4 py-3">{row.status}</td>
+                  <td className="px-4 py-3">{row.data}</td>
+                  <td className="px-4 py-3">{row.region}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
         <p className={legalPClass}>
-          Our contracts require confidentiality, appropriate security, and help
-          with data-subject requests where that is practical.
-        </p>
-        <p className={legalPClass}>
-          <strong className="text-foreground/78">
-            Data Processing Agreement (DPA):
-          </strong>{" "}
-          available upon request when Clykur processes personal data on your
-          instructions as a processor. Email{" "}
+          We do not sell personal data. When CLYKUR acts as a processor for a
+          client&apos;s own project data, a Data Processing Agreement (DPA) can
+          be requested via{" "}
           <a
             href={LEGAL_MAILTO.dpa}
-            className="font-medium text-[#ff3b1f] hover:underline"
+            className="font-medium text-brand hover:underline"
           >
             info@clykur.com
-          </a>{" "}
-          with subject &quot;DPA request&quot; and your company name, product,
-          and regions involved. See our{" "}
+          </a>
+          . See our{" "}
           <Link
             href="/compliance"
-            className="font-medium text-[#ff3b1f] hover:underline"
+            className="font-medium text-brand hover:underline"
           >
             Compliance
           </Link>{" "}
-          page for more procurement information.
+          page for registration details.
         </p>
         <p className={legalPClass}>
-          Personal data may leave India when we serve international clients or
-          use global cloud regions.
-        </p>
-        <p className={legalPClass}>
-          Where the DPDP Act limits transfers, we use permitted mechanisms, for
-          example government notifications, standard contractual clauses,
-          approved intra-group schemes, or your explicit consent, and we
-          document what the final rules require.
-        </p>
-        <p className={legalPClass}>
-          We do not sell personal data in the usual sense of trading mailing
-          lists for cash. We disclose data for operations, legal compliance, or
-          contract performance.
+          <strong className="text-foreground/[0.78]">
+            International transfers:
+          </strong>{" "}
+          Using global cloud providers means personal data submitted through
+          this website may be processed outside India (including in the United
+          States or other regions where providers operate). We rely on vendor
+          terms, contractual safeguards where available (such as Standard
+          Contractual Clauses for EEA/UK transfers), and will align with any
+          Government of India cross-border restrictions notified under Rule 15
+          of the DPDP Rules.
         </p>
       </LegalSection>
 
       <hr className={legalDividerClass} />
 
-      <LegalSection id="retention" title="6. Retention">
+      <LegalSection
+        id="resumes"
+        title="6. Contact inquiries, resumes, and retention"
+      >
         <p className={legalPClass}>
-          How long we keep data depends on statute, dispute risk, and genuine
-          business need.
+          Uploaded resumes are stored in a{" "}
+          <strong className="text-foreground/[0.78]">private</strong> Supabase
+          Storage bucket (service-role-only Row Level Security; never publicly
+          listed). Files are validated for extension, magic-byte signature, and
+          a 5 MB size cap before upload. If saving an application record fails,
+          the uploaded file is deleted automatically. Internal signed download
+          links expire after 15 minutes.
+        </p>
+        <p className={legalPClass}>
+          Proposed operational retention targets (manual review; automated
+          scheduled deletion jobs are not yet implemented in code):
         </p>
         <ul className={legalUlClass}>
           <li>
-            We observe statutory minima where they apply (for example certain
-            Indian tax records for up to seven years when relevant).
+            <strong className="text-foreground/[0.78]">
+              Contact inquiries &amp; emails:
+            </strong>{" "}
+            retained while discussing or delivering a project and up to 24
+            months after the last substantive exchange if no engagement proceeds
+            (or longer where required for tax/accounting records, typically up
+            to 7 to 8 years under Indian law).
           </li>
           <li>
-            We align with limitation periods that could affect legal claims.
+            <strong className="text-foreground/[0.78]">
+              Careers applications &amp; resumes:
+            </strong>{" "}
+            retained only while evaluating an active role and up to 6 to 12
+            months thereafter unless earlier deletion is requested or longer
+            retention is explicitly consented to.
           </li>
           <li>
-            We refresh or delete marketing contacts after bounces, unsubscribe,
-            or long inactivity.
+            <strong className="text-foreground/[0.78]">
+              AI chat messages:
+            </strong>{" "}
+            CLYKUR&apos;s application does not store full chat transcripts in
+            its database; server logs store only message length and a hash in
+            production. Prompts are sent transiently to Google Gemini API to
+            generate replies.
           </li>
           <li>
-            Project material may sit in encrypted backups with tight access
-            until our deletion cycle finishes.
+            <strong className="text-foreground/[0.78]">
+              Rate-limit keys &amp; Sentry diagnostics:
+            </strong>{" "}
+            rate-limit windows expire automatically (60 seconds to 24 hours).
+            Sentry event retention follows your configured Sentry plan settings.
+          </li>
+          <li>
+            <strong className="text-foreground/[0.78]">
+              Consent preference:
+            </strong>{" "}
+            stored in your browser for up to 180 days or until you clear browser
+            storage or change your choice.
           </li>
         </ul>
       </LegalSection>
@@ -278,89 +472,174 @@ export function PrivacyPage() {
 
       <LegalSection id="security" title="7. Security measures">
         <p className={legalPClass}>
-          We use administrative, technical, and organisational measures that
-          match the risk. Examples include role-based access, MFA on sensitive
-          systems, encryption in transit, logging and alerts, vendor reviews,
-          and staff confidentiality training.
+          Technical and operational safeguards implemented in this codebase
+          include HTTPS/HSTS headers,{" "}
+          <code className="rounded bg-foreground/[0.05] px-1 py-0.5 font-mono text-[12px]">
+            Content-Security-Policy-Report-Only
+          </code>
+          , strict server-only secret separation, Zod input validation, HTML
+          escaping on outbound contact emails, rate limiting, conditional
+          Turnstile bot protection, magic-byte file-upload checks, private
+          resume storage, and Sentry event/breadcrumb scrubbing with Session
+          Replay disabled and{" "}
+          <code className="rounded bg-foreground/[0.05] px-1 py-0.5 font-mono text-[12px]">
+            sendDefaultPii: false
+          </code>
+          .
         </p>
         <p className={legalPClass}>
-          No online system is perfectly secure. Please use strong passwords,
-          guard API tokens, and tell us promptly if you suspect an incident.
+          No internet system is completely immune to risk. Please report any
+          suspected security issue to{" "}
+          <a
+            href={LEGAL_MAILTO.security}
+            className="font-medium text-brand hover:underline"
+          >
+            info@clykur.com
+          </a>
+          . CLYKUR does not claim SOC 2, ISO 27001, or HIPAA certification.
         </p>
       </LegalSection>
 
       <hr className={legalDividerClass} />
 
-      <LegalSection id="rights" title="8. Your rights and how to exercise them">
+      <LegalSection
+        id="india-dpdp"
+        title="8. India (DPDP Act, 2023, DPDP Rules, 2025 & IT Act / SPDI Rules)"
+      >
         <p className={legalPClass}>
-          Under applicable law, including the DPDP Act when it applies, you may
-          have rights such as:
+          India&apos;s Digital Personal Data Protection Rules, 2025 (notified on
+          13 November 2025 under G.S.R. 846(E)) follow a phased commencement
+          schedule: Phase 1 (definitions and establishment of the Data
+          Protection Board of India) commenced on 13 November 2025; Phase 2
+          (Rule 4, Consent Manager framework) commenced on 13 November 2026; and
+          Phase 3 (Rules 3, 5 to 16, 22, and 23, covering core operational
+          obligations including notice, consent, security safeguards, breach
+          intimation, retention/erasure, children&apos;s data, Data Principal
+          rights, and cross-border transfer rules) takes effect on{" "}
+          <strong className="text-foreground/[0.78]">13 May 2027</strong>.
+        </p>
+        <p className={legalPClass}>
+          <strong className="text-foreground/[0.78]">
+            Transitional IT Act &amp; SPDI Rules, 2011:
+          </strong>{" "}
+          Until Section 44(2) of the DPDP Act commences on 13 May 2027, Section
+          43A of the Information Technology Act, 2000 and the SPDI Rules, 2011
+          remain legally active for sensitive personal data or information
+          handled by covered bodies corporate in India. Covered incident
+          reporting and log-retention duties under India&apos;s CERT-In
+          Directions (28 April 2022) are summarised on our{" "}
+          <Link href="/security" className="text-brand hover:underline">
+            Security
+          </Link>{" "}
+          page.
+        </p>
+        <p className={legalPClass}>
+          Under the DPDP framework, once applicable, Data Principals have rights
+          including:
         </p>
         <ul className={legalUlClass}>
-          <li>Access to your personal data.</li>
-          <li>Correction of inaccurate data.</li>
-          <li>Erasure or restriction where the law allows.</li>
           <li>
-            Nomination of a representative for handling your data after death or
-            incapacity, where provided for.
+            Obtaining a summary of personal data processed and identities of
+            processors with whom it is shared.
           </li>
-          <li>Grievance escalation under the statutory framework.</li>
-          <li>Withdrawal of consent where processing is based on consent.</li>
+          <li>
+            Correction, completion, updating, and erasure of personal data
+            (subject to legal retention duties).
+          </li>
+          <li>
+            Withdrawing consent as easily as it was given, including via our
+            Privacy Preferences control for analytics.
+          </li>
+          <li>Grievance redressal and escalation to the Data Protection Board of India.</li>
+          <li>
+            Nominating another individual to exercise rights in the event of
+            death or incapacity.
+          </li>
+        </ul>
+      </LegalSection>
+
+      <hr className={legalDividerClass} />
+
+      <LegalSection
+        id="international"
+        title="9. International users (EEA, UK, US states & UAE)"
+      >
+        <ul className={legalUlClass}>
+          <li>
+            <strong className="text-foreground/[0.78]">
+              EEA &amp; UK (GDPR, UK GDPR, DPA 2018, PECR &amp; DUAA 2025):
+            </strong>{" "}
+            Because CLYKUR welcomes international inquiries, non-essential
+            analytics scripts are gated behind explicit opt-in consent before
+            execution. In the UK, the Data (Use and Access) Act 2025 amended the
+            UK GDPR, Data Protection Act 2018, and PECR (with major substantive
+            provisions in force from 5 February 2026 and formal data-subject
+            complaints-handling duties from 19 June 2026). Visitors in the EEA
+            or UK may submit requests or privacy complaints via{" "}
+            <a
+              href="mailto:info@clykur.com?subject=Privacy%20request"
+              className="font-medium text-brand hover:underline"
+            >
+              info@clykur.com
+            </a>{" "}
+            or contact their local supervisory authority (such as the UK ICO or
+            relevant EU DPA).
+          </li>
+          <li>
+            <strong className="text-foreground/[0.78]">
+              US state privacy laws (e.g., CCPA/CPRA and similar statutes):
+            </strong>{" "}
+            CLYKUR does not sell personal information or share it for
+            cross-context behavioural advertising. US visitors may submit
+            access, correction, or deletion requests via{" "}
+            <a
+              href="mailto:info@clykur.com?subject=Privacy%20request"
+              className="font-medium text-brand hover:underline"
+            >
+              info@clykur.com
+            </a>
+            . Whether specific statutory revenue or volume thresholds apply to
+            CLYKUR requires periodic legal assessment as the business grows.
+          </li>
+          <li>
+            <strong className="text-foreground/[0.78]">
+              United Arab Emirates (PDPL):
+            </strong>{" "}
+            UAE Federal Decree-Law No. 45 of 2021 on the Protection of Personal
+            Data entered into force on 2 January 2022, though its detailed
+            Executive Regulations and administrative penalty schedules remain
+            pending formal publication (and DIFC / ADGM free zones operate
+            separate data protection regimes). UAE visitors may exercise
+            access, correction, or deletion requests via{" "}
+            <a
+              href="mailto:info@clykur.com?subject=Privacy%20request"
+              className="font-medium text-brand hover:underline"
+            >
+              info@clykur.com
+            </a>
+            .
+          </li>
         </ul>
         <p className={legalPClass}>
-          In the EEA, UK, and some other regions you may also have rights such
-          as objection or data portability.
-        </p>
-        <p className={legalPClass}>
-          We verify requests reasonably to prevent fraud. We respond within
-          statutory deadlines.
-        </p>
-        <p className={legalPClass}>
-          If you remain concerned, you may complain to the Data Protection Board
-          of India when it is operational, or to an overseas supervisory
-          authority if GDPR or similar law governs our processing of your data.
+          Publishing this Policy supports transparency and operational privacy
+          controls, but does not itself constitute formal certification of
+          compliance under any jurisdiction.
         </p>
       </LegalSection>
 
       <hr className={legalDividerClass} />
 
-      <LegalSection id="children" title="9. Children">
+      <LegalSection id="children" title="10. Children and updates">
         <p className={legalPClass}>
-          Our services are not aimed at children below the age of digital
-          consent under Indian law, or below eighteen where consent cannot
-          validly be given.
+          CLYKUR&apos;s B2B engineering services and website are not directed at
+          children under 18. If we learn that a child&apos;s personal data has
+          been submitted without lawful verifiable consent, we will delete it
+          promptly.
         </p>
         <p className={legalPClass}>
-          If we learn we collected a child’s data without proper authority, we
-          delete it as soon as we reasonably can, subject to any legal retention
-          duty.
-        </p>
-      </LegalSection>
-
-      <hr className={legalDividerClass} />
-
-      <LegalSection id="international" title="10. International users">
-        <p className={legalPClass}>
-          If you browse our site from outside India, your data may be processed
-          in India and in other countries where we or our processors operate.
-        </p>
-        <p className={legalPClass}>
-          We apply the safeguards described in this Policy. If local law gives
-          you further rights, we honour them where they apply to us.
-        </p>
-      </LegalSection>
-
-      <hr className={legalDividerClass} />
-
-      <LegalSection id="changes" title="11. Changes to this Policy">
-        <p className={legalPClass}>
-          We may update this Policy for legal, regulatory, or operational
-          reasons. The “Last updated” date shows the current version.
-        </p>
-        <p className={legalPClass}>
-          Important changes that affect ongoing Services will be communicated by
-          reasonable means, for example email, in-product notice, or an updated
-          contract exhibit, where the law requires it.
+          We may update this Policy as our tooling, environment configuration,
+          or applicable law changes. The &quot;Last updated&quot; date at the
+          top identifies the current version.
         </p>
       </LegalSection>
     </LegalPageShell>

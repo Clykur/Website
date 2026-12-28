@@ -14,21 +14,23 @@ export function SeoCta({
   return (
     <section
       className={cn(
-        "mt-16 scroll-mt-24 rounded-2xl border border-[#ff3b1f]/15 bg-gradient-to-br from-[#ff3b1f]/[0.06] via-white to-white p-8 md:mt-20 md:p-10",
+        "mt-12 scroll-mt-28 rounded-2xl border border-foreground/[0.08] bg-surface-muted/70 p-6 md:mt-14 md:p-9",
         className,
       )}
       aria-labelledby={headingId}
     >
+      <p className="mb-2 font-mono text-[10px] font-semibold uppercase tracking-[0.22em] text-foreground/[0.45]">
+        Next step
+      </p>
       <h2
         id={headingId}
-        className="mb-3 font-semibold tracking-tight text-[clamp(1.35rem,3vw,2rem)] text-foreground"
+        className="mb-2.5 font-poppins text-[clamp(1.3rem,2.6vw,1.8rem)] font-medium tracking-[-0.025em] text-foreground"
       >
-        Ready to build with Clykur?
+        Ready to scope your project?
       </h2>
-      <p className="mb-6 max-w-2xl text-[15px] leading-relaxed text-foreground/60 md:text-base">
-        Tell us about your product, timeline, and team. We respond quickly with
-        a clear next step, usually a short call and written scope after we
-        review your brief.
+      <p className="mb-6 max-w-2xl text-[14.5px] leading-[1.68] text-foreground/[0.6]">
+        Share your requirements, timeline, and optional INR or USD budget band
+        on the project brief form. The founder reviews every brief directly.
       </p>
       <DiscoveryCta
         fullWidthMobile={false}

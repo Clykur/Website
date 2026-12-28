@@ -28,7 +28,7 @@ function HeroMarketingContent({ heading }: { heading: React.ReactNode }) {
     <div className="relative w-full">
       <div className="flex items-stretch gap-3.5 sm:gap-5">
         <div
-          className="mt-1 w-[2.5px] shrink-0 rounded-full bg-gradient-to-b from-[#ff3b1f] via-[#ff3b1f]/50 to-[#ff3b1f]/8 sm:mt-1.5 sm:w-[3px]"
+          className="mt-1 w-[2.5px] shrink-0 rounded-full bg-gradient-to-b from-brand via-brand/50 to-brand/[0.08] sm:mt-1.5 sm:w-[3px]"
           aria-hidden
         />
         {heading}
@@ -43,14 +43,16 @@ function HeroMarketingContent({ heading }: { heading: React.ReactNode }) {
 
       <p
         data-reveal-item
-        className="mt-6 max-w-lg text-left font-mono text-[10px] font-medium uppercase leading-relaxed tracking-[0.14em] text-foreground/38 sm:mt-8 sm:text-[11px] sm:leading-normal sm:tracking-[0.16em]"
+        className="mt-6 max-w-lg text-left font-mono text-[10px] font-medium uppercase leading-relaxed tracking-[0.14em] text-foreground/[0.38] sm:mt-8 sm:text-[11px] sm:leading-normal sm:tracking-[0.16em]"
       >
-        <span className="text-foreground/38">From strategy to production</span>
+        <span className="text-foreground/[0.38]">
+          Custom software · Web &amp; mobile · SaaS · AI
+        </span>
         <span className="mx-2 text-foreground/15" aria-hidden>
           ·
         </span>
-        <span className="text-foreground/38">
-          One studio · Global by default
+        <span className="text-foreground/[0.38]">
+          In-house, founder-led · India &amp; Global
         </span>
       </p>
     </div>
@@ -68,7 +70,7 @@ function HeroMobileLite({ heading }: { heading: ReactNode }) {
   return (
     <section className={sectionClassName} aria-labelledby="hero-heading">
       <div
-        className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(circle_at_25%_25%,rgba(255,90,60,0.12),transparent_45%),radial-gradient(circle_at_80%_15%,rgba(255,59,31,0.1),transparent_40%)]"
+        className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(circle_at_25%_25%,rgba(255,90,60,0.12),transparent_45%),radial-gradient(circle_at_80%_15%,rgba(var(--brand-rgb),0.1),transparent_40%)]"
         aria-hidden
       />
       <motion.div
@@ -78,14 +80,14 @@ function HeroMobileLite({ heading }: { heading: ReactNode }) {
           repeat: reduce ? 0 : Infinity,
           ease: [0.4, 0, 0.2, 1],
         }}
-        className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(circle_at_70%_40%,rgba(255,59,31,0.18),transparent_35%)]"
+        className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(circle_at_70%_40%,rgba(var(--brand-rgb),0.18),transparent_35%)]"
         aria-hidden
       />
 
-      <div className="clykur-story-shell relative z-[1] w-full max-w-6xl">
+      <div className="clykur-story-shell relative z-[1] w-full">
         <ScrollReveal className={scrollRevealRowClassName}>
           <motion.div
-            initial={reduce ? false : { opacity: 0, y: 18 }}
+            initial={reduce ? false : { y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{
               duration: reduce ? 0 : 0.65,
@@ -136,17 +138,17 @@ function HeroDesktopParallax({ heading }: { heading: ReactNode }) {
     <section className={sectionClassName} aria-labelledby="hero-heading">
       <motion.div
         style={{ scale: bgScale }}
-        className="pointer-events-none absolute inset-0 -z-10 will-change-transform bg-[radial-gradient(circle_at_25%_25%,rgba(255,90,60,0.12),transparent_45%),radial-gradient(circle_at_80%_15%,rgba(255,59,31,0.1),transparent_40%)]"
+        className="pointer-events-none absolute inset-0 -z-10 will-change-transform bg-[radial-gradient(circle_at_25%_25%,rgba(255,90,60,0.12),transparent_45%),radial-gradient(circle_at_80%_15%,rgba(var(--brand-rgb),0.1),transparent_40%)]"
         aria-hidden
       />
       <motion.div
         animate={{ opacity: [0.24, 0.34, 0.24] }}
         transition={{ duration: 9, repeat: Infinity, ease: [0.4, 0, 0.2, 1] }}
-        className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(circle_at_70%_40%,rgba(255,59,31,0.18),transparent_35%)]"
+        className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(circle_at_70%_40%,rgba(var(--brand-rgb),0.18),transparent_35%)]"
         aria-hidden
       />
 
-      <div className="clykur-story-shell relative z-[1] w-full max-w-6xl">
+      <div className="clykur-story-shell relative z-[1] w-full">
         <ScrollReveal className={scrollRevealRowClassName}>
           <motion.div
             style={{ y: textY }}

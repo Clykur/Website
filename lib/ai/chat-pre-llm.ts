@@ -58,7 +58,7 @@ export function resolvePreLlmTurn(message: string): PreLlmTurn | null {
     return {
       mode: "canonical",
       text: sanitizeAssistantCopy(
-        `Good to meet you. I am the Clykur Assistant. Ask about our **services**, **case studies**, **process**, or [starting a project](/contact).`,
+        `Good to meet you. I am the CLYKUR Assistant. Ask about our **services**, **case studies**, **process**, or [starting a project](/contact).`,
       ),
       extras: getDefaultAssistantExtras(),
     };
@@ -68,7 +68,7 @@ export function resolvePreLlmTurn(message: string): PreLlmTurn | null {
     return {
       mode: "canonical",
       text: sanitizeAssistantCopy(
-        `I appreciate the chat. I am here for Clykur questions only. Try **What services do you offer?** or [Contact](/contact) to talk with our team.`,
+        `I appreciate the chat. I am here for CLYKUR questions only. Try **What services do you offer?** or [Contact](/contact) to get in touch directly with the founder.`,
       ),
       extras: getDefaultAssistantExtras(),
     };
@@ -104,7 +104,7 @@ export function getLowConfidenceHelpReply(): {
 } {
   return {
     text: sanitizeAssistantCopy(
-      `I am not sure I understood that. I can help with Clykur **services**, **case studies**, **process**, and **contact**.
+      `I am not sure I understood that. I can help with CLYKUR **services**, **case studies**, **process**, and **contact**.
 
 • [Services](/services)
 • [Process](/process)

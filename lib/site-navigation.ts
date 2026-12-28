@@ -101,7 +101,7 @@ export const NAV_STRUCTURE: NavBlock[] = [
             icon: Workflow,
           },
           {
-            href: "/services/mvp-development",
+            href: "/services/startup-mvp-development",
             label: "MVP Development",
             id: "svc-mvp",
             icon: Rocket,
@@ -241,7 +241,7 @@ export const FOOTER_LINKS = {
   services: [
     { href: "/services/web-development", label: "Web Development" },
     { href: "/services/product-engineering", label: "Product Engineering" },
-    { href: "/services/mvp-development", label: "MVP Development" },
+    { href: "/services/startup-mvp-development", label: "MVP Development" },
     { href: "/services", label: "All Services" },
   ],
   resources: [
@@ -249,7 +249,7 @@ export const FOOTER_LINKS = {
     { href: "/faq", label: "FAQ" },
     { href: "/process", label: "Process" },
     { href: "/case-studies", label: "Case Studies" },
-    { href: "/work", label: "Client Work" },
+    { href: "/work", label: "Portfolio" },
   ],
   company: [
     { href: "/about", label: "About" },

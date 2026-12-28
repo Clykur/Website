@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter, Poppins } from "next/font/google";
+import { Inter, JetBrains_Mono, Poppins } from "next/font/google";
 import "./globals.css";
 import { Navigation } from "@/components/navigation";
 import { Footer } from "@/components/footer";
@@ -13,8 +13,11 @@ import {
 } from "@/lib/site-config";
 
 import { ChatWidget } from "@/components/layout/chat-widget-loader";
+import { ConsentBanner } from "@/components/analytics/consent-banner";
 import { SiteAnalytics } from "@/components/analytics/site-analytics";
 import { SkipToMain } from "@/components/layout/skip-to-main";
+import { MarketProvider } from "@/components/market/market-provider";
+import { getServerMarket } from "@/lib/market-server";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -27,9 +30,18 @@ const inter = Inter({
 const poppins = Poppins({
   subsets: ["latin"],
   variable: "--font-poppins",
-  weight: ["400", "600"],
+  weight: ["400", "500", "600"],
   display: "swap",
   preload: true,
+  adjustFontFallback: true,
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  variable: "--font-jetbrains-mono",
+  weight: ["400", "500", "600"],
+  display: "swap",
+  preload: false,
   adjustFontFallback: true,
 });
 
@@ -90,37 +102,43 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const initialMarket = await getServerMarket();
+
   return (
     <html
-      lang="en"
-      className={`${inter.variable} ${poppins.variable}`}
+      lang={initialMarket === "india" ? "en-IN" : "en"}
+      data-market={initialMarket}
+      className={`${inter.variable} ${poppins.variable} ${jetbrainsMono.variable}`}
       suppressHydrationWarning
     >
       <body className="antialiased" suppressHydrationWarning>
         <SkipToMain />
-        <SmoothScroll>
-          <JsonLd />
-          <Navigation />
-          <main
-            id="main-content"
-            className="clykur-content-justify relative z-10 min-h-screen"
-          >
-            {/* IntersectionObserver target: first ~20px of scroll (no scroll listener for nav background). */}
-            <div
-              id="nav-scroll-sentinel"
-              aria-hidden
-              className="pointer-events-none absolute left-0 right-0 top-0 z-0 h-5 w-full"
-            />
-            {children}
-          </main>
-          <Footer />
-        </SmoothScroll>
-        <ChatWidget />
+        <MarketProvider initialMarket={initialMarket}>
+          <SmoothScroll>
+            <JsonLd />
+            <Navigation />
+            <main
+              id="main-content"
+              className="clykur-content-justify relative z-10 min-h-screen"
+            >
+              {/* IntersectionObserver target: first ~20px of scroll (no scroll listener for nav background). */}
+              <div
+                id="nav-scroll-sentinel"
+                aria-hidden
+                className="pointer-events-none absolute left-0 right-0 top-0 z-0 h-5 w-full"
+              />
+              {children}
+            </main>
+            <Footer />
+          </SmoothScroll>
+          <ChatWidget />
+        </MarketProvider>
+        <ConsentBanner />
         <SiteAnalytics />
       </body>
     </html>

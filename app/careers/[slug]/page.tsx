@@ -22,6 +22,7 @@ import {
 } from "@/components/careers/careers-ui";
 import { CareerApplicationClient } from "@/components/careers/CareerApplicationClient";
 import { JobPostingJsonLd } from "@/components/careers/job-posting-json-ld";
+import { breadcrumbSchema } from "@/lib/seo/schemas";
 import { SeoCta } from "@/components/seo/seo-cta";
 import { buildPageMetadata } from "@/lib/seo/metadata";
 import { primaryGradientCtaClassName } from "@/lib/cta-styles";
@@ -41,12 +42,12 @@ export async function generateMetadata({ params }: PageProps) {
   if (!role) {
     return {
       title: "Role not found",
-      description: "This career role could not be found at Clykur.",
+      description: "This career role could not be found at CLYKUR.",
     };
   }
   return buildPageMetadata({
     title: `${role.title} | Careers`,
-    description: `Apply for ${role.title} at Clykur. ${role.employmentType}, ${role.location}. ${role.industry}.`,
+    description: `Apply for ${role.title} at CLYKUR. ${role.employmentType}, ${role.location}. ${role.industry}.`,
     path: `/careers/${slug}`,
   });
 }
@@ -61,10 +62,21 @@ export default async function JobPage({ params }: PageProps) {
 
   const roleSlug = slug;
   const path = `/careers/${roleSlug}`;
+  const breadcrumbs = [
+    { label: "Home", href: "/" },
+    { label: "Careers", href: "/careers" },
+    { label: role.title, href: path },
+  ];
 
   return (
     <>
       <JobPostingJsonLd role={role} />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(breadcrumbSchema(breadcrumbs)),
+        }}
+      />
       <StoryPageBackdrop>
         <StoryPageHero
           titleId="job-page-heading"
@@ -72,11 +84,7 @@ export default async function JobPage({ params }: PageProps) {
           eyebrow={role.industry}
           contentWidth="wide"
           showSectionDivider={false}
-          breadcrumbs={[
-            { label: "Home", href: "/" },
-            { label: "Careers", href: "/careers" },
-            { label: role.title, href: path },
-          ]}
+          breadcrumbs={breadcrumbs}
           actions={
             <>
               <Link href="#apply-form" className={primaryGradientCtaClassName}>
@@ -88,11 +96,11 @@ export default async function JobPage({ params }: PageProps) {
           headerExtra={
             <div className="mt-6 flex flex-wrap gap-2">
               <span className={metaChipClass}>
-                <Briefcase className="h-4 w-4 text-[#ff3b1f]/75" aria-hidden />
+                <Briefcase className="h-4 w-4 text-brand/75" aria-hidden />
                 {role.employmentType}
               </span>
               <span className={metaChipClass}>
-                <MapPin className="h-4 w-4 text-[#ff3b1f]/75" aria-hidden />
+                <MapPin className="h-4 w-4 text-brand/75" aria-hidden />
                 {role.location}
               </span>
               <span className={cn(metaChipClass, "text-foreground/70")}>
@@ -125,10 +133,10 @@ export default async function JobPage({ params }: PageProps) {
                 {role.requirements.map((r, i) => (
                   <li
                     key={i}
-                    className="flex gap-3 text-[15px] text-foreground/72"
+                    className="flex gap-3 text-[15px] text-foreground/[0.72]"
                   >
                     <CheckCircle2
-                      className="mt-0.5 h-4 w-4 shrink-0 text-[#ff3b1f]"
+                      className="mt-0.5 h-4 w-4 shrink-0 text-brand"
                       aria-hidden
                     />
                     <span className="leading-relaxed">{r}</span>
@@ -146,10 +154,10 @@ export default async function JobPage({ params }: PageProps) {
                 {role.qualifications.map((q, i) => (
                   <li
                     key={i}
-                    className="flex gap-3 text-[15px] leading-relaxed text-foreground/62"
+                    className="flex gap-3 text-[15px] leading-relaxed text-foreground/[0.62]"
                   >
                     <span
-                      className="mt-2 h-1 w-1 shrink-0 rounded-full bg-[#ff3b1f]/70"
+                      className="mt-2 h-1 w-1 shrink-0 rounded-full bg-brand/70"
                       aria-hidden
                     />
                     <span>{q}</span>
@@ -171,11 +179,11 @@ export default async function JobPage({ params }: PageProps) {
 
             <div className="rounded-2xl border border-foreground/[0.08] bg-[#fafaf9]/80 px-5 py-5 md:px-6">
               <p className="flex flex-wrap items-center gap-2 text-[14px] text-foreground/55">
-                <Mail className="h-4 w-4 text-[#ff3b1f]/80" aria-hidden />
+                <Mail className="h-4 w-4 text-brand/80" aria-hidden />
                 Questions about this role? Email{" "}
                 <a
                   href="mailto:info@clykur.com"
-                  className="font-semibold text-[#ff3b1f] hover:underline"
+                  className="font-semibold text-brand hover:underline"
                 >
                   info@clykur.com
                 </a>

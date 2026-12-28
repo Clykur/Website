@@ -23,7 +23,7 @@ export function TechStackSection() {
         aria-hidden
       />
 
-      <ScrollReveal className="clykur-story-shell relative z-10 max-w-6xl">
+      <ScrollReveal className="clykur-story-shell relative z-10">
         <HomeSectionHeader
           eyebrow="Stack"
           title="Technology stack"
@@ -39,7 +39,7 @@ export function TechStackSection() {
             <li key={name}>
               <div className={cn(techCardClassName)}>
                 <TechStackLogo name={name} />
-                <span className="text-center font-poppins text-[11px] font-medium leading-tight tracking-[-0.01em] text-foreground/62 md:text-xs">
+                <span className="text-center font-poppins text-[11px] font-medium leading-tight tracking-[-0.01em] text-foreground/[0.62] md:text-xs">
                   {name}
                 </span>
               </div>
@@ -58,7 +58,7 @@ export function TechStackSection() {
               >
                 <MoreHorizontal className="h-4 w-4" strokeWidth={1.75} />
               </span>
-              <span className="text-center font-poppins text-[11px] font-medium leading-tight tracking-[-0.01em] text-foreground/52 md:text-xs">
+              <span className="text-center font-poppins text-[11px] font-medium leading-tight tracking-[-0.01em] text-foreground/[0.52] md:text-xs">
                 {TECH_STACK_MORE_LABEL}
               </span>
             </div>

@@ -70,7 +70,7 @@ function OnThisPageList({
   onPick?: () => void;
 }) {
   return (
-    <ul className="space-y-1">
+    <ul className="space-y-0.5 border-l border-foreground/[0.08]">
       {items.map((item) => (
         <li key={item.id}>
           <button
@@ -81,10 +81,10 @@ function OnThisPageList({
             }}
             title={item.label}
             className={cn(
-              "w-full rounded-lg px-2 py-1.5 text-left text-[12.5px] leading-snug transition-colors",
+              "-ml-px w-full border-l-2 py-1.5 pl-3 text-left text-[12.5px] leading-snug transition-colors",
               activeId === item.id
-                ? "bg-[#ff3b1f]/[0.08] font-semibold text-[#ff3b1f]"
-                : "text-foreground/52 hover:bg-foreground/[0.04] hover:text-foreground",
+                ? "border-brand font-semibold text-brand"
+                : "border-transparent text-foreground/[0.56] hover:border-foreground/25 hover:text-foreground",
             )}
           >
             {item.label}
@@ -167,39 +167,54 @@ export function OnThisPageNavDesktop({ items }: { items: NavItem[] }) {
     const wouldOverflow = columnBottom < topGap + panelHeight + 8;
 
     if (wouldOverflow) {
-      setDock("docked");
-      setFixedStyle(null);
+      setDock((prev) => (prev === "docked" ? prev : "docked"));
+      setFixedStyle((prev) => (prev === null ? prev : null));
     } else {
-      setDock("fixed");
-      setFixedStyle({
-        top: topGap,
-        left: columnRect.left,
-        width: columnRect.width,
-      });
+      const nextTop = Math.round(topGap);
+      const nextLeft = Math.round(columnRect.left);
+      const nextWidth = Math.round(columnRect.width);
+      setDock((prev) => (prev === "fixed" ? prev : "fixed"));
+      setFixedStyle((prev) =>
+        prev &&
+        prev.top === nextTop &&
+        prev.left === nextLeft &&
+        prev.width === nextWidth
+          ? prev
+          : { top: nextTop, left: nextLeft, width: nextWidth },
+      );
     }
   }, []);
 
   useEffect(() => {
+    let rafId: number | null = null;
+    const scheduleUpdate = () => {
+      if (rafId !== null) return;
+      rafId = requestAnimationFrame(() => {
+        rafId = null;
+        updateDock();
+      });
+    };
+
     updateDock();
-    const onScroll = () => updateDock();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
+    window.addEventListener("scroll", scheduleUpdate, { passive: true });
+    window.addEventListener("resize", scheduleUpdate, { passive: true });
     const ro =
       typeof ResizeObserver !== "undefined"
-        ? new ResizeObserver(onScroll)
+        ? new ResizeObserver(scheduleUpdate)
         : null;
     if (ro && columnRef.current) ro.observe(columnRef.current);
     if (ro && panelRef.current) ro.observe(panelRef.current);
 
     if (lenis) {
-      lenis.on("scroll", onScroll);
+      lenis.on("scroll", scheduleUpdate);
     }
 
     return () => {
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
+      if (rafId !== null) cancelAnimationFrame(rafId);
+      window.removeEventListener("scroll", scheduleUpdate);
+      window.removeEventListener("resize", scheduleUpdate);
       ro?.disconnect();
-      lenis?.off("scroll", onScroll);
+      lenis?.off("scroll", scheduleUpdate);
     };
   }, [lenis, updateDock]);
 
@@ -210,7 +225,7 @@ export function OnThisPageNavDesktop({ items }: { items: NavItem[] }) {
       <nav
         ref={panelRef}
         className={cn(
-          "z-30 max-h-[calc(100dvh-7rem)] overflow-y-auto overscroll-contain rounded-2xl border border-foreground/[0.08] bg-white/95 p-4 shadow-[0_12px_40px_-32px_rgba(10,10,10,0.12)] backdrop-blur-md",
+          "z-30 max-h-[calc(100dvh-7rem)] overflow-y-auto overscroll-contain rounded-2xl border border-foreground/[0.08] bg-secondary/60 p-4 backdrop-blur-md",
           dock === "docked" ? "absolute bottom-0 left-0 w-full" : "fixed",
         )}
         style={
@@ -224,7 +239,7 @@ export function OnThisPageNavDesktop({ items }: { items: NavItem[] }) {
         }
         aria-label="On this page"
       >
-        <p className="mb-3 text-[10px] font-semibold uppercase tracking-[0.22em] text-foreground/40">
+        <p className="mb-3 font-mono text-[10px] font-semibold uppercase tracking-[0.22em] text-foreground/[0.45]">
           On this page
         </p>
         <OnThisPageList items={items} activeId={activeId} />

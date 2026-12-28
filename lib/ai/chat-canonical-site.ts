@@ -9,7 +9,7 @@ const BLOG_LIST_INTENT =
   /\b(list|all|what|which|every|show|name|titles?|tell me|here|on (the |this |your )?(site|website|web))\b/i;
 
 const LEADERSHIP =
-  /\b(founder|founders|co-?founder|owner|owners|ceo|leadership|founding team|who runs|who started|who founded|who owns)\b/i;
+  /\b(founder|founders|co-?founder|proprietor|owner|owners|ceo|leadership|founding team|who runs|who started|who founded|who owns)\b/i;
 const CLYKUR_SCOPE =
   /\b(clykur|company|your company|this company|the company|you guys|your team)\b/i;
 
@@ -37,7 +37,7 @@ export function getDiscoveryCallCanonicalResponse(): {
   extras: ChatMessageExtras;
 } {
   const text = sanitizeAssistantCopy(
-    `Yes. [Send a project brief](/contact#inquiry-form) with timeline and budget band, or email **info@clykur.com**. We reply with times for a short discovery call. Founders join early calls when it is a fit.`,
+    `Yes. [Send a project brief](/contact#inquiry-form) with timeline and scope, or email **info@clykur.com**. You work directly with the founder throughout discovery, engineering and delivery, and we reply with times for a short discovery call.`,
   );
   return {
     text,
@@ -91,7 +91,7 @@ Open any title for the full article, or browse the [Blog](/blog) index.`,
         { label: "Contact", href: "/contact", variant: "secondary" },
       ],
       relatedPages: [{ label: "Blog", href: "/blog" }],
-      followUps: ["What services do you offer?", "Who founded Clykur?"],
+      followUps: ["What services do you offer?", "Who founded CLYKUR?"],
     },
   };
 }
@@ -105,24 +105,24 @@ export function getLeadershipCanonicalResponse(): {
   ).join("\n");
 
   const text = sanitizeAssistantCopy(
-    `Clykur's founding team:
+    `CLYKUR is a one-person, founder-led Indian sole proprietorship operated by:
 
 ${roster}
 
-See photos and bios on [About Clykur](/about).`,
+You work directly with the founder throughout discovery, engineering and delivery. See details on [About CLYKUR](/about).`,
   );
 
   return {
     text,
     extras: buildExtrasForTopic({
-      userQuestion: "who are the founders of clykur",
+      userQuestion: "who is the founder and proprietor of clykur",
       assistantText: text,
       sourcePages: ["/about"],
     }),
   };
 }
 
-/** For RAG ingest: blog titles + founders in one searchable block. */
+/** For RAG ingest: blog titles + proprietor in one searchable block. */
 export function getCanonicalSiteFactsIngestLines(): string[] {
   const blogLines = BLOG_POSTS.map(
     (p) => `Blog: ${p.title} (/blog/${p.slug}). ${p.description}`,
@@ -133,8 +133,8 @@ export function getCanonicalSiteFactsIngestLines(): string[] {
   return [
     "list all blog posts articles on clykur website",
     "what blogs are on the site",
-    "who owns clykur who are the owners founders",
-    `Founding team: ${founderLine}.`,
+    "who owns clykur who is the founder proprietor",
+    `Founder and proprietor: ${founderLine} (Sole proprietorship, one-person, founder-led in-house engineering).`,
     ...blogLines,
   ];
 }

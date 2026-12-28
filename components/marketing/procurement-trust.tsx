@@ -15,9 +15,9 @@ const items = [
   },
   {
     title: "Who you talk to",
-    body: "Founders join early discovery calls. You get a consistent point of contact plus specialists per milestone.",
+    body: "You work directly with the founder throughout discovery, engineering and delivery.",
     href: "/about",
-    linkLabel: "About & team",
+    linkLabel: "About CLYKUR",
   },
   {
     title: "Security & compliance",
@@ -37,11 +37,11 @@ export function ProcurementTrust() {
         id="procurement-trust-heading"
         className="font-poppins text-xl font-medium tracking-[-0.02em] text-foreground md:text-2xl"
       >
-        Working with Clykur (procurement-friendly)
+        Working with CLYKUR (procurement-friendly)
       </h2>
-      <p className="mt-3 max-w-3xl text-[15px] leading-relaxed text-foreground/58">
-        Whether you are a startup founder or an enterprise buyer, these are the
-        basics we cover before build starts.
+      <p className="mt-3 max-w-3xl text-[15px] leading-relaxed text-foreground/[0.58]">
+        Whether you are a startup founder or a business buyer, these are the
+        basics covered before build starts.
       </p>
       <ul className="mt-8 grid gap-6 sm:grid-cols-2">
         {items.map((item) => (
@@ -49,12 +49,12 @@ export function ProcurementTrust() {
             <h3 className="text-[15px] font-semibold text-foreground">
               {item.title}
             </h3>
-            <p className="mt-2 text-[14px] leading-relaxed text-foreground/58">
+            <p className="mt-2 text-[14px] leading-relaxed text-foreground/[0.58]">
               {item.body}
             </p>
             <Link
               href={item.href}
-              className="mt-2 inline-block text-[13px] font-semibold text-[#ff3b1f] hover:underline"
+              className="mt-2 inline-block text-[13px] font-semibold text-brand hover:underline"
             >
               {item.linkLabel}
             </Link>

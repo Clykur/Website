@@ -18,18 +18,18 @@ export function Process() {
         aria-hidden
       />
       <div
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_80%_50%_at_50%_-10%,rgba(255,59,31,0.05),transparent_55%)]"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_80%_50%_at_50%_-10%,rgba(var(--brand-rgb),0.05),transparent_55%)]"
         aria-hidden
       />
 
-      <ScrollReveal className="clykur-story-shell relative z-10 max-w-6xl">
+      <ScrollReveal className="clykur-story-shell relative z-10">
         <header data-reveal-item className="mb-10 md:mb-14">
           <div className="mb-4 flex items-center gap-4">
             <span
-              className="h-px w-12 shrink-0 bg-gradient-to-r from-[#ff3b1f] to-transparent"
+              className="h-px w-12 shrink-0 bg-gradient-to-r from-brand to-transparent"
               aria-hidden
             />
-            <p className="text-[10px] font-semibold uppercase tracking-[0.28em] text-foreground/42">
+            <p className="text-[10px] font-semibold uppercase tracking-[0.28em] text-foreground/[0.42]">
               Process
             </p>
           </div>
@@ -39,7 +39,7 @@ export function Process() {
           >
             How we work
           </h2>
-          <p className="mt-4 max-w-2xl text-[15px] leading-relaxed text-foreground/48 md:text-base">
+          <p className="mt-4 max-w-2xl text-[15px] leading-relaxed text-foreground/[0.48] md:text-base">
             One pipeline, five stages. The full playbook and checkpoints live on
             our process page.
           </p>
@@ -55,14 +55,14 @@ export function Process() {
             <p className="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-foreground/50">
               Delivery pipeline
             </p>
-            <p className="font-mono text-[10px] tabular-nums text-foreground/38">
+            <p className="font-mono text-[10px] tabular-nums text-foreground/[0.38]">
               01 → 05 · sequential gates
             </p>
           </div>
 
           {/* Brand rule: single horizontal anchor */}
           <div
-            className="h-[3px] w-full bg-gradient-to-r from-[#ff3b1f]/85 via-[#ff3b1f]/35 to-foreground/[0.12]"
+            className="h-[3px] w-full bg-gradient-to-r from-brand/85 via-brand/35 to-foreground/[0.12]"
             aria-hidden
           />
 
@@ -75,13 +75,13 @@ export function Process() {
                 key={item.step}
                 className="flex flex-col bg-white px-5 py-7 md:min-h-[260px] md:px-4 md:py-8 lg:min-h-[272px] lg:px-5"
               >
-                <span className="mb-4 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded border border-[#ff3b1f]/40 bg-[#ff3b1f]/[0.06] font-mono text-[11px] font-semibold tabular-nums text-[#ff3b1f] md:h-10 md:w-10 md:text-[12px]">
+                <span className="mb-4 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded border border-brand/40 bg-brand/[0.06] font-mono text-[11px] font-semibold tabular-nums text-brand md:h-10 md:w-10 md:text-[12px]">
                   {item.step}
                 </span>
                 <h3 className="font-poppins text-base font-medium leading-snug tracking-[-0.02em] text-foreground">
                   {item.title}
                 </h3>
-                <p className="mt-3 flex-1 text-[13px] leading-[1.7] text-foreground/52">
+                <p className="mt-3 flex-1 text-[13px] leading-[1.7] text-foreground/[0.52]">
                   {item.description}
                 </p>
               </li>
@@ -99,7 +99,7 @@ export function Process() {
         <div data-reveal-item className="mt-10 flex justify-center">
           <Link
             href="/process"
-            className="inline-flex items-center gap-2 rounded-xl border border-foreground/[0.1] bg-white px-6 py-3 text-[13px] font-semibold text-foreground/70 transition-colors hover:border-[#ff3b1f]/30 hover:text-[#ff3b1f]"
+            className="inline-flex items-center gap-2 rounded-xl border border-foreground/[0.1] bg-white px-6 py-3 text-[13px] font-semibold text-foreground/70 transition-colors hover:border-brand/30 hover:text-brand"
           >
             See full process
             <ArrowUpRight className="h-4 w-4" strokeWidth={1.85} aria-hidden />

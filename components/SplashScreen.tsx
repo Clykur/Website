@@ -134,7 +134,7 @@ function SplashScreenDevInner() {
         </div>
 
         <div className="relative z-10 flex shrink-0 justify-end bg-background/80 p-8 backdrop-blur-[2px] md:p-12">
-          <span className="font-mono text-3xl font-semibold tabular-nums tracking-tight text-[#ff3b1f] drop-shadow-[0_1px_0_rgba(255,255,255,0.6)] md:text-4xl">
+          <span className="font-mono text-3xl font-semibold tabular-nums tracking-tight text-brand drop-shadow-[0_1px_0_rgba(255,255,255,0.6)] md:text-4xl">
             {percent}%
           </span>
         </div>

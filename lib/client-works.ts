@@ -4,8 +4,10 @@ export type ClientWork = {
   tagline: string;
   category: string;
   image: string;
+  projectType: "Internal build";
 };
 
+/** Internal builds, prototypes, and web showcases created in-house by CLYKUR. */
 export const CLIENT_WORKS: readonly ClientWork[] = [
   {
     name: "Elevatum",
@@ -13,6 +15,7 @@ export const CLIENT_WORKS: readonly ClientWork[] = [
     tagline: "Elevated digital presence for modern brands.",
     category: "Brand & Web",
     image: "/client-works/elevatum.webp",
+    projectType: "Internal build",
   },
   {
     name: "GreyLabs AI",
@@ -20,6 +23,7 @@ export const CLIENT_WORKS: readonly ClientWork[] = [
     tagline: "AI-forward experiences built for clarity and scale.",
     category: "AI & Technology",
     image: "/client-works/greylabs-ai.webp",
+    projectType: "Internal build",
   },
   {
     name: "Neev Phygital Library",
@@ -27,6 +31,7 @@ export const CLIENT_WORKS: readonly ClientWork[] = [
     tagline: "Library and learning experiences brought online.",
     category: "Education & Media",
     image: "/client-works/nev-phygital-library.webp",
+    projectType: "Internal build",
   },
   {
     name: "NOIR Atelier",
@@ -34,6 +39,7 @@ export const CLIENT_WORKS: readonly ClientWork[] = [
     tagline: "Editorial fashion and atelier presence on the web.",
     category: "Fashion & Creative",
     image: "/client-works/noir-atelier.webp",
+    projectType: "Internal build",
   },
   {
     name: "Forge Fitness",
@@ -41,6 +47,7 @@ export const CLIENT_WORKS: readonly ClientWork[] = [
     tagline: "Training studio site built to convert visits into members.",
     category: "Fitness & Wellness",
     image: "/client-works/forge-fitness.webp",
+    projectType: "Internal build",
   },
   {
     name: "Verity Health",
@@ -48,6 +55,7 @@ export const CLIENT_WORKS: readonly ClientWork[] = [
     tagline: "Clinical credibility and care, presented with trust.",
     category: "Healthcare",
     image: "/client-works/verity-health.webp",
+    projectType: "Internal build",
   },
   {
     name: "Aurelia Visuals",
@@ -55,6 +63,7 @@ export const CLIENT_WORKS: readonly ClientWork[] = [
     tagline: "We capture stories that sell.",
     category: "Photography & Branding",
     image: "/client-works/aurelia-visuals.webp",
+    projectType: "Internal build",
   },
   {
     name: "Yogisthaan Cafe",
@@ -62,6 +71,7 @@ export const CLIENT_WORKS: readonly ClientWork[] = [
     tagline: "A sanctuary in the middle of the city.",
     category: "Café & Wellness Experience",
     image: "/client-works/yogisthaan-cafe.webp",
+    projectType: "Internal build",
   },
   {
     name: "Pavan Travels",
@@ -69,6 +79,7 @@ export const CLIENT_WORKS: readonly ClientWork[] = [
     tagline: "Trusted chauffeured travel with elegance.",
     category: "Travel & Transport",
     image: "/client-works/pavan-travels.webp",
+    projectType: "Internal build",
   },
   {
     name: "Drapeva",
@@ -76,5 +87,6 @@ export const CLIENT_WORKS: readonly ClientWork[] = [
     tagline: "Redefining style for the modern Indian woman.",
     category: "Fashion",
     image: "/client-works/drapeva.webp",
+    projectType: "Internal build",
   },
 ];

@@ -23,7 +23,6 @@ const BLOCKED_PREFIXES = [
   "/security",
   "/careers",
   "/blog",
-  "/sentry-example-page",
 ];
 
 export function normalizePath(pathname: string): string {

@@ -7,7 +7,7 @@ const whyPillars = [
     icon: Target,
     title: "Product thinking",
     description:
-      "We build with the end user and the business outcome in mind. Every decision architecture, UX, scope serves the product.",
+      "We build with the end user and the business outcome in mind. Every decision (architecture, UX, and scope) serves the product.",
   },
   {
     icon: Code2,
@@ -47,18 +47,18 @@ export function About() {
         aria-hidden
       />
       <div
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_90%_60%_at_50%_-20%,rgba(255,59,31,0.045),transparent_55%)]"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_90%_60%_at_50%_-20%,rgba(var(--brand-rgb),0.045),transparent_55%)]"
         aria-hidden
       />
 
-      <ScrollReveal className="clykur-story-shell relative z-10 max-w-6xl">
+      <ScrollReveal className="clykur-story-shell relative z-10">
         <header data-reveal-item className="mb-12 md:mb-16">
           <div className="mb-4 flex items-center gap-4">
             <span
-              className="h-px w-12 shrink-0 bg-gradient-to-r from-[#ff3b1f] to-transparent"
+              className="h-px w-12 shrink-0 bg-gradient-to-r from-brand to-transparent"
               aria-hidden
             />
-            <p className="text-[10px] font-semibold uppercase tracking-[0.28em] text-foreground/42">
+            <p className="text-[10px] font-semibold uppercase tracking-[0.28em] text-foreground/[0.42]">
               Why work with us
             </p>
           </div>
@@ -66,7 +66,7 @@ export function About() {
             id="about-heading"
             className="font-poppins text-[clamp(2rem,4.5vw,3.25rem)] font-medium leading-[1.06] tracking-[-0.03em] text-foreground"
           >
-            Why clients choose Clykur
+            Why work with CLYKUR
           </h2>
         </header>
 
@@ -85,7 +85,7 @@ export function About() {
                 )}
               >
                 <Icon
-                  className="mt-0.5 h-5 w-5 shrink-0 text-[#ff3b1f]/80"
+                  className="mt-0.5 h-5 w-5 shrink-0 text-brand/80"
                   strokeWidth={1.5}
                   aria-hidden
                 />
@@ -98,7 +98,7 @@ export function About() {
                   <h3 className="font-poppins text-base font-medium leading-snug tracking-[-0.02em] text-foreground md:text-[17px]">
                     {title}
                   </h3>
-                  <p className="mt-2 text-[13px] leading-[1.75] text-foreground/52 md:text-[14px]">
+                  <p className="mt-2 text-[13px] leading-[1.75] text-foreground/[0.52] md:text-[14px]">
                     {description}
                   </p>
                 </div>
@@ -118,22 +118,22 @@ export function About() {
           <h3 className="mt-3 font-poppins text-xl font-medium tracking-[-0.02em] text-foreground md:text-2xl">
             Why we build
           </h3>
-          <div className="mt-8 w-full space-y-6 text-justify text-[15px] leading-[1.75] text-foreground/55 md:text-base">
+          <div className="mt-8 w-full space-y-6 text-left text-[15px] leading-[1.75] text-foreground/55 md:text-base">
             <p>
-              Clykur exists to ship software that matters: partnerships that hit
-              dates, specs, and quality bars without excuses. Craft, clarity,
-              and measurable impact are the standard, not talking points.
+              CLYKUR builds custom software, web and mobile applications, SaaS
+              platforms, and practical AI solutions with one playbook: strong
+              engineering, product-led judgment, and clear communication.
             </p>
             <p>
-              We partner with companies to deliver production-grade systems with
-              one playbook: strong engineering, product-led judgment, and
-              execution you can build a roadmap on.
+              CLYKUR is a one-person, founder-led sole proprietorship in
+              Bengaluru serving India and international markets. You work
+              directly with the founder throughout discovery, engineering and
+              delivery.
             </p>
           </div>
-          <p className="mt-8 w-full border-l-2 border-[#ff3b1f]/45 pl-5 text-justify text-[15px] font-medium leading-[1.75] text-foreground md:text-base">
-            Remote-first and global, with a long-term view on every engagement.
-            If you are shipping something that matters, we are ready to build it
-            with you start to finish.
+          <p className="mt-8 w-full border-l-2 border-brand/45 pl-5 text-left text-[15px] font-medium leading-[1.75] text-foreground md:text-base">
+            If you are building something that matters, we are ready to work
+            with you, start to finish.
           </p>
         </div>
       </ScrollReveal>

@@ -1,301 +1,243 @@
+import Link from "next/link";
+import { LEGAL_ENTITY, LEGAL_MAILTO } from "@/lib/legal-entity";
 import {
   LEGAL_VENUE_CITY,
   LegalPageShell,
   LegalSection,
+  legalCalloutClass,
   legalDividerClass,
   legalH3Class,
   legalPClass,
   legalUlClass,
 } from "./legal-page-shell";
 
-const UPDATED = "16 April 2026";
+const UPDATED = "29 December 2026";
 
 export function EmploymentPage() {
   return (
     <LegalPageShell
-      title="Employment Policy"
-      introSummary="This policy defines how we work, collaborate, and uphold trust across all roles at Clykur."
-      intro="This Employment Policy sets minimum standards of conduct, confidentiality, and accountability for everyone who works with Clykur, interns, full-time and part-time employees, consultants under contract, and founding members. Read it together with your offer letter, internship deed, or consultancy agreement, and with applicable central and Karnataka employment law, rules, and internal HR policies."
+      title="Working Standards & Employment Policy"
+      introSummary="Current staffing disclosure and baseline standards that would apply if CLYKUR hires employees, interns, or independent contractors."
+      intro={`${LEGAL_ENTITY.tradeName} (${LEGAL_ENTITY.legalName}) is currently a one-person, founder-led Indian sole proprietorship based in ${LEGAL_VENUE_CITY} with no salaried employees and no open roles. This page states our current working standards and the baseline expectations for any future employee, intern, or independent contractor engaged under a written agreement.`}
       lastUpdated={UPDATED}
     >
-      <LegalSection id="applies" title="1. Who is covered">
+      <LegalSection id="current-status" title="1. Current staffing status">
+        <div className={legalCalloutClass}>
+          <p className={legalPClass}>
+            <strong className="text-foreground/[0.84]">
+              Current reality:
+            </strong>{" "}
+            CLYKUR currently operates solely through its proprietor (1 person),
+            with <strong className="text-foreground/[0.8]">no employees</strong>
+            , no HR department, no Internal Committee threshold triggered, and{" "}
+            <strong className="text-foreground/[0.8]">
+              no open job positions
+            </strong>
+            . Check{" "}
+            <Link href="/careers" className="text-brand hover:underline">
+              /careers
+            </Link>{" "}
+            for current status.
+          </p>
+        </div>
         <p className={legalPClass}>
-          The Policy applies to anyone performing work for or on behalf of
-          Clykur, anywhere in the world.
-        </p>
-        <p className={legalPClass}>
-          Reputation, security, and client trust do not stop at an office
-          border, especially with remote access.
-        </p>
-        <p className={legalPClass}>
-          Whether you are an employee, intern, or independent contractor is
-          decided by your written agreement and by law. Casual labels do not
-          change that classification.
-        </p>
-        <p className={legalPClass}>
-          If this Policy and your contract disagree on a point, the contract
-          wins for that point when it is valid under law. Otherwise this Policy
-          or the statute applies.
+          Employment-specific statutes referenced below apply only if and when
+          CLYKUR hires staff or crosses the applicable statutory headcount
+          threshold. Contractor relationships are governed by written
+          consultancy agreements and do not automatically create employment
+          status; true legal classification depends on actual working terms
+          under Indian law.
         </p>
       </LegalSection>
 
       <hr className={legalDividerClass} />
 
-      <LegalSection id="culture" title="2. Work culture and ways of working">
-        <h3 className={legalH3Class}>Remote-first culture</h3>
+      <LegalSection id="conduct" title="2. Conduct, ethics, and security">
         <p className={legalPClass}>
-          Clykur is <strong className="text-foreground/78">remote-first</strong>
-          , with headquarters culture anchored in {LEGAL_VENUE_CITY}.
+          Anyone engaged to perform work for or on behalf of CLYKUR is expected
+          to follow these standards:
         </p>
-        <p className={legalPClass}>
-          We expect clear written updates, respect for deep-work time, and
-          empathy across time zones when you work with colleagues or clients
-          abroad.
-        </p>
-        <h3 className={legalH3Class}>What we value day to day</h3>
         <ul className={legalUlClass}>
           <li>
-            <strong className="text-foreground/78">Ownership:</strong> Own
-            outcomes in your lane, offer options, record trade-offs, and close
-            loops without needing constant supervision.
+            Treat clients, partners, vendors, and collaborators professionally
+            and without discrimination or harassment across every channel.
           </li>
           <li>
-            <strong className="text-foreground/78">Craft and velocity:</strong>{" "}
-            Ship with care: measure, iterate, and do not trade away security or
-            honesty for speed.
+            Disclose conflicts of interest in writing before accepting
+            overlapping work involving CLYKUR clients or confidential material.
           </li>
           <li>
-            <strong className="text-foreground/78">Inclusion:</strong>{" "}
-            Discrimination or harassment on grounds protected under Indian law,
-            including the Constitution and applicable labour enactments, is not
-            allowed.
+            Zero tolerance for bribery, fraud, theft, falsified records, or
+            unauthorised access or data exfiltration.
+          </li>
+          <li>
+            Enable multi-factor authentication on work accounts, use only
+            approved repositories and tools, and report suspected security
+            incidents immediately to{" "}
+            <a
+              href={LEGAL_MAILTO.security}
+              className="font-medium text-brand hover:underline"
+            >
+              {LEGAL_ENTITY.email}
+            </a>
+            .
           </li>
         </ul>
       </LegalSection>
 
       <hr className={legalDividerClass} />
 
-      <LegalSection id="conduct" title="3. Code of conduct">
-        <h3 className={legalH3Class}>Professional integrity</h3>
+      <LegalSection id="posh" title="3. Workplace safety and POSH Act, 2013">
+        <p className={legalPClass}>
+          CLYKUR is committed to a safe, respectful, harassment-free working
+          environment. Under the{" "}
+          <strong className="text-foreground/[0.78]">
+            Sexual Harassment of Women at Workplace (Prevention, Prohibition and
+            Redressal) Act, 2013
+          </strong>{" "}
+          (POSH Act):
+        </p>
         <ul className={legalUlClass}>
           <li>
-            Treat colleagues, clients, vendors, and the public with dignity in
-            every channel, chat, email, video, and social posts where you
-            identify with Clykur.
+            An <strong className="text-foreground/[0.78]">Internal Committee (IC)</strong>{" "}
+            is legally required only for workplaces with{" "}
+            <strong className="text-foreground/[0.78]">
+              10 or more employees
+            </strong>
+            . Because CLYKUR currently has 1 person, no IC is constituted.
           </li>
           <li>
-            Disclose conflicts of interest: investments, advisory roles, or side
-            work that touches Clykur customers, suppliers, or our roadmap.
+            Under <strong className="text-foreground/[0.78]">Section 6</strong>{" "}
+            of the POSH Act, complaints from establishments with fewer than 10
+            workers (or complaints involving the employer) fall under the
+            jurisdiction of the district{" "}
+            <strong className="text-foreground/[0.78]">
+              Local Committee (LC)
+            </strong>{" "}
+            constituted by the District Officer (or submitted via the Government
+            of India&apos;s SHe-Box portal).
           </li>
           <li>
-            Do not offer or accept bribes, kickbacks, or gifts meant to sway
-            business decisions. Follow anti-corruption guidance and the law.
+            If CLYKUR reaches 10 or more employees, an Internal Committee and
+            statutory annual disclosures will be established in line with the
+            Act. Retaliation against any good-faith complainant or witness is
+            strictly prohibited.
           </li>
-          <li>
-            Do not use substances that impair judgment during work hours or
-            client meetings.
-          </li>
-        </ul>
-        <h3 className={legalH3Class}>Safety, security, and company assets</h3>
-        <ul className={legalUlClass}>
-          <li>
-            Turn on MFA where we require it. Use only approved tools and
-            repositories for code and data.
-          </li>
-          <li>Classify and handle data per internal guidelines.</li>
-          <li>
-            Report suspected security incidents right away, even if you caused
-            them by mistake.
-          </li>
-          <li>Return company equipment in good condition when you leave.</li>
         </ul>
       </LegalSection>
 
       <hr className={legalDividerClass} />
 
-      <LegalSection id="posh" title="4. Prevention of sexual harassment (POSH)">
+      <LegalSection id="confidentiality" title="4. Confidentiality and client data">
         <p className={legalPClass}>
-          Clykur follows the Sexual Harassment of Women at Workplace
-          (Prevention, Prohibition and Redressal) Act, 2013.
-        </p>
-        <p className={legalPClass}>
-          That includes running an Internal Committee where the law requires it,
-          sharing required information, and running enquiries fairly and
-          confidentially.
-        </p>
-        <p className={legalPClass}>
-          Retaliation against someone who reports in good faith, or who takes
-          part in an enquiry, is grounds for serious discipline.
-        </p>
-        <p className={legalPClass}>
-          Use HR or the IC routes described in internal handbooks to raise
-          concerns.
-        </p>
-        <p className={legalPClass}>
-          Everyone deserves a respectful workplace. We also address misconduct
-          under this Policy and your contract when it falls outside POSH’s
-          strict statutory wording, for example affecting men or non-binary
-          colleagues.
+          Contributors who handle client code, credentials, business plans, or
+          personal data governed by the Digital Personal Data Protection Act,
+          2023 (and, while in force until 13 May 2027, Section 43A / SPDI Rules,
+          2011) must use that data solely for authorised project work, never
+          paste confidential material into personal or unapproved AI tools, and
+          return or securely delete all copies upon completion of the
+          engagement.
         </p>
       </LegalSection>
 
       <hr className={legalDividerClass} />
 
-      <LegalSection id="confidential" title="5. Confidentiality and data">
-        <p className={legalPClass}>
-          In your role you may see trade secrets, client information, roadmaps,
-          financials, and personal data governed by the DPDP Act and client
-          agreements.
-        </p>
-        <p className={legalPClass}>You must:</p>
+      <LegalSection id="ip" title="5. Intellectual property and open source">
         <ul className={legalUlClass}>
-          <li>Use that information only for authorised business purposes.</li>
-          <li>Work on approved devices and approved systems.</li>
           <li>
-            Not copy confidential material to personal storage, personal AI
-            tools, or other unapproved services without written clearance.
+            <strong className="text-foreground/[0.78]">
+              Employees (when hired):
+            </strong>{" "}
+            Under Section 17(c) of the Copyright Act, 1957, works created by a
+            salaried employee in the course of employment belong to the employer
+            unless agreed otherwise.
           </li>
           <li>
-            Follow data-classification and access rules your manager or security
-            team set.
+            <strong className="text-foreground/[0.78]">
+              Independent contractors &amp; interns:
+            </strong>{" "}
+            Under Sections 17 and 19 of the Copyright Act, 1957, software code
+            does not assign automatically on a contract for services. Any
+            contractor or intern agreement must contain a signed written present
+            assignment specifying the rights assigned, duration, and territory.
+          </li>
+          <li>
+            <strong className="text-foreground/[0.78]">Open source:</strong>{" "}
+            Third-party open-source packages or external code contributions
+            require prior licence review to avoid copyleft or client-contract
+            conflicts.
           </li>
         </ul>
-        <p className={legalPClass}>
-          When your employment or internship ends, return or destroy materials
-          as we direct.
-        </p>
-        <p className={legalPClass}>
-          Confidentiality duties continue until information legitimately becomes
-          public without breach.
-        </p>
       </LegalSection>
 
       <hr className={legalDividerClass} />
 
       <LegalSection
-        id="performance"
-        title="6. Performance and conduct expectations"
+        id="indian-statutes"
+        title="6. Exit, non-compete limits, and statutory thresholds"
       >
+        <h3 className={legalH3Class}>
+          Post-employment non-compete clauses (Indian Contract Act, 1872)
+        </h3>
         <p className={legalPClass}>
-          Your manager sets goals that line up with team priorities. We expect
-          you to:
+          Under{" "}
+          <strong className="text-foreground/[0.78]">Section 27</strong> of the
+          Indian Contract Act, 1872, post-employment non-compete covenants that
+          restrain a person from exercising a lawful profession, trade, or
+          business after the contract ends are{" "}
+          <strong className="text-foreground/[0.78]">void in India</strong>{" "}
+          regardless of duration or geography. CLYKUR relies on lawful
+          exclusivity during active engagements, enforceable confidentiality /
+          NDA obligations, and IP assignment clauses rather than unenforceable
+          post-employment non-competes.
         </p>
+        <h3 className={legalH3Class}>
+          Statutory thresholds (not currently triggered)
+        </h3>
         <ul className={legalUlClass}>
-          <li>Flag blockers early with enough context to help.</li>
-          <li>Take part in reviews and feedback openly and professionally.</li>
           <li>
-            Join meetings you committed to and reply within norms for your role.
+            <strong className="text-foreground/[0.78]">
+              Karnataka Shops and Commercial Establishments Act, 1961:
+            </strong>{" "}
+            Applies to covered commercial establishments in Karnataka; registration
+            status and exemptions for a one-person practice should be verified
+            with local counsel / e-Karmika based on premises and staffing.
           </li>
           <li>
-            Record time and expenses honestly where your role uses timesheets or
-            expenses.
+            <strong className="text-foreground/[0.78]">
+              Payment of Gratuity Act, 1972 &amp; Industrial Employment
+              (Standing Orders) Act, 1946:
+            </strong>{" "}
+            Apply only once statutory employee headcount thresholds are reached
+            (10+ employees for Gratuity; 100+ employees centrally, or lower
+            state thresholds where notified, for Standing Orders).
+          </li>
+          <li>
+            <strong className="text-foreground/[0.78]">
+              Tax forms (Form 16 / Form 16A):
+            </strong>{" "}
+            Form 16 applies strictly to salaried employees where TDS on salary
+            is deducted; payments to independent contractors follow applicable
+            TDS rules (e.g., Form 16A) where threshold conditions apply.
           </li>
         </ul>
-        <p className={legalPClass}>
-          If performance stays below reasonable standards after documented
-          coaching when coaching is appropriate, we may use performance plans,
-          change of role, termination, or non-renewal of an internship,
-          according to your contract and laws such as the Industrial Employment
-          (Standing Orders) Act where they apply.
-        </p>
       </LegalSection>
 
       <hr className={legalDividerClass} />
 
-      <LegalSection id="misconduct" title="7. Zero tolerance and enforcement">
+      <LegalSection id="updates" title="7. Updates and legal review">
         <p className={legalPClass}>
-          The following may lead to summary termination and referral to
-          authorities:
-        </p>
-        <ul className={legalUlClass}>
-          <li>Violence.</li>
-          <li>Theft.</li>
-          <li>Fraud.</li>
-          <li>Deliberate data exfiltration.</li>
-          <li>Sabotage.</li>
-          <li>Serious harassment.</li>
-          <li>Falsification of credentials or expenses.</li>
-          <li>Instructing others to violate the law.</li>
-        </ul>
-        <p className={legalPClass}>
-          Founders and executives are held to the same standard; seniority does
-          not excuse abuse of power.
-        </p>
-        <p className={legalPClass}>
-          Investigations preserve confidentiality to the extent possible, afford
-          fair hearing principles proportionate to risk, and document outcomes
-          for audit readiness.
-        </p>
-      </LegalSection>
-
-      <hr className={legalDividerClass} />
-
-      <LegalSection id="ip" title="8. Intellectual property">
-        <p className={legalPClass}>
-          Inventions, code, designs, and documentation created within the scope
-          of employment or your contract are assigned to Clykur as stated in
-          your agreement and under the Patents Act, 1970, and Copyright Act,
-          1957, where applicable.
-        </p>
-        <p className={legalPClass}>
-          Open-source contributions need prior approval and a licence check so
-          we do not create conflicts for the company or clients.
-        </p>
-      </LegalSection>
-
-      <hr className={legalDividerClass} />
-
-      <LegalSection id="exit" title="9. Exit, handover, and settlements">
-        <p className={legalPClass}>
-          When you resign or we end the relationship, give the notice your
-          contract requires, hand over knowledge, turn off personal access to
-          our systems, and return assets.
-        </p>
-        <p className={legalPClass}>
-          Final salary, leave encashment, gratuity if you qualify, and tax forms
-          such as Form 16 follow legal deadlines and payroll schedules.
-        </p>
-        <p className={legalPClass}>
-          If your contract includes a non-compete, it must be reasonable in
-          scope and length under Indian contract law.
-        </p>
-        <p className={legalPClass}>
-          Where we can, we prefer clear confidentiality and non-solicitation
-          terms that courts are more likely to uphold.
-        </p>
-      </LegalSection>
-
-      <hr className={legalDividerClass} />
-
-      <LegalSection id="international" title="10. International contributors">
-        <p className={legalPClass}>
-          If you work outside India, you still must follow Indian export
-          controls, sanctions lists, and any client rules on where data may be
-          stored or processed when you use Clykur systems.
-        </p>
-        <p className={legalPClass}>
-          Your local employment or contractor law may give you extra rights.
-          Your written agreement says which country’s law governs the
-          relationship.
-        </p>
-      </LegalSection>
-
-      <hr className={legalDividerClass} />
-
-      <LegalSection id="changes" title="11. Updates">
-        <p className={legalPClass}>
-          We may update this Policy for legal, client, or business reasons.
-        </p>
-        <p className={legalPClass}>
-          Important changes will be shared by email or through internal tools.
-        </p>
-        <p className={legalPClass}>
-          After reasonable notice, continuing in your role usually means you
-          accept updated operational rules where the law allows that.
-        </p>
-        <p className={legalPClass}>
-          If the law requires a separate consent, we will handle that on its
-          own.
+          This document will be expanded with formal onboarding, leave, payroll,
+          and statutory compliance policies before CLYKUR hires its first
+          salaried employee. For questions regarding collaborations or this
+          page, email{" "}
+          <a
+            href={LEGAL_MAILTO.general}
+            className="font-medium text-brand hover:underline"
+          >
+            {LEGAL_ENTITY.email}
+          </a>
+          .
         </p>
       </LegalSection>
     </LegalPageShell>

@@ -8,6 +8,8 @@ type JobPostingJsonLdProps = {
 };
 
 export function JobPostingJsonLd({ role }: JobPostingJsonLdProps) {
+  // Do not emit JobPosting structured data without a verified posting date.
+  if (!role.datePosted) return null;
   const slug = getSlugForRole(role);
   const schema = jobPostingSchema(role, `${SITE_URL}/careers/${slug}`);
   return (

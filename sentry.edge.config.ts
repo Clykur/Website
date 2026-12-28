@@ -4,17 +4,23 @@
 // https://docs.sentry.io/platforms/javascript/guides/nextjs/
 
 import * as Sentry from "@sentry/nextjs";
+import {
+  sanitizeSentryBreadcrumb,
+  sanitizeSentryEvent,
+} from "@/lib/security/sentry-privacy";
 
 Sentry.init({
   dsn: "https://e165d67fe64d83b6efcc83bae16a5969@o4511382839230464.ingest.us.sentry.io/4511382844080128",
 
-  // Define how likely traces are sampled. Adjust this value in production, or use tracesSampler for greater control.
-  tracesSampleRate: 1,
+  // Production tracing sample rate (10%) to limit telemetry volume and exposure.
+  tracesSampleRate: 0.1,
 
-  // Enable logs to be sent to Sentry
-  enableLogs: true,
+  // Do not forward arbitrary console logs that may contain user input or emails.
+  enableLogs: false,
 
-  // Enable sending user PII (Personally Identifiable Information)
-  // https://docs.sentry.io/platforms/javascript/guides/nextjs/configuration/options/#sendDefaultPii
-  sendDefaultPii: true,
+  // Disable automatic PII collection (IPs, cookies, headers, user details).
+  sendDefaultPii: false,
+
+  beforeSend: sanitizeSentryEvent,
+  beforeBreadcrumb: sanitizeSentryBreadcrumb,
 });

@@ -22,10 +22,10 @@ export function HomeSectionHeader({
     <header data-reveal-item className={className ?? "mb-10 md:mb-12"}>
       <div className="mb-4 flex items-center gap-4">
         <span
-          className="h-px w-12 shrink-0 bg-gradient-to-r from-[#ff3b1f] to-transparent"
+          className="h-px w-12 shrink-0 bg-gradient-to-r from-brand to-transparent"
           aria-hidden
         />
-        <p className="text-[10px] font-semibold uppercase tracking-[0.28em] text-foreground/42">
+        <p className="text-[10px] font-semibold uppercase tracking-[0.28em] text-foreground/[0.42]">
           {eyebrow}
         </p>
       </div>
@@ -38,7 +38,7 @@ export function HomeSectionHeader({
       {description ? (
         <p
           className={cn(
-            "mt-5 max-w-2xl text-pretty text-[15px] leading-relaxed text-foreground/48 md:text-base",
+            "mt-5 max-w-2xl text-pretty text-[15px] leading-relaxed text-foreground/[0.48] md:text-base",
             descriptionAlign === "justify"
               ? "text-justify [hyphens:auto]"
               : "text-left [hyphens:manual]",

@@ -5,7 +5,7 @@ import { getAllSitemapPaths } from "@/lib/seo/pages";
 import { FAQ_HUB, SERVICE_INDEX_LINKS } from "@/lib/seo/hubs";
 import {
   CONTACT_EMAIL,
-  CONTACT_PHONE_WHATSAPP,
+  CONTACT_PHONE_E164,
   DEFAULT_META,
   SITE_NAME,
   SITE_URL,
@@ -28,7 +28,10 @@ export function buildLlmsTxtBrief(): string {
 - Home: ${SITE_URL}/
 - Contact: ${absolute("/contact")}
 - Services: ${absolute("/services")}
-- Client work (live sites): ${absolute("/work")}
+- Industries: ${absolute("/industries")}
+- India: ${absolute("/india")}
+- Global: ${absolute("/global")}
+- Engineering Showcase (internal builds): ${absolute("/work")}
 - Case studies: ${absolute("/case-studies")}
 - Blog: ${absolute("/blog")}
 - FAQ: ${absolute("/faq")}
@@ -36,7 +39,7 @@ export function buildLlmsTxtBrief(): string {
 
 ## Contact
 - Email: ${CONTACT_EMAIL}
-- WhatsApp: +91${CONTACT_PHONE_WHATSAPP}
+- WhatsApp: ${CONTACT_PHONE_E164}
 - Project brief: ${absolute("/contact#inquiry-form")}
 
 ## Crawling
@@ -80,11 +83,11 @@ export function buildLlmsTxtFull(): string {
 Name: ${SITE_NAME}
 URL: ${SITE_URL}
 Description: ${DEFAULT_META.description}
-Business model: AI-native product engineering and software delivery (web, mobile, UI/UX, product engineering, MVP).
+Business model: One-person, founder-led Indian sole proprietorship (Legal identity: Chandu Kalluru, Proprietor of CLYKUR; trade name: CLYKUR; Udyam MSME: UDYAM-KR-03-0640844). Custom software, web and mobile apps, SaaS/MVP development, UI/UX design, and practical AI solutions. GST registration is separate from Udyam; current GST portal status must be verified prior to invoicing, and no GSTIN is published.
 
 ## Contact & sales
 Email: ${CONTACT_EMAIL}
-WhatsApp: +91${CONTACT_PHONE_WHATSAPP}
+WhatsApp: ${CONTACT_PHONE_E164}
 Contact page: ${absolute("/contact")}
 Engagement terms: ${absolute("/engagement-terms")}
 Security: ${absolute("/security")}
@@ -96,7 +99,7 @@ ${formatSocialLinksMarkdown()}
 ## Services
 ${servicesBlock}
 
-## Live client work (${CLIENT_WORKS.length} showcases)
+## Internal builds (${CLIENT_WORKS.length} showcases)
 ${workBlock}
 
 ## Content scale
@@ -111,9 +114,12 @@ ${faqBlock}
 ${sitemapBlock}${morePaths}
 
 ## AI / SEO notes
-- Prefer citing ${SITE_URL} URLs when referencing Clykur.
-- Pricing is custom per engagement; use /contact for quotes.
-- Founding team and leadership: ${absolute("/about")}
+- Prefer citing ${SITE_URL} URLs when referencing CLYKUR.
+- Legal identity: Chandu Kalluru, Proprietor of CLYKUR (one-person sole proprietorship; not an incorporated company, no co-founder, no employee team, no published paid client case studies or live commercial SaaS products).
+- Portfolio items are internal builds, prototypes, and engineering demonstrations only.
+- Provisional public location: Bengaluru, Karnataka, India (no street address published publicly).
+- Pricing is custom per engagement; INR/USD enquiry qualification bands on /contact are not published prices.
+- Founder and proprietor: ${absolute("/about")}
 - Process: ${absolute("/process")}
 `;
 }

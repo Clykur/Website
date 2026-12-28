@@ -1,15 +1,13 @@
 import type { Metadata } from "next";
 import { EngagementPage } from "@/components/legal/EngagementPage";
+import { buildPageMetadata } from "@/lib/seo/metadata";
 import { SITE_NAME } from "@/lib/site-config";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Engagement Terms",
   description: `Milestones, communication, client responsibilities, and delivery expectations for ${SITE_NAME} engineering engagements.`,
-  openGraph: {
-    title: `Engagement Terms | ${SITE_NAME}`,
-    description: `How ${SITE_NAME} scopes and delivers client work: milestones, acceptance, revisions, and outcome disclaimers.`,
-  },
-};
+  path: "/engagement-terms",
+});
 
 export default function EngagementTermsRoute() {
   return <EngagementPage />;

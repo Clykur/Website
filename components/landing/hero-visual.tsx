@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { Pause, Play } from "lucide-react";
 import {
   EcosystemVisual,
   ecosystemVisualTypes,
@@ -77,6 +78,7 @@ export function HeroVisual() {
   const { ultraLiteMode } = usePerformanceMode();
   const sceneCount = 6;
   const [slide, setSlide] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
 
   const autoSlideMs = reduce
     ? SLIDE_MS
@@ -87,12 +89,12 @@ export function HeroVisual() {
       : SLIDE_MS;
 
   useEffect(() => {
-    if (reduce) return;
+    if (reduce || isPaused) return;
     const id = window.setInterval(() => {
       setSlide((s) => (s + 1) % sceneCount);
     }, autoSlideMs);
     return () => window.clearInterval(id);
-  }, [reduce, autoSlideMs, sceneCount]);
+  }, [reduce, isPaused, autoSlideMs, sceneCount]);
 
   const transition = reduce
     ? { duration: 0 }
@@ -199,7 +201,7 @@ export function HeroVisual() {
   const logoMark = (
     <Image
       src="/ClykurLogo.png"
-      alt="Clykur logo"
+      alt=""
       width={1192}
       height={392}
       className="h-7 w-auto object-contain md:h-9"
@@ -269,6 +271,9 @@ export function HeroVisual() {
           <AnimatePresence mode="wait" initial={false}>
             <motion.div
               key={reduce ? 0 : slide}
+              id="hero-scene-panel"
+              role="tabpanel"
+              aria-label={`Scene ${(reduce ? 0 : slide) + 1} of ${sceneCount}`}
               initial={enter}
               animate={animate}
               exit={exit}
@@ -286,7 +291,7 @@ export function HeroVisual() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: isMobile ? -3 : -4 }}
               transition={{ duration: captionDuration, ease: easeLux }}
-              className="mx-auto mt-4 max-w-md px-2 text-center font-mono text-[10px] font-medium uppercase leading-relaxed tracking-[0.18em] text-foreground/38 lg:mt-6 lg:px-0 lg:tracking-[0.2em]"
+              className="mx-auto mt-4 max-w-md px-2 text-center font-mono text-[10px] font-medium uppercase leading-relaxed tracking-[0.18em] text-foreground/[0.38] lg:mt-6 lg:px-0 lg:tracking-[0.2em]"
             >
               {activeCaption}
             </motion.p>
@@ -298,41 +303,59 @@ export function HeroVisual() {
         <div className="mt-4 space-y-4 lg:mt-3 lg:space-y-5">
           <div className="mx-auto h-[1.5px] w-full max-w-[200px] overflow-hidden rounded-full bg-foreground/[0.05]">
             <motion.div
-              key={slide}
-              className="h-full w-full origin-left rounded-full bg-gradient-to-r from-[#ff7a62] via-[#ff3b1f] to-[#ff6a4d]"
-              initial={{ scaleX: 0 }}
+              key={`${slide}-${isPaused}`}
+              className="h-full w-full origin-left rounded-full bg-gradient-to-r from-[#ff7a62] via-brand to-brand-soft"
+              initial={{ scaleX: isPaused ? 1 : 0 }}
               animate={{ scaleX: 1 }}
               transition={{
-                duration: autoSlideMs / 1000,
+                duration: isPaused ? 0 : autoSlideMs / 1000,
                 ease: "linear",
               }}
             />
           </div>
 
-          <div
-            className="flex items-end justify-center gap-1.5 md:gap-2"
-            role="tablist"
-            aria-label="Presentation scenes"
-          >
-            {Array.from({ length: sceneCount }).map((_, i) => (
-              <button
-                key={i}
-                type="button"
-                role="tab"
-                aria-selected={i === slide}
-                className="group flex min-h-[44px] min-w-[40px] items-center justify-center py-2"
-                aria-label={`Scene ${i + 1} of ${sceneCount}`}
-                onClick={() => setSlide(i)}
-              >
-                <span
-                  className={`block w-[1.5px] rounded-full transition-all [transition-duration:520ms] [transition-timing-function:cubic-bezier(0.22,1,0.28,1)] ${
-                    i === slide
-                      ? "h-6 bg-gradient-to-b from-[#ff7a62] to-[#ff3b1f] shadow-[0_0_14px_rgba(255,59,31,0.28)]"
-                      : "h-1.5 bg-foreground/10 group-hover:h-2.5 group-hover:bg-foreground/18"
-                  }`}
-                />
-              </button>
-            ))}
+          <div className="flex items-center justify-center gap-2 md:gap-3">
+            <div
+              className="flex items-end justify-center gap-1.5 md:gap-2"
+              role="tablist"
+              aria-label="Presentation scenes"
+            >
+              {Array.from({ length: sceneCount }).map((_, i) => (
+                <button
+                  key={i}
+                  type="button"
+                  role="tab"
+                  aria-selected={i === slide}
+                  aria-controls="hero-scene-panel"
+                  className="group flex min-h-[44px] min-w-[40px] items-center justify-center py-2"
+                  aria-label={`Scene ${i + 1} of ${sceneCount}`}
+                  onClick={() => setSlide(i)}
+                >
+                  <span
+                    className={`block w-[1.5px] rounded-full transition-all [transition-duration:520ms] [transition-timing-function:cubic-bezier(0.22,1,0.28,1)] ${
+                      i === slide
+                        ? "h-6 bg-gradient-to-b from-[#ff7a62] to-brand shadow-[0_0_14px_rgba(var(--brand-rgb),0.28)]"
+                        : "h-1.5 bg-foreground/10 group-hover:h-2.5 group-hover:bg-foreground/[0.18]"
+                    }`}
+                  />
+                </button>
+              ))}
+            </div>
+            <button
+              type="button"
+              onClick={() => setIsPaused((p) => !p)}
+              aria-pressed={isPaused}
+              aria-label={
+                isPaused ? "Resume presentation" : "Pause presentation"
+              }
+              className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-foreground/[0.1] bg-white/90 text-foreground/60 transition-colors hover:border-brand/30 hover:text-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/35"
+            >
+              {isPaused ? (
+                <Play className="h-3.5 w-3.5" strokeWidth={2} aria-hidden />
+              ) : (
+                <Pause className="h-3.5 w-3.5" strokeWidth={2} aria-hidden />
+              )}
+            </button>
           </div>
         </div>
       )}

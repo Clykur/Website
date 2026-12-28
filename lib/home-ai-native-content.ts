@@ -26,15 +26,15 @@ export const WHY_AI_NATIVE_CARDS = [
   {
     title: "Engineering",
     description:
-      "AI speeds up implementation while developers own architecture and quality.",
+      "AI speeds up implementation while architecture and code quality stay human-owned.",
   },
   {
     title: "Testing",
-    description: "AI performs automated testing alongside human QA.",
+    description: "AI assists with test generation alongside manual QA.",
   },
   {
     title: "Documentation",
-    description: "AI generates technical documentation that engineers verify.",
+    description: "AI drafts technical documentation that is reviewed before delivery.",
   },
   {
     title: "Deployment",
@@ -48,7 +48,7 @@ export const AI_NATIVE_METRICS = [
   "Human-Reviewed Deliverables",
   "Production-Ready Quality",
   "Scalable Architecture",
-  "Enterprise Security Practices",
+  "Security-Minded Practices",
 ] as const;
 
 export type AiCapability = {
@@ -67,8 +67,8 @@ export const AI_CAPABILITIES: AiCapability[] = [
   { title: "AI Testing & QA", icon: FlaskConical },
   { title: "Knowledge Search & Q&A", icon: Search },
   { title: "Requirements Structuring", icon: ClipboardList },
-  { title: "AI Auditing", icon: ScanSearch },
-  { title: "AI Compliance & Risk Reviews", icon: ShieldCheck },
+  { title: "AI Prompt & Workflow Review", icon: ScanSearch },
+  { title: "AI Data-Boundary & Guardrail Checks", icon: ShieldCheck },
 ];
 
 export const TRADITIONAL_DEV_ITEMS = [
