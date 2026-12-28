@@ -1,5 +1,4 @@
 import { ScrollReveal } from "@/components/landing/scroll-reveal";
-import { HomePremiumCard } from "@/components/home/home-premium-card";
 import { HomeSectionHeader } from "@/components/home/home-section-header";
 import { WHY_AI_NATIVE_CARDS } from "@/lib/home-ai-native-content";
 
@@ -15,35 +14,62 @@ export function WhyAiNativeSection() {
         aria-hidden
       />
       <div
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_90%_55%_at_50%_-15%,rgba(255,59,31,0.045),transparent_58%)]"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_90%_55%_at_50%_-15%,rgba(var(--brand-rgb),0.045),transparent_58%)]"
         aria-hidden
       />
 
-      <ScrollReveal className="clykur-story-shell relative z-10 max-w-6xl">
+      <ScrollReveal className="clykur-story-shell relative z-10">
         <HomeSectionHeader
-          eyebrow="AI-native delivery"
-          title="Why AI-Native Development?"
+          eyebrow="Engineering advantage"
+          title="How AI-Assisted Delivery Helps"
           titleId="why-ai-native-heading"
           descriptionAlign="left"
-          description="Every project we deliver is accelerated through AI-assisted workflows across design, development, testing, documentation, and deployment. AI helps us move faster. Experienced engineers ensure every release is production-ready."
+          description="AI is an engineering tool, not the whole identity of CLYKUR. AI-assisted workflows speed up documentation, scaffolding, testing, and exploration, while the founder owns architecture, code review, and every release directly."
         />
 
         <div
           data-reveal-item
-          className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5"
+          className="overflow-hidden rounded-2xl border border-foreground/[0.08] bg-white shadow-[0_1px_0_rgba(255,255,255,1)_inset,0_24px_56px_-36px_rgba(10,10,10,0.09)]"
         >
-          {WHY_AI_NATIVE_CARDS.map((card, index) => (
-            <HomePremiumCard
-              key={card.title}
-              title={card.title}
-              description={card.description}
-              className="relative"
-            >
-              <span className="mb-3 inline-flex font-mono text-[10px] font-semibold tabular-nums text-[#ff3b1f]/85">
-                {(index + 1).toString().padStart(2, "0")}
-              </span>
-            </HomePremiumCard>
-          ))}
+          <div className="flex items-center justify-between gap-4 border-b border-foreground/[0.07] bg-[#fafaf9] px-6 py-3.5 md:px-8">
+            <div className="flex items-center gap-3">
+              <span
+                className="h-[2px] w-10 rounded-full bg-gradient-to-r from-brand to-brand/25"
+                aria-hidden
+              />
+              <p className="font-mono text-[10px] font-medium uppercase tracking-[0.16em] text-foreground/[0.45]">
+                Workflow stages
+              </p>
+            </div>
+            <p className="font-mono text-[10px] font-medium uppercase tracking-[0.16em] text-foreground/[0.35]">
+              {WHY_AI_NATIVE_CARDS.length.toString().padStart(2, "0")} steps
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 gap-px bg-foreground/[0.07] sm:grid-cols-2 lg:grid-cols-3">
+            {WHY_AI_NATIVE_CARDS.map((card, index) => (
+              <div
+                key={card.title}
+                className="flex h-full flex-col bg-white p-6 transition-colors duration-200 hover:bg-[#fafaf9]/80 md:p-8"
+              >
+                <div className="mb-4 flex items-center gap-2.5">
+                  <span className="font-mono text-[11px] font-semibold tabular-nums text-brand">
+                    {(index + 1).toString().padStart(2, "0")}
+                  </span>
+                  <span
+                    className="h-px flex-1 bg-foreground/[0.07]"
+                    aria-hidden
+                  />
+                </div>
+                <h3 className="font-poppins text-[16px] font-medium leading-snug tracking-[-0.02em] text-foreground md:text-[17px]">
+                  {card.title}
+                </h3>
+                <p className="mt-2.5 text-left text-[13.5px] leading-[1.68] text-foreground/[0.56] md:text-[14px]">
+                  {card.description}
+                </p>
+              </div>
+            ))}
+          </div>
         </div>
       </ScrollReveal>
     </section>

@@ -5,47 +5,42 @@ import {
   StoryPageBackdrop,
   storyHeroH1Class,
   storyHeroTopPaddingClass,
+  storySurfaceCardClass,
 } from "@/components/layout/story-page-shell";
 import { LegalEntity } from "@/components/legal/legal-entity";
 import { LegalTrustBanner } from "@/components/legal/legal-trust-banner";
+import { LEGAL_ENTITY } from "@/lib/legal-entity";
 import { cn } from "@/lib/utils";
 
 /** Registered office / contractual venue for disputes under Indian law (website & general terms). */
 export const LEGAL_VENUE_CITY = "Bengaluru, Karnataka, India";
 
 const linkClass =
-  "font-medium text-[#ff3b1f] underline-offset-[3px] transition-colors hover:underline";
-
-/** Justified body copy in legal and policy pages. */
-const justifyProse = "break-words text-pretty text-justify [hyphens:auto]";
+  "font-medium text-brand underline-offset-[3px] transition-colors hover:underline";
 
 export const legalSectionClass = "space-y-4 md:space-y-5";
 
 export const legalSectionSurfaceClass =
-  "scroll-mt-20 rounded-2xl border border-foreground/[0.07] bg-white/[0.72] px-4 py-6 shadow-[0_1px_0_rgba(255,255,255,0.85)_inset,0_24px_56px_-40px_rgba(15,15,15,0.14)] backdrop-blur-[2px] sm:scroll-mt-24 sm:px-5 sm:py-7 md:px-8 md:py-8 dark:border-white/[0.08] dark:bg-white/[0.04] dark:shadow-[0_24px_56px_-40px_rgba(0,0,0,0.45)]";
+  "scroll-mt-28 rounded-2xl border border-foreground/[0.08] bg-surface-base p-6 md:p-8";
 
 export const legalH2Class =
-  "text-left font-poppins text-[1.0625rem] font-semibold leading-snug tracking-[-0.02em] text-foreground sm:text-[1.125rem] md:text-xl";
+  "text-left font-poppins text-[1.125rem] font-medium leading-snug tracking-[-0.02em] text-foreground md:text-[1.25rem]";
 
 export const legalH3Class =
-  "mt-5 text-left font-poppins text-[14px] font-semibold leading-snug tracking-[-0.01em] text-foreground/90 sm:mt-6 sm:text-[15px] md:text-base";
+  "mt-6 text-left font-poppins text-[14.5px] font-medium leading-snug tracking-[-0.015em] text-foreground/90 md:text-[15.5px]";
 
-export const legalPClass = cn(
-  justifyProse,
-  "text-[14px] leading-[1.88] text-foreground/62 md:text-[15px] md:leading-[1.9]",
-);
+export const legalPClass =
+  "break-words text-left text-[14.5px] leading-[1.82] text-foreground/[0.66] md:text-[15px] md:leading-[1.86]";
 
-export const legalUlClass = cn(
-  justifyProse,
-  "list-disc space-y-2.5 pl-4 text-[14px] leading-[1.82] text-foreground/62 marker:text-foreground/35 sm:pl-5 md:text-[15px]",
-);
+export const legalUlClass =
+  "list-disc space-y-2.5 pl-5 text-left text-[14.5px] leading-[1.8] text-foreground/[0.66] marker:text-brand/60 md:text-[15px]";
 
 export const legalDividerClass =
-  "my-6 w-full max-w-full border-0 border-t border-foreground/[0.07] sm:my-8 md:my-10";
+  "my-7 w-full max-w-full border-0 border-t border-foreground/[0.08] md:my-9";
 
-/** Highlight / note block inside a legal section (e.g. “Why this matters”). */
+/** Highlight / note block inside a legal section. */
 export const legalCalloutClass =
-  "rounded-xl border border-foreground/[0.08] border-l-[3px] border-l-[#ff3b1f]/40 bg-[#ff3b1f]/[0.03] px-4 py-4 sm:px-5 sm:py-5 md:px-6 md:py-6";
+  "rounded-xl border border-foreground/[0.08] border-l-[3px] border-l-brand/55 bg-secondary/70 px-5 py-4 md:px-6 md:py-5";
 
 type LegalPageShellProps = {
   title: string;
@@ -67,93 +62,91 @@ export function LegalPageShell({
     <StoryPageBackdrop className="legal-prose-page min-w-0 overflow-x-clip font-poppins">
       <section
         className={cn(
-          "clykur-story-section border-b border-foreground/[0.05] pb-8 md:pb-10",
+          "border-b border-foreground/[0.06] pb-10 md:pb-12",
           storyHeroTopPaddingClass,
         )}
       >
-        <article className="clykur-story-shell mx-auto w-full min-w-0 max-w-4xl px-4 sm:px-6 lg:px-10">
+        <div className="clykur-container">
           <Link
             href="/"
-            className="-ml-1 inline-flex min-h-[44px] items-center gap-2 rounded-md px-1 py-2 font-mono text-[10px] font-semibold uppercase tracking-[0.22em] text-foreground/42 transition-colors hover:text-[#ff3b1f] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff3b1f]/25"
+            className="-ml-1 inline-flex min-h-[36px] items-center gap-1.5 rounded-md px-1 text-[13px] font-semibold text-foreground/60 transition-colors hover:text-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/25"
           >
             <ArrowLeft className="h-3.5 w-3.5" strokeWidth={1.85} aria-hidden />
             Back to home
           </Link>
 
-          <header className="mt-8 md:mt-10">
+          <header className="mt-6 md:mt-8">
             <div className="mb-4 flex items-center gap-4">
               <span
-                className="h-px w-12 shrink-0 bg-gradient-to-r from-[#ff3b1f] to-transparent"
+                className="h-px w-12 shrink-0 bg-gradient-to-r from-brand to-transparent"
                 aria-hidden
               />
-              <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.28em] text-foreground/40">
+              <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.24em] text-foreground/45">
                 Legal
               </p>
             </div>
-            <div className="flex flex-wrap items-baseline gap-x-3 gap-y-2 border-b border-foreground/[0.08] pb-8 sm:pb-10 md:pb-12">
-              <p className="font-mono text-[10px] font-medium uppercase tracking-[0.2em] text-foreground/32">
-                Clykur · {LEGAL_VENUE_CITY.split(",")[0]}
-              </p>
-            </div>
-            <h1
-              className={cn(
-                storyHeroH1Class,
-                "mt-6 break-words sm:mt-8 text-[clamp(1.75rem,5vw,3rem)]",
-              )}
-            >
-              {title}
-            </h1>
+            <h1 className={storyHeroH1Class}>{title}</h1>
             {introSummary ? (
-              <p className="mt-4 max-w-2xl text-[14px] font-medium leading-snug tracking-[-0.015em] text-foreground/55 sm:mt-5 sm:text-[15px] md:text-base">
+              <p className="mt-4 w-full text-[15px] font-medium leading-relaxed text-foreground/[0.64] md:text-[16px]">
                 {introSummary}
               </p>
             ) : null}
             {intro ? (
-              <p
-                className={cn(
-                  justifyProse,
-                  introSummary ? "mt-5" : "mt-6",
-                  "max-w-none text-[14px] leading-[1.82] text-foreground/52 md:text-[15px]",
-                )}
-              >
+              <p className="mt-3 w-full text-[14.5px] leading-[1.78] text-foreground/[0.56] md:text-[15px]">
                 {intro}
               </p>
             ) : null}
-            <p className="mt-6 border-t border-foreground/[0.05] pt-5 text-[11px] leading-relaxed text-foreground/32 md:mt-7 md:pt-6">
-              <span className="font-mono text-[10px] uppercase tracking-[0.14em]">
-                Last updated
-              </span>
-              <span className="mx-1.5 text-foreground/20" aria-hidden>
-                ·
-              </span>
-              <span className="tabular-nums">{lastUpdated}</span>
-            </p>
-            <LegalEntity variant="full" className="mt-8" />
+
+            <div className="mt-8 grid grid-cols-1 divide-y divide-foreground/[0.08] border-y border-foreground/[0.08] sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+              <div className="py-4 sm:pr-6">
+                <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-foreground/[0.45]">
+                  Entity
+                </p>
+                <p className="mt-1 font-poppins text-[14px] font-medium tracking-[-0.015em] text-foreground">
+                  {LEGAL_ENTITY.businessStructure} ({LEGAL_ENTITY.tradeName})
+                </p>
+              </div>
+              <div className="py-4 sm:px-6">
+                <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-foreground/[0.45]">
+                  Last updated
+                </p>
+                <p className="mt-1 font-poppins text-[14px] font-medium tabular-nums tracking-[-0.015em] text-foreground">
+                  {lastUpdated}
+                </p>
+              </div>
+              <div className="py-4 sm:pl-6">
+                <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-foreground/[0.45]">
+                  Location
+                </p>
+                <p className="mt-1 font-poppins text-[14px] font-medium tracking-[-0.015em] text-foreground">
+                  {LEGAL_ENTITY.publicLocation}
+                </p>
+              </div>
+            </div>
           </header>
-        </article>
+        </div>
       </section>
 
-      <div className="clykur-story-section clykur-story-shell mx-auto w-full min-w-0 max-w-4xl px-4 pb-24 sm:px-6 sm:pb-28 md:pb-32 lg:px-10">
-        <div className="mt-2 space-y-6 sm:space-y-8 md:space-y-9">
-          {children}
-        </div>
-
-        <LegalTrustBanner className="mt-10 sm:mt-12" />
-        <LegalEntity variant="compact" className="mt-8" />
-
-        <p
+      <div className="clykur-container py-10 pb-20 md:py-14 md:pb-24">
+        <div
           className={cn(
-            justifyProse,
-            "mt-12 border-t border-foreground/[0.07] pt-8 text-[13px] leading-[1.85] text-foreground/48 sm:mt-16 sm:pt-10 md:mt-20",
+            storySurfaceCardClass,
+            "min-w-0 space-y-6 p-5 sm:p-7 md:p-9 lg:p-11",
           )}
         >
-          Questions about these documents? Write to us at{" "}
-          <a href="mailto:info@clykur.com" className={linkClass}>
-            info@clykur.com
-          </a>
-          . We will respond within a reasonable time, subject to legal or
-          technical complexity.
-        </p>
+          <LegalEntity variant="full" />
+          <div className="space-y-6">{children}</div>
+          <LegalTrustBanner />
+          <LegalEntity variant="compact" />
+          <p className="border-t border-foreground/[0.07] pt-6 text-[13px] leading-[1.75] text-foreground/[0.5]">
+            Questions about these documents? Write to us at{" "}
+            <a href={`mailto:${LEGAL_ENTITY.email}`} className={linkClass}>
+              {LEGAL_ENTITY.email}
+            </a>
+            . We will respond within a reasonable time, subject to legal or
+            technical complexity.
+          </p>
+        </div>
       </div>
     </StoryPageBackdrop>
   );

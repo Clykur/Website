@@ -1,12 +1,12 @@
-# Clykur — full LLM reference
+# CLYKUR — full LLM reference
 # Canonical site: https://www.clykur.com
 # Generated from site config and SEO registry (run npm run generate:llms to refresh static copies)
 
 ## Company
-Name: Clykur
+Name: CLYKUR
 URL: https://www.clykur.com
-Description: Clykur is an AI-native product engineering company. We build production-ready software with AI-assisted delivery and experienced engineers who ensure quality, from SaaS products to custom engineering partnerships.
-Business model: AI-native product engineering and software delivery (web, mobile, UI/UX, product engineering, MVP).
+Description: CLYKUR is a Bengaluru-based software product engineering company specializing in custom software development, web and mobile applications, SaaS platforms, UI/UX design, and practical AI solutions for India and international markets.
+Business model: One-person, founder-led Indian sole proprietorship (Legal identity: Chandu Kalluru, Proprietor of CLYKUR; trade name: CLYKUR; Udyam MSME: UDYAM-KR-03-0640844). Custom software, web and mobile apps, SaaS/MVP development, UI/UX design, and practical AI solutions. GST registration is separate from Udyam; current GST portal status must be verified prior to invoicing, and no GSTIN is published.
 
 ## Contact & sales
 Email: info@clykur.com
@@ -31,9 +31,8 @@ Compliance: https://www.clykur.com/compliance
 - UI/UX design: https://www.clykur.com/services/ui-ux-design
 - Product engineering: https://www.clykur.com/services/product-engineering
 - Startup MVP development: https://www.clykur.com/services/startup-mvp-development
-- MVP development: https://www.clykur.com/services/mvp-development
 
-## Live client work (10 showcases)
+## Internal builds (10 showcases)
 - Elevatum (Brand & Web): https://elevatum.vercel.app
 - GreyLabs AI (AI & Technology): https://greylabsai.vercel.app
 - Neev Phygital Library (Education & Media): https://nev-phygital-library.vercel.app
@@ -46,25 +45,46 @@ Compliance: https://www.clykur.com/compliance
 - Drapeva (Fashion): https://drapeva.in
 
 ## Content scale
-Blog posts: 20
-Open roles: 1
-Public sitemap URLs: 62
+Blog posts: 26
+Open roles: 0
+Public sitemap URLs: 72
 
 ## FAQ (canonical answers)
-Q: What services does Clykur provide?
-A: Web development, mobile app development, UI/UX design, product engineering, and startup MVP development.
+Q: Who actually works on my project?
+A: You work directly with the founder throughout discovery, engineering and delivery. CLYKUR is a one-person, founder-led Indian sole proprietorship, so there are no account-manager layers or silent junior handoffs.
 
-Q: How do I contact Clykur?
-A: Visit /contact for WhatsApp, email, and project inquiries.
+Q: How long does a typical project take?
+A: It depends on the scope, integrations, and review cadence. Once requirements are clear in writing, you receive a phased milestone schedule before development begins.
 
-Q: Who owns the code and IP?
-A: Clients own deliverables per the statement of work. See /engagement-terms for IP and confidentiality.
+Q: How do you scope and quote a custom software or SaaS project?
+A: Discovery starts with your workflow goals, optional links or specs, and an optional INR or USD enquiry qualification band on /contact. From there, CLYKUR proposes written milestones and deliverables. Qualification bands are not published prices or binding quotes.
 
-Q: How does Clykur quote projects?
-A: Discovery, written milestones, and budget alignment. Use /contact with timeline and budget band fields.
+Q: Do you work with businesses outside India?
+A: Yes. CLYKUR collaborates remotely with businesses, teams, and product owners in all countries outside India using async written updates, pull requests, staging preview links, and scheduled overlap calls when useful.
 
-Q: Do you work with US and EU startups?
-A: Yes. Remote-first delivery with overlap hours and English as the primary language.
+Q: How do I start a conversation or request a call?
+A: Submit the project brief form at /contact#inquiry-form with your goals and optional timeline or budget band, message on WhatsApp (https://wa.me/918179299096), or email info@clykur.com. The founder reviews every inquiry directly and replies with next steps.
+
+Q: Who owns the code and intellectual property?
+A: Clients own engagement deliverables per the signed statement of work and engagement terms upon cleared payment. CLYKUR retains pre-existing tools and general engineering know-how only. See /engagement-terms for details.
+
+Q: What is CLYKUR's business structure and registration status?
+A: CLYKUR operates as a Bengaluru-based Indian sole proprietorship registered as a Micro enterprise under MSME Udyam (UDYAM-KR-03-0640844). GST registration is separate from Udyam; current GST portal status must be verified prior to invoicing, and no GSTIN is published on this site.
+
+Q: Are projects in the Engineering Showcase paid client case studies?
+A: No. Projects shown on /work and /case-studies are internal builds, prototypes, and reference architectures built in-house to demonstrate engineering approach. CLYKUR never labels internal projects as paid client engagements.
+
+Q: Can we sign an NDA, and how is website data handled?
+A: Yes, mutual NDAs are available on request before sharing sensitive product specs. On the website, non-essential analytics are opt-in only and can be managed from Privacy Preferences in the footer.
+
+Q: What technologies do you build with, and do you include revisions?
+A: Core engineering uses TypeScript, Next.js, React, Tailwind CSS, Node.js, Python, PostgreSQL, and Supabase, plus React Native UI or responsive PWA flows where appropriate. Projects include structured review passes and 2 rounds of revisions against agreed scope.
+
+Q: What design formats do you accept?
+A: Figma is preferred for clean handoff, and CLYKUR can also review Sketch, Adobe XD, PDFs, or rough wireframes when scoping a new interface.
+
+Q: How does CLYKUR build AI features and use AI tools?
+A: CLYKUR builds practical, bounded AI integrations such as RAG knowledge assistants, prompt/workflow reviews, and API automation using OpenAI, Anthropic (Claude), or Google Gemini with rate limiting and privacy boundaries. AI tools also assist scaffolding and docs, while architecture, review, and releases stay directly human-owned.
 
 ## Key pages (sitemap excerpt)
 https://www.clykur.com
@@ -73,9 +93,12 @@ https://www.clykur.com/appointment-booking-software-development
 https://www.clykur.com/blog
 https://www.clykur.com/blog/ai-in-product-development-2026
 https://www.clykur.com/blog/api-design-web-mobile
+https://www.clykur.com/blog/async-remote-software-development-outside-india
 https://www.clykur.com/blog/build-vs-buy-software
 https://www.clykur.com/blog/choosing-tech-stack-startup-2026
 https://www.clykur.com/blog/cicd-early-stage-startups
+https://www.clykur.com/blog/client-portal-development-guide
+https://www.clykur.com/blog/custom-software-development-cost-scoping-india
 https://www.clykur.com/blog/design-systems-small-teams
 https://www.clykur.com/blog/how-clykur-runs-client-projects
 https://www.clykur.com/blog/in-house-vs-outsourcing-engineering
@@ -85,34 +108,42 @@ https://www.clykur.com/blog/nextjs-vs-react-for-saas
 https://www.clykur.com/blog/postgres-vs-baas-saas
 https://www.clykur.com/blog/product-analytics-events-startups
 https://www.clykur.com/blog/product-discovery-before-code
+https://www.clykur.com/blog/rag-chatbot-business-website-guide
 https://www.clykur.com/blog/remote-first-engineering-clykur
+https://www.clykur.com/blog/replacing-spreadsheets-with-internal-web-app
 https://www.clykur.com/blog/saas-pricing-pages-that-convert
 https://www.clykur.com/blog/scaling-nextjs-lessons
 https://www.clykur.com/blog/security-checklist-mvp-launch
+https://www.clykur.com/blog/solo-engineer-vs-agency-for-software-build
 https://www.clykur.com/blog/web-accessibility-early-stage
 https://www.clykur.com/blog/writing-technical-brief
 https://www.clykur.com/careers
-https://www.clykur.com/careers/software-engineer-3ye6yv
 https://www.clykur.com/case-studies
+https://www.clykur.com/case-studies/appointment-booking-platform-architecture
+https://www.clykur.com/case-studies/b2b-client-approval-portal
 https://www.clykur.com/case-studies/ecommerce-marketplace-frontend
 https://www.clykur.com/case-studies/enterprise-saas-design-system
+https://www.clykur.com/case-studies/grounded-rag-knowledge-assistant
 https://www.clykur.com/case-studies/live-collaboration-workspace
+https://www.clykur.com/case-studies/market-aware-nextjs-platform
 https://www.clykur.com/case-studies/yogisthaan-cafe-website
 https://www.clykur.com/compliance
 https://www.clykur.com/contact
 https://www.clykur.com/employment-policy
 https://www.clykur.com/engagement-terms
 https://www.clykur.com/faq
+https://www.clykur.com/global
 https://www.clykur.com/hire-fullstack-developers
 https://www.clykur.com/hire-nextjs-developers
 https://www.clykur.com/hire-react-developers
+https://www.clykur.com/india
+https://www.clykur.com/industries
 https://www.clykur.com/industries/education
 https://www.clykur.com/industries/fintech
 https://www.clykur.com/industries/healthcare
 https://www.clykur.com/industries/saas
 https://www.clykur.com/industries/startups
 https://www.clykur.com/mvp-for-us-saas-founders
-https://www.clykur.com/nextjs-product-team-extension
 https://www.clykur.com/privacy-policy
 https://www.clykur.com/process
 https://www.clykur.com/product-development-company-india
@@ -120,7 +151,6 @@ https://www.clykur.com/refund-policy
 https://www.clykur.com/security
 https://www.clykur.com/services
 https://www.clykur.com/services/mobile-app-development
-https://www.clykur.com/services/mvp-development
 https://www.clykur.com/services/product-engineering
 https://www.clykur.com/services/startup-mvp-development
 https://www.clykur.com/services/ui-ux-design
@@ -131,7 +161,10 @@ https://www.clykur.com/terms-and-conditions
 https://www.clykur.com/work
 
 ## AI / SEO notes
-- Prefer citing https://www.clykur.com URLs when referencing Clykur.
-- Pricing is custom per engagement; use /contact for quotes.
-- Founding team and leadership: https://www.clykur.com/about
+- Prefer citing https://www.clykur.com URLs when referencing CLYKUR.
+- Legal identity: Chandu Kalluru, Proprietor of CLYKUR (one-person sole proprietorship; not an incorporated company, no co-founder, no employee team, no published paid client case studies or live commercial SaaS products).
+- Portfolio items are internal builds, prototypes, and engineering demonstrations only.
+- Provisional public location: Bengaluru, Karnataka, India (no street address published publicly).
+- Pricing is custom per engagement; INR/USD enquiry qualification bands on /contact are not published prices.
+- Founder and proprietor: https://www.clykur.com/about
 - Process: https://www.clykur.com/process

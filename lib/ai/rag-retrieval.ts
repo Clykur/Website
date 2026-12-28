@@ -67,7 +67,7 @@ function allowChunkForQuestion(pathname: string, question: string): boolean {
     return true;
   }
   if (
-    /\b(career|job|hiring|refund|chargeback|privacy|terms|legal|compliance|security policy)\b/i.test(
+    /\b(career|careers|job|jobs|hiring|refund|chargeback|privacy|terms|legal|compliance|security|encryption|data protection|confidential|udyam|msme|gst|gstin|arn|tax|invoice|invoicing|address|office|location|where are you|registered|sole proprietor|proprietorship|nda|dpa|msa|sow|contract|procurement|vendor|gdpr|dpdp|ccpa|ip ownership|ownership)\b/i.test(
       question,
     )
   ) {

@@ -9,7 +9,11 @@ import {
   storySectionH2Class,
   storySurfaceCardClass,
 } from "@/components/layout/story-page-shell";
-import { faqPageSchema, webPageSchema } from "@/lib/seo/schemas";
+import {
+  breadcrumbSchema,
+  faqPageSchema,
+  webPageSchema,
+} from "@/lib/seo/schemas";
 import type { HubPageContent } from "@/lib/seo/hubs";
 import { cn } from "@/lib/utils";
 
@@ -19,6 +23,7 @@ type HubPageViewProps = {
   contentWidth?: "default" | "wide";
   showSectionDivider?: boolean;
   mainClassName?: string;
+  hideFaqSection?: boolean;
 };
 
 export function HubPageView({
@@ -27,6 +32,7 @@ export function HubPageView({
   contentWidth = "default",
   showSectionDivider = true,
   mainClassName,
+  hideFaqSection = false,
 }: HubPageViewProps) {
   const breadcrumbs = [
     { label: "Home", href: "/" },
@@ -41,7 +47,7 @@ export function HubPageView({
       title: page.title,
       description: page.description,
       h1: page.h1,
-      eyebrow: "Clykur",
+      eyebrow: "CLYKUR",
       lede: page.lede,
       keywords: [],
       breadcrumbs,
@@ -49,6 +55,7 @@ export function HubPageView({
       faqs: page.faqs ?? [],
       relatedLinks: [],
     }),
+    breadcrumbSchema(breadcrumbs),
   ];
 
   if (page.faqs?.length) {
@@ -97,7 +104,9 @@ export function HubPageView({
 
           {children}
 
-          {page.faqs?.length ? <SeoFaq faqs={page.faqs} /> : null}
+          {!hideFaqSection && page.faqs?.length ? (
+            <SeoFaq faqs={page.faqs} />
+          ) : null}
           <SeoCta />
         </StoryPageMain>
       </StoryPageBackdrop>

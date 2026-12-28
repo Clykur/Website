@@ -363,6 +363,9 @@ export function ChatWidget() {
       <AnimatePresence>
         {isOpen ? (
           <motion.div
+            role="dialog"
+            aria-modal="false"
+            aria-labelledby="clykur-chat-title"
             initial={
               openEnterVariant === "auto"
                 ? { opacity: 0.92, y: 10, scale: 0.98 }
@@ -387,17 +390,20 @@ export function ChatWidget() {
               "max-h-[calc(100dvh-5rem-env(safe-area-inset-top)-env(safe-area-inset-bottom))]",
               "sm:mb-4 sm:h-[min(520px,calc(100dvh-6.5rem))] sm:max-h-[calc(100dvh-6.5rem)] sm:max-w-[420px] sm:border-white/50 sm:bg-white/95 sm:shadow-[0_32px_96px_-32px_rgba(15,15,15,0.35)] sm:backdrop-blur-xl",
               attentionPulse &&
-                "ring-2 ring-[#ff3b1f]/50 ring-offset-2 ring-offset-transparent animate-[pulse_1.2s_ease-in-out_1]",
+                "ring-2 ring-brand/50 ring-offset-2 ring-offset-transparent animate-[pulse_1.2s_ease-in-out_1]",
             )}
             data-lenis-prevent
           >
-            <div className="flex shrink-0 items-center justify-between border-b border-[#ff3b1f]/[0.08] bg-white px-3 py-2.5 sm:px-4 sm:py-3">
+            <div className="flex shrink-0 items-center justify-between border-b border-brand/[0.08] bg-white px-3 py-2.5 sm:px-4 sm:py-3">
               <div className="flex min-w-0 items-center gap-2.5 sm:gap-3">
                 <ChatBrandIcon size={26} className="shrink-0 sm:hidden" />
                 <ChatBrandIcon size={28} className="hidden shrink-0 sm:block" />
                 <div className="min-w-0">
-                  <h3 className="truncate font-poppins text-[13px] font-semibold tracking-[-0.02em] sm:text-sm">
-                    Clykur Assistant
+                  <h3
+                    id="clykur-chat-title"
+                    className="truncate font-poppins text-[13px] font-semibold tracking-[-0.02em] sm:text-sm"
+                  >
+                    CLYKUR Assistant
                   </h3>
                   <p className="flex items-center gap-1.5 text-[10px] text-foreground/45 sm:text-[11px]">
                     <span className="relative flex h-1.5 w-1.5">
@@ -436,12 +442,15 @@ export function ChatWidget() {
             <div className="flex min-h-0 flex-1 flex-col overflow-hidden">
               <div
                 ref={messagesScrollRef}
+                role="log"
+                aria-live="polite"
+                aria-relevant="additions text"
                 className="min-h-0 flex-1 space-y-4 overflow-y-auto overflow-x-hidden overscroll-y-contain px-4 pb-4 pt-3 [-webkit-overflow-scrolling:touch] [overscroll-behavior-y:contain] touch-pan-y"
                 data-lenis-prevent
               >
                 {messages.length === 0 && !isLoading ? (
                   <p className="px-1 py-4 text-center text-[11px] leading-relaxed text-foreground/45 sm:py-6 sm:text-[12px]">
-                    Ask anything about Clykur, or pick a prompt below.
+                    Ask anything about CLYKUR, or pick a prompt below.
                   </p>
                 ) : null}
                 {messages.map((message) => {
@@ -459,7 +468,7 @@ export function ChatWidget() {
                         className={cn(
                           "rounded-2xl px-3.5 py-2.5 text-[13px] leading-relaxed shadow-sm",
                           isUser
-                            ? "rounded-br-md bg-[#ff3b1f] text-white"
+                            ? "rounded-br-md bg-brand text-white"
                             : "rounded-bl-md border border-foreground/[0.06] bg-white/90 text-foreground/80",
                         )}
                       >
@@ -472,7 +481,7 @@ export function ChatWidget() {
                             </span>
                           )}
                           <span className="text-[9px] font-semibold uppercase tracking-wider">
-                            {isUser ? "You" : "Clykur"}
+                            {isUser ? "You" : "CLYKUR"}
                           </span>
                         </div>
                         <div className="prose-chat">
@@ -512,25 +521,39 @@ export function ChatWidget() {
                                   li: ({ ...props }) => (
                                     <li className="leading-snug" {...props} />
                                   ),
-                                  a: ({ href, children, ...props }) =>
-                                    href?.startsWith("/") ? (
-                                      <Link
-                                        href={href}
-                                        className="font-medium underline underline-offset-2"
-                                      >
-                                        {children}
-                                      </Link>
-                                    ) : (
-                                      <a
-                                        href={href}
-                                        className="font-medium underline underline-offset-2"
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        {...props}
-                                      >
-                                        {children}
-                                      </a>
-                                    ),
+                                  a: ({ href, children, ...props }) => {
+                                    const safeHref = href?.trim() ?? "";
+                                    const isInternal =
+                                      safeHref.startsWith("/") &&
+                                      !safeHref.startsWith("//");
+                                    const isSafeExternal =
+                                      /^https?:\/\//i.test(safeHref) ||
+                                      /^mailto:/i.test(safeHref);
+                                    if (isInternal) {
+                                      return (
+                                        <Link
+                                          href={safeHref}
+                                          className="font-medium underline underline-offset-2"
+                                        >
+                                          {children}
+                                        </Link>
+                                      );
+                                    }
+                                    if (isSafeExternal) {
+                                      return (
+                                        <a
+                                          href={safeHref}
+                                          className="font-medium underline underline-offset-2"
+                                          target="_blank"
+                                          rel="noopener noreferrer"
+                                          {...props}
+                                        >
+                                          {children}
+                                        </a>
+                                      );
+                                    }
+                                    return <span>{children}</span>;
+                                  },
                                 }}
                               >
                                 {sanitizeAssistantCopy(part.text)}
@@ -583,7 +606,7 @@ export function ChatWidget() {
                       <div className="mb-2 flex items-center gap-1.5 opacity-70">
                         <ChatBrandIcon size={14} />
                         <span className="text-[9px] font-semibold uppercase tracking-wider">
-                          Clykur
+                          CLYKUR
                         </span>
                       </div>
                       <div className="flex gap-1">
@@ -605,7 +628,7 @@ export function ChatWidget() {
                       type="button"
                       disabled={isLoading}
                       onClick={() => submitText(q)}
-                      className="shrink-0 rounded-full border border-foreground/[0.08] bg-white/90 px-3 py-1 text-[11px] font-medium text-foreground/60 hover:border-[#ff3b1f]/25 hover:text-[#ff3b1f] disabled:opacity-50"
+                      className="shrink-0 rounded-full border border-foreground/[0.08] bg-white/90 px-3 py-1 text-[11px] font-medium text-foreground/60 hover:border-brand/25 hover:text-brand disabled:opacity-50"
                     >
                       {q}
                     </button>
@@ -626,21 +649,34 @@ export function ChatWidget() {
                       />
                     </div>
                   ) : null}
+                  <label htmlFor="clykur-chat-input" className="sr-only">
+                    Message CLYKUR Assistant
+                  </label>
                   <input
+                    id="clykur-chat-input"
                     type="text"
                     value={input}
                     onChange={(e) => setInput(e.target.value)}
-                    placeholder="Ask anything about Clykur…"
-                    className="min-h-[44px] min-w-0 flex-1 rounded-xl border border-foreground/[0.1] bg-white px-3 text-[16px] outline-none ring-[#ff3b1f]/20 placeholder:text-foreground/35 focus:ring-2 sm:px-3.5 sm:text-[13px]"
+                    placeholder="Ask anything about CLYKUR…"
+                    className="min-h-[44px] min-w-0 flex-1 rounded-xl border border-foreground/[0.1] bg-white px-3 text-[16px] outline-none ring-brand/20 placeholder:text-foreground/35 focus:ring-2 sm:px-3.5 sm:text-[13px]"
                   />
                   <button
                     type="submit"
                     disabled={isLoading || !input.trim()}
-                    className="inline-flex min-h-[44px] shrink-0 items-center justify-center rounded-xl bg-[#ff3b1f] px-3.5 text-[13px] font-semibold text-white hover:bg-[#e6351c] disabled:opacity-45 sm:px-4"
+                    className="inline-flex min-h-[44px] shrink-0 items-center justify-center rounded-xl bg-brand px-3.5 text-[13px] font-semibold text-white hover:bg-brand-deep disabled:opacity-45 sm:px-4"
                   >
                     Send
                   </button>
                 </form>
+                <p className="mt-1.5 text-center text-[10px] leading-tight text-foreground/45">
+                  AI-generated replies · Do not share sensitive data ·{" "}
+                  <Link
+                    href="/privacy-policy"
+                    className="underline underline-offset-2 hover:text-brand"
+                  >
+                    Privacy
+                  </Link>
+                </p>
               </div>
             </div>
           </motion.div>
@@ -660,11 +696,11 @@ export function ChatWidget() {
         >
           <ChatBrandIcon
             size={40}
-            className="drop-shadow-[0_8px_28px_rgba(255,59,31,0.45)] transition-transform group-hover:scale-105 sm:hidden"
+            className="drop-shadow-[0_8px_28px_rgba(var(--brand-rgb),0.45)] transition-transform group-hover:scale-105 sm:hidden"
           />
           <ChatBrandIcon
             size={44}
-            className="hidden drop-shadow-[0_8px_28px_rgba(255,59,31,0.45)] transition-transform group-hover:scale-105 sm:block"
+            className="hidden drop-shadow-[0_8px_28px_rgba(var(--brand-rgb),0.45)] transition-transform group-hover:scale-105 sm:block"
           />
           <span className="sr-only">Open chat</span>
         </motion.button>

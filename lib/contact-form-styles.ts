@@ -1,10 +1,10 @@
-/** Shared field styles for /contact (aligned with careers filters). */
+/** Shared field styles for /contact (calm, readable, high-contrast). */
 
 export const contactLabelClass =
-  "block text-[11px] font-semibold uppercase tracking-[0.16em] text-foreground/42";
+  "block text-[13px] font-medium tracking-[-0.01em] text-foreground/80";
 
 export const contactFieldClass =
-  "h-12 w-full rounded-xl border border-foreground/[0.1] bg-white px-4 text-[13px] text-foreground shadow-[0_1px_0_rgba(255,255,255,0.98)_inset] placeholder:text-foreground/32 transition-[border-color,box-shadow] focus:border-[#ff3b1f]/40 focus:outline-none focus:ring-2 focus:ring-[#ff3b1f]/16";
+  "h-11 w-full rounded-xl border border-foreground/[0.12] bg-surface-base px-3.5 text-[14px] text-foreground placeholder:text-foreground/[0.38] transition-[border-color,box-shadow] focus:border-brand/50 focus:outline-none focus:ring-2 focus:ring-brand/[0.16]";
 
 export const contactTextareaClass =
-  "min-h-[160px] w-full resize-y rounded-xl border border-foreground/[0.1] bg-white px-4 py-3 text-[13px] leading-relaxed text-foreground shadow-[0_1px_0_rgba(255,255,255,0.98)_inset] placeholder:text-foreground/32 transition-[border-color,box-shadow] focus:border-[#ff3b1f]/40 focus:outline-none focus:ring-2 focus:ring-[#ff3b1f]/16";
+  "min-h-[136px] w-full resize-y rounded-xl border border-foreground/[0.12] bg-surface-base px-3.5 py-3 text-[14px] leading-relaxed text-foreground placeholder:text-foreground/[0.38] transition-[border-color,box-shadow] focus:border-brand/50 focus:outline-none focus:ring-2 focus:ring-brand/[0.16]";

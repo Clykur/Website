@@ -4,13 +4,17 @@ import { headers } from "next/headers";
 import { applicationSchema } from "@/lib/security/validation";
 import { checkRateLimit } from "@/lib/security/rate-limit";
 import { verifyTurnstileToken } from "@/lib/security/turnstile";
-import { validateResumeFile } from "@/lib/security/file-validation";
+import {
+  MAX_RESUME_BYTES,
+  validateResumeFile,
+} from "@/lib/security/file-validation";
 import {
   checkDuplicateApplication,
   saveApplication,
 } from "@/lib/services/db-service";
-import { uploadResume } from "@/lib/services/upload-service";
+import { deleteResume, uploadResume } from "@/lib/services/upload-service";
 import { sendApplicantConfirmationEmail } from "@/lib/services/email-service";
+import { getRoleBySlug } from "@/lib/careers-roles";
 import * as Sentry from "@sentry/nextjs";
 
 export type ApplyFormState = { success?: boolean; error?: string };
@@ -21,10 +25,14 @@ export async function submitApplication(
 ): Promise<ApplyFormState> {
   try {
     const headerStore = await headers();
-    const ip = headerStore.get("x-forwarded-for") ?? "127.0.0.1";
+    const forwarded = headerStore.get("x-forwarded-for");
+    const ip =
+      (forwarded ? forwarded.split(",")[0]?.trim() : null) ??
+      headerStore.get("x-real-ip") ??
+      "127.0.0.1";
 
-    // 1. Rate Limiting
-    const rateLimitResult = await checkRateLimit(ip);
+    // 1. Rate Limiting (namespaced per feature)
+    const rateLimitResult = await checkRateLimit(`careers:${ip}`);
     if (!rateLimitResult.success) {
       return {
         success: false,
@@ -82,12 +90,27 @@ export async function submitApplication(
 
     const data = validationResult.data;
 
+    // 4b. Verify role is actually open before accepting files, DB writes, or sending mail
+    if (!getRoleBySlug(data.role_slug)) {
+      return {
+        success: false,
+        error: "This role is not currently accepting applications.",
+      };
+    }
+
     // 5. File Upload Hardening
     const resume = formData.get("resume") as File | null;
     if (!resume || resume.size === 0) {
       return {
         success: false,
         error: "Please upload your resume (PDF, DOC, or DOCX, max 5MB).",
+      };
+    }
+
+    if (resume.size > MAX_RESUME_BYTES) {
+      return {
+        success: false,
+        error: "Resume must be 5MB or smaller.",
       };
     }
 
@@ -118,35 +141,33 @@ export async function submitApplication(
       };
     }
 
-    // 7. Upload Resume
+    // 7. Upload Resume (using verified extension and MIME type, never client-supplied MIME)
     const applicationId = crypto.randomUUID();
     const uploadResult = await uploadResume(
       buffer,
-      resume.name,
-      resume.type,
+      fileCheckResult.extension,
+      fileCheckResult.mimeType,
       data.role_slug,
       applicationId,
     );
 
     if (uploadResult.error || !uploadResult.path) {
-      Sentry.captureMessage(
-        `Resume upload failed: ${uploadResult.error}`,
-        "error",
-      );
+      Sentry.captureMessage("Resume upload failed", "error");
       return {
         success: false,
         error: "Failed to upload resume. Please try again.",
       };
     }
 
-    // 8. Save Application to DB
+    // 8. Save Application to DB (clean up uploaded resume on insert failure)
     const dbResult = await saveApplication(
       applicationId,
       data,
       uploadResult.path,
     );
     if (!dbResult.success) {
-      Sentry.captureMessage(`DB Insert failed: ${dbResult.error}`, "error");
+      await deleteResume(uploadResult.path);
+      Sentry.captureMessage("Application DB insert failed", "error");
       return {
         success: false,
         error: "Failed to submit application. Please try again.",
@@ -161,10 +182,7 @@ export async function submitApplication(
       applicationId,
     );
     if (!emailResult.success) {
-      Sentry.captureMessage(
-        `Confirmation email failed to send: ${emailResult.error}`,
-        "error",
-      );
+      Sentry.captureMessage("Confirmation email failed to send", "error");
       // Don't fail the whole submission just because the email failed
     }
 

@@ -1,230 +1,345 @@
+import Link from "next/link";
+import { LEGAL_ENTITY, LEGAL_MAILTO } from "@/lib/legal-entity";
+import { SITE_URL } from "@/lib/site-config";
 import {
   LEGAL_VENUE_CITY,
   LegalPageShell,
   LegalSection,
+  legalCalloutClass,
   legalDividerClass,
   legalH3Class,
   legalPClass,
   legalUlClass,
 } from "./legal-page-shell";
 
-const UPDATED = "16 April 2026";
+const UPDATED = "29 December 2026";
 
 export function TermsPage() {
   return (
     <LegalPageShell
       title="Terms & Conditions"
-      introSummary="These Terms define how you use our website and how we work together on paid engagements."
-      intro="These Terms & Conditions (“Terms”) govern access to our website, pre-contractual discussions, and the legal framework for paid work with Clykur. They balance the interests of Clykur and our customers, whether in India or abroad, and keep obligations clear and enforceable under Indian law. Capitalised terms in engagement documents match the meanings below unless your statement of work defines them differently."
+      introSummary="These Terms govern website use, acceptable conduct, AI assistant disclaimers, intellectual property, and the baseline legal framework for engagements with CLYKUR."
+      intro={`These Terms & Conditions (“Terms”) govern access to ${SITE_URL}, pre-contractual enquiries, use of our website assistant, and the default legal terms for software engineering Services provided by ${LEGAL_ENTITY.legalName}. They are written for an India-based sole proprietorship serving clients in India and internationally, and should be read together with our Privacy Policy, Engagement Terms, and Refund Policy.`}
       lastUpdated={UPDATED}
     >
-      <LegalSection id="about" title="1. About Clykur and contract hierarchy">
+      <LegalSection id="about" title="1. Contracting entity and contract hierarchy">
         <p className={legalPClass}>
-          <strong className="text-foreground/82">Clykur</strong> (“Clykur”,
-          “we”, “us”, “our”) is a software product and engineering company. Our
-          operations are centred in{" "}
-          <strong className="text-foreground/78">{LEGAL_VENUE_CITY}</strong>.
-        </p>
-        <p className={legalPClass}>
-          Clykur operates as a registered business entity in India (registration
-          and tax particulars appear on invoices or are available on reasonable
-          request).
-        </p>
-        <p className={legalPClass}>
-          We may operate under applicable business registrations, including MSME
-          classification where recognised. We build and operate proprietary
-          products (<strong className="text-foreground/78">Own IP</strong>) and
-          deliver bespoke engineering, product, and integration{" "}
-          <strong className="text-foreground/78">Services</strong> under agreed
-          commercial documents.
-        </p>
-        <p className={legalPClass}>
-          In these Terms, <strong className="text-foreground/78">SOW</strong>{" "}
-          means a statement of work, order form, or engagement letter that
-          references or incorporates these Terms, together with any schedules or
-          change orders the parties execute.
-        </p>
-        <p className={legalPClass}>
-          If a fully executed SOW, master services agreement, or order form
-          conflicts with these Terms, that signed document controls, but only
-          for that engagement.
-        </p>
-        <p className={legalPClass}>
-          These Terms still apply to website use, unpaid pilots, and anything
-          the SOW does not expressly cover.
-        </p>
-        <p className={legalPClass}>
-          By using{" "}
-          <a
-            href="https://www.clykur.com"
-            className="font-medium text-[#ff3b1f] underline-offset-2 hover:underline"
-          >
-            www.clykur.com
-          </a>
-          , submitting a contact form, or signing an order document, you confirm
-          you have authority to bind yourself or your organisation. You also
-          confirm that you accept these Terms.
-        </p>
-      </LegalSection>
-
-      <hr className={legalDividerClass} />
-
-      <LegalSection id="scope" title="2. Scope of services and acceptable use">
-        <h3 className={legalH3Class}>What Services include</h3>
-        <p className={legalPClass}>
-          Services may include product discovery, UX and UI design, application
-          engineering (frontend, backend, mobile), cloud deployment, DevOps, QA,
-          technical documentation, and advisory workshops.
-        </p>
-        <p className={legalPClass}>
-          Deliverables, formats, environments, and acceptance tests are defined
-          only in a SOW. Anything not written there is out of scope unless both
-          parties sign or confirm a written change order.
-        </p>
-        <h3 className={legalH3Class}>
-          Own IP, your systems, and acceptable use
-        </h3>
-        <ul className={legalUlClass}>
-          <li>
-            <strong className="text-foreground/78">Own IP:</strong> Licences,
-            subscriptions, and product terms for Clykur-owned software are set
-            out in separate end-user or enterprise agreements. We grant no
-            implied licence beyond those documents.
-          </li>
-          <li>
-            <strong className="text-foreground/78">Client systems:</strong> You
-            grant us the rights and access we reasonably need to perform the
-            SOW. That may include your repositories, cloud accounts, and
-            third-party APIs you authorise. You warrant that such access does
-            not breach your agreements with third parties.
-          </li>
-          <li>
-            <strong className="text-foreground/78">Acceptable use:</strong> You
-            must not use our website or deliverables to break the law, infringe
-            intellectual property, transmit malware, attempt unauthorised
-            access, run competitive scraping that harms site performance, or
-            reverse engineer our Own IP, except where mandatory law allows.
-          </li>
-        </ul>
-      </LegalSection>
-
-      <hr className={legalDividerClass} />
-
-      <LegalSection
-        id="users"
-        title="3. User responsibilities and representations"
-      >
-        <p className={legalPClass}>You represent and warrant that:</p>
-        <ul className={legalUlClass}>
-          <li>
-            Information you provide (contact details, company status, tax
-            identifiers) is accurate and kept current.
-          </li>
-          <li>
-            You will follow applicable laws everywhere you use our deliverables
-            or process data. That includes export control, sanctions,
-            anti-bribery (including India’s Prevention of Corruption Act and
-            comparable laws abroad), and sector-specific rules.
-          </li>
-          <li>
-            If you are an international client, you alone are responsible for
-            local filings, consumer disclosures, and regulatory approvals for
-            your products. Our engineering work does not replace your compliance
-            programme.
-          </li>
-        </ul>
-      </LegalSection>
-
-      <hr className={legalDividerClass} />
-
-      <LegalSection
-        id="payments"
-        title="4. Fees, taxes, invoicing, and suspension"
-      >
-        <p className={legalPClass}>
-          Fees, currency, milestones, retainers, and expense rules are set out
-          in the SOW or on our invoice.
-        </p>
-        <p className={legalPClass}>
-          Unless we agree otherwise, you pay invoices in full. You may not set
-          off, deduct, or withhold except where a statute requires withholding
-          tax. If withholding applies, you gross up or give us timely
-          certificates so Clykur receives the net amount we agreed.
-        </p>
-        <ul className={legalUlClass}>
-          <li>
-            <strong className="text-foreground/78">Indian indirect tax:</strong>{" "}
-            We charge GST or other Indian levies where they apply on domestic
-            supplies. Export of services may be zero-rated or exempt if you
-            provide the documentation we need.
-          </li>
-          <li>
-            <strong className="text-foreground/78">Late payment:</strong>{" "}
-            Overdue amounts may bear interest at 1.5% per month or the maximum
-            rate RBI guidance allows for commercial contracts, whichever is
-            lower. We may also recover reasonable legal costs where enforceable.
-          </li>
-          <li>
-            <strong className="text-foreground/78">Suspension:</strong> After
-            written notice, we may suspend Services or withhold deliverables if
-            invoices are materially overdue. Consumer and other non-waivable
-            rights still apply.
-          </li>
-        </ul>
-      </LegalSection>
-
-      <hr className={legalDividerClass} />
-
-      <LegalSection id="ip" title="5. Intellectual property and open source">
-        <p className={legalPClass}>
-          <strong className="text-foreground/78">Background IP:</strong> We keep
-          all rights in tools, frameworks, templates, and know-how we created
-          before or outside your SOW.
-        </p>
-        <p className={legalPClass}>
-          <strong className="text-foreground/78">
-            Foreground / deliverables:
+          <strong className="text-foreground/[0.82]">
+            {LEGAL_ENTITY.tradeName}
           </strong>{" "}
-          The SOW states how custom work product is assigned or licensed. Until
-          we receive cleared funds for the relevant milestone, we may keep a
-          possessory lien on source materials where the law allows.
+          (“CLYKUR”, “we”, “us”, “our”) is the trade name of{" "}
+          <strong className="text-foreground/[0.82]">
+            {LEGAL_ENTITY.legalName}
+          </strong>
+          , a one-person, founder-led{" "}
+          <strong className="text-foreground/[0.78]">
+            {LEGAL_ENTITY.businessStructure.toLowerCase()}
+          </strong>{" "}
+          based in{" "}
+          <strong className="text-foreground/[0.78]">{LEGAL_VENUE_CITY}</strong>.
+          CLYKUR is not an incorporated private limited company or LLP.
         </p>
         <p className={legalPClass}>
-          <strong className="text-foreground/78">Open source:</strong>{" "}
-          Deliverables may include OSS. You comply with those licences when you
-          distribute.
+          CLYKUR holds Udyam MSME registration{" "}
+          <a
+            href={LEGAL_ENTITY.udyamVerificationUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-medium tabular-nums text-brand underline-offset-2 hover:underline"
+          >
+            {LEGAL_ENTITY.udyamRegistrationNumber}
+          </a>{" "}
+          (Micro enterprise, Services). Udyam MSME registration is legally
+          separate from GST registration; current GST status and applicable tax
+          invoicing particulars are confirmed prior to each paid engagement.
         </p>
+        <p className={legalPClass}>
+          In these Terms,{" "}
+          <strong className="text-foreground/[0.78]">SOW</strong> means a
+          written statement of work, order form, or engagement letter signed or
+          expressly accepted in writing by both parties, together with any
+          written change orders.
+        </p>
+        <p className={legalPClass}>
+          If a fully executed master services agreement or SOW conflicts with
+          these Terms, that signed document controls solely for that engagement.
+          These Terms continue to govern website access, pre-contractual
+          communications, and any subject not covered by the SOW.
+        </p>
+        <p className={legalPClass}>
+          By accessing{" "}
+          <a
+            href={SITE_URL}
+            className="font-medium text-brand underline-offset-2 hover:underline"
+          >
+            {SITE_URL.replace(/^https?:\/\//, "")}
+          </a>
+          , submitting a project brief, or signing an SOW, you confirm that you
+          have authority to bind yourself or your organisation and agree to
+          these Terms.
+        </p>
+      </LegalSection>
+
+      <hr className={legalDividerClass} />
+
+      <LegalSection id="scope" title="2. Services, showcase, and acceptable use">
+        <h3 className={legalH3Class}>Scope of Services</h3>
+        <p className={legalPClass}>
+          Services may include custom software development, web and mobile
+          application engineering, SaaS and MVP builds, UI/UX design, practical
+          AI integrations and automation, cloud deployment, maintenance, and
+          technical consulting. Specific deliverables, acceptance criteria,
+          timelines, and support obligations exist only when recorded in a
+          written SOW.
+        </p>
+        <h3 className={legalH3Class}>Portfolio and internal builds</h3>
+        <p className={legalPClass}>
+          Projects presented in our Engineering Showcase and Case Studies are
+          internal builds, prototypes, and reference architectures unless
+          expressly labelled otherwise with client authorisation. They are
+          published to demonstrate technical approach and architecture, not as
+          guarantees of commercial outcomes.
+        </p>
+        <h3 className={legalH3Class}>Acceptable Use Policy</h3>
+        <p className={legalPClass}>
+          When using our website, website assistant, or deliverables supplied
+          under an engagement, you must not:
+        </p>
+        <ul className={legalUlClass}>
+          <li>
+            Break applicable law, including the Information Technology Act,
+            2000, export controls, sanctions, or data protection statutes.
+          </li>
+          <li>
+            Submit unlawful, defamatory, infringing, obscene, or deceptive
+            content, or upload malware or harmful code.
+          </li>
+          <li>
+            Probe, scan, overload, scrape in a way that degrades service,
+            bypass rate limits or bot verification, or attempt unauthorised
+            access to CLYKUR systems or data.
+          </li>
+          <li>
+            Input passwords, payment card data, government IDs, health records,
+            or confidential trade secrets into the public website chat widget.
+          </li>
+          <li>
+            Copy, republish, or commercially redistribute website copy,
+            graphics, or proprietary materials without written permission,
+            except where a licence (such as an open-source licence on specific
+            code) or mandatory law allows.
+          </li>
+        </ul>
+      </LegalSection>
+
+      <hr className={legalDividerClass} />
+
+      <LegalSection
+        id="ai-disclaimer"
+        title="3. AI assistant, content, and professional-advice disclaimer"
+      >
+        <div className={legalCalloutClass}>
+          <p className={legalPClass}>
+            <strong className="text-foreground/[0.84]">
+              General information only:
+            </strong>{" "}
+            Website pages, blog articles, FAQs, budget qualification bands, and
+            replies from the automated CLYKUR Assistant are provided for general
+            informational purposes. They do{" "}
+            <strong className="text-foreground/[0.8]">not</strong> constitute
+            legal, tax, accounting, security certification, regulatory, or
+            binding commercial advice.
+          </p>
+        </div>
+        <ul className={legalUlClass}>
+          <li>
+            <strong className="text-foreground/[0.78]">
+              Automated chat outputs:
+            </strong>{" "}
+            The website assistant uses a third-party large language model
+            (Google Gemini API) grounded in public site content. AI-generated
+            responses may be incomplete or inaccurate and cannot bind CLYKUR to
+            any price, deadline, scope, or legal commitment.
+          </li>
+          <li>
+            <strong className="text-foreground/[0.78]">
+              AI-assisted engineering:
+            </strong>{" "}
+            CLYKUR may use AI-assisted developer tooling to accelerate
+            scaffolding, documentation, or testing. Architecture decisions,
+            security boundaries, code review, and production release approval
+            remain human-reviewed. Any third-party AI APIs integrated into a
+            client&apos;s software are governed by that provider&apos;s terms
+            and client approval.
+          </li>
+          <li>
+            <strong className="text-foreground/[0.78]">
+              No regulatory certification:
+            </strong>{" "}
+            CLYKUR does not issue legal sign-off, SOC 2, ISO 27001, HIPAA, GDPR,
+            or DPDP compliance certificates. Clients remain responsible for
+            sector-specific legal review and regulatory filings in the markets
+            where they operate.
+          </li>
+        </ul>
+      </LegalSection>
+
+      <hr className={legalDividerClass} />
+
+      <LegalSection id="payments" title="4. Fees, taxes, invoicing, and payment">
+        <p className={legalPClass}>
+          Fees, currency (INR or USD, as agreed), milestones, expenses, and due
+          dates are defined solely in the SOW or invoice. Budget bands on{" "}
+          <Link href="/contact" className="text-brand hover:underline">
+            /contact
+          </Link>{" "}
+          are enquiry qualification ranges only, not published prices or offers.
+        </p>
+        <ul className={legalUlClass}>
+          <li>
+            <strong className="text-foreground/[0.78]">
+              Taxes and GST distinction:
+            </strong>{" "}
+            Indian GST is charged only if and when CLYKUR holds active GST
+            registration and the supply is taxable under Indian GST law. Export
+            of services may qualify as zero-rated under Section 16 of the IGST
+            Act, 2017 subject to registration, Letter of Undertaking (LUT), and
+            statutory export conditions. You are responsible for applicable bank
+            charges, wire fees, and foreign taxes, and any statutory withholding
+            tax certificates (TDS) must be issued promptly.
+          </li>
+          <li>
+            <strong className="text-foreground/[0.78]">
+              Payment timelines (MSMED Act, 2006):
+            </strong>{" "}
+            Where CLYKUR supplies eligible services as a registered Micro
+            Enterprise under the Micro, Small and Medium Enterprises Development
+            Act, 2006, Section 15 sets a statutory maximum payment period of 45
+            days from acceptance or deemed acceptance under a written agreement
+            (or 15 days without one). Delayed payments beyond the statutory
+            appointed day may attract compound interest with monthly rests at
+            three times the bank rate notified by the Reserve Bank of India
+            under Section 16, where applicable under Indian law.
+          </li>
+          <li>
+            <strong className="text-foreground/[0.78]">Suspension:</strong>{" "}
+            Following written notice, CLYKUR may pause ongoing Services or defer
+            final production handover for materially overdue undisputed
+            invoices, subject to applicable law.
+          </li>
+        </ul>
+      </LegalSection>
+
+      <hr className={legalDividerClass} />
+
+      <LegalSection
+        id="ip"
+        title="5. Intellectual property, copyright, and open source"
+      >
+        <p className={legalPClass}>
+          Copyright in software and creative works in India is governed by the{" "}
+          <strong className="text-foreground/[0.78]">
+            Copyright Act, 1957
+          </strong>
+          , and brand identifiers by applicable law including the{" "}
+          <strong className="text-foreground/[0.78]">
+            Trade Marks Act, 1999
+          </strong>{" "}
+          (where registered or protected under common law).
+        </p>
+        <ul className={legalUlClass}>
+          <li>
+            <strong className="text-foreground/[0.78]">
+              CLYKUR Background IP:
+            </strong>{" "}
+            CLYKUR retains ownership of pre-existing tools, reusable libraries,
+            templates, boilerplate, and general engineering know-how created
+            before or independently of an engagement. Where embedded in client
+            deliverables, the SOW grants a defined licence to use them as part
+            of the deliverable.
+          </li>
+          <li>
+            <strong className="text-foreground/[0.78]">
+              Client-owned Foreground IP (Section 19 assignment):
+            </strong>{" "}
+            Under Sections 17 and 19 of the Copyright Act, 1957, copyright in
+            custom software written under a contract for services does not
+            transfer automatically by payment alone. Assignment of custom
+            foreground deliverables to the client takes effect{" "}
+            <strong className="text-foreground/[0.78]">
+              only upon full cleared payment of the applicable fees and via a
+              signed written assignment clause
+            </strong>{" "}
+            in the SOW specifying the rights, duration, and territory assigned.
+          </li>
+          <li>
+            <strong className="text-foreground/[0.78]">
+              Client materials &amp; third-party software:
+            </strong>{" "}
+            You retain ownership of content, trademarks, datasets, and
+            credentials you supply, and grant CLYKUR a limited licence to use
+            them solely to perform the SOW. Third-party APIs, fonts, cloud
+            platforms, and open-source packages remain governed by their
+            respective licences.
+          </li>
+          <li>
+            <strong className="text-foreground/[0.78]">
+              Website source &amp; repository licence:
+            </strong>{" "}
+            Any public code repository made available separately is governed by
+            the licence file attached to that repository; website brand assets,
+            written articles, and trademarks remain protected and are not
+            licensed for deceptive or competing commercial use.
+          </li>
+          <li>
+            <strong className="text-foreground/[0.78]">
+              Copyright or infringement notice:
+            </strong>{" "}
+            If you believe content hosted on this website infringes your
+            intellectual property rights, email{" "}
+            <a
+              href={LEGAL_MAILTO.general}
+              className="font-medium text-brand hover:underline"
+            >
+              {LEGAL_ENTITY.email}
+            </a>{" "}
+            with identifying URLs and proof of ownership for prompt review.
+          </li>
+        </ul>
       </LegalSection>
 
       <hr className={legalDividerClass} />
 
       <LegalSection id="confidential" title="6. Confidentiality">
         <p className={legalPClass}>
-          Each party protects the other’s non-public information with at least
-          the same care it uses for its own similar information, and never less
-          than reasonable care.
+          Each party must protect the other&apos;s non-public business,
+          technical, and financial information with at least reasonable care and
+          use it solely to evaluate or perform the engagement.
         </p>
         <p className={legalPClass}>
-          Confidential duties continue after termination for the period the SOW
-          states. If the SOW is silent, they run for five (5) years. Trade
-          secrets stay protected until they become public without a breach.
+          Confidentiality obligations survive termination for the period stated
+          in the SOW or NDA (or three to five years if not specified, subject to
+          written agreement). Trade secrets remain protected for as long as they
+          remain non-public without breach. Mandatory disclosures required by
+          law or court order are permitted with prompt notice where lawful.
         </p>
       </LegalSection>
 
       <hr className={legalDividerClass} />
 
-      <LegalSection id="warranties" title="7. Warranties and disclaimer">
+      <LegalSection id="warranties" title="7. Warranties and disclaimers">
         <p className={legalPClass}>
-          Except as a SOW expressly states, Services and the website are{" "}
-          <strong className="text-foreground/78">“as is”</strong> and{" "}
-          <strong className="text-foreground/78">“as available”</strong>.
+          Except as expressly written in a signed SOW, this website and its
+          content are provided{" "}
+          <strong className="text-foreground/[0.78]">“as is”</strong> and{" "}
+          <strong className="text-foreground/[0.78]">“as available”</strong>.
         </p>
         <p className={legalPClass}>
-          As permitted under applicable law, including the Indian Contract Act,
-          1872, the Information Technology Act, 2000, and consumer statutes, we
-          disclaim implied warranties of merchantability, fitness for a
-          particular purpose, and non-infringement, except where the law voids
-          such a disclaimer.
+          To the extent permitted under applicable law (including the Indian
+          Contract Act, 1872 and the Information Technology Act, 2000), CLYKUR
+          disclaims implied warranties of merchantability, fitness for a
+          particular purpose, uninterrupted availability, and non-infringement,
+          without limiting any non-waivable statutory rights.
         </p>
       </LegalSection>
 
@@ -232,80 +347,65 @@ export function TermsPage() {
 
       <LegalSection id="liability" title="8. Limitation of liability">
         <p className={legalPClass}>
-          Neither party limits liability for death or personal injury caused by
-          negligence, for fraud, or for anything mandatory Indian law does not
-          allow to be capped.
+          Nothing in these Terms limits liability for fraud, wilful misconduct,
+          death or personal injury caused by negligence, or any liability that
+          cannot be excluded or capped under mandatory law.
         </p>
         <p className={legalPClass}>
-          Subject to that, Clykur&apos;s aggregate liability arising out of or
-          related to these Terms or the website (excluding amounts payable under
-          an executed SOW for Services actually delivered) shall be{" "}
-          <strong className="text-foreground/78">
-            limited to the amount paid under the applicable engagement
-          </strong>
-          .
-        </p>
-        <p className={legalPClass}>
-          We are not liable for indirect, consequential, special, incidental, or
-          punitive damages, or for lost profits, goodwill, data, or business
-          interruption, even if we were told such loss was possible, except
-          where statute forbids that exclusion.
-        </p>
-        <p className={legalPClass}>
-          For paid engagements, the SOW may set different caps or exclusive
-          remedies. If it does not, the limits in this clause apply together
-          with any warranty period the SOW names.
-        </p>
-      </LegalSection>
-
-      <hr className={legalDividerClass} />
-
-      <LegalSection id="indemnity" title="9. Indemnity (client)">
-        <p className={legalPClass}>
-          You will indemnify, defend, and hold harmless Clykur and our personnel
-          against third-party claims, damages, penalties, and reasonable legal
-          costs that arise from any of the following:
+          Subject to the above and unless a signed SOW states otherwise:
         </p>
         <ul className={legalUlClass}>
-          <li>Your materials, datasets, or instructions.</li>
-          <li>Your breach of these Terms or a SOW.</li>
-          <li>Your violation of law.</li>
           <li>
-            Combining deliverables with products or services we did not supply,
-            except to the extent a final court decision finds the harm resulted
-            solely from Clykur’s wilful misconduct.
+            CLYKUR&apos;s aggregate liability arising out of or connected to a
+            paid engagement is limited to the fees actually paid by the client
+            for the specific milestone or twelve-month period giving rise to the
+            claim (or INR 10,000 / USD 120 equivalent for free website browsing
+            claims where permitted by law, subject to legal review).
+          </li>
+          <li>
+            Neither party is liable for indirect, consequential, incidental,
+            special, or punitive damages, or for lost profits, revenue, data, or
+            goodwill, except where non-waivable law forbids that exclusion.
           </li>
         </ul>
       </LegalSection>
 
       <hr className={legalDividerClass} />
 
-      <LegalSection id="termination" title="10. Termination and survival">
+      <LegalSection id="indemnity" title="9. Client indemnity">
         <p className={legalPClass}>
-          We may suspend or revoke website access if you materially breach these
-          Terms.
-        </p>
-        <p className={legalPClass}>
-          Commercial engagements end as the SOW describes (notice, cure, and
-          payment). When any engagement ends, provisions on confidentiality, IP,
-          payment, limitation of liability, indemnity, governing law, and
-          dispute resolution stay in force where they logically apply.
+          In commercial engagements, the client agrees to indemnify and hold
+          harmless {LEGAL_ENTITY.legalName} against third-party claims, damages, and reasonable legal costs
+          arising directly from: (a) client-supplied content, datasets,
+          credentials, or instructions that infringe third-party rights or break
+          the law; (b) unlawful use or deployment of deliverables by the client;
+          or (c) client breach of the SOW or these Terms, except to the extent
+          caused by CLYKUR&apos;s negligence, breach, or wilful misconduct.
         </p>
       </LegalSection>
 
       <hr className={legalDividerClass} />
 
-      <LegalSection id="force" title="11. Force majeure">
+      <LegalSection id="termination" title="10. Termination, force majeure, and survival">
         <p className={legalPClass}>
-          Neither party is liable for delay or failure caused by events beyond
-          reasonable control. Examples include natural disasters, war, civil
-          unrest, Internet or utility failures, pandemic restrictions, or
-          government action.
+          We may restrict website access if you violate the Acceptable Use rules
+          or attempt to abuse site infrastructure. Commercial engagements end in
+          accordance with the SOW and{" "}
+          <Link href="/refund-policy" className="text-brand hover:underline">
+            Refund Policy
+          </Link>
+          .
         </p>
         <p className={legalPClass}>
-          The affected party must notify the other promptly and use reasonable
-          efforts to reduce harm. Payment obligations are not excused by force
-          majeure.
+          Neither party is liable for delays caused by force majeure events
+          beyond reasonable control (such as natural disasters, utility or
+          internet outages, war, or government orders), provided prompt notice is
+          given. Payment obligations for work already completed are not excused.
+        </p>
+        <p className={legalPClass}>
+          Clauses covering payment, IP ownership, confidentiality, disclaimers,
+          liability limits, indemnity, governing law, and dispute resolution
+          survive termination where relevant.
         </p>
       </LegalSection>
 
@@ -313,79 +413,70 @@ export function TermsPage() {
 
       <LegalSection
         id="law"
-        title="12. Governing law, jurisdiction, and dispute resolution"
+        title="11. Governing law, consumer rights, and dispute resolution"
       >
         <p className={legalPClass}>
           These Terms are governed by the laws of{" "}
-          <strong className="text-foreground/78">India</strong>. We do not apply
-          another jurisdiction’s substantive law through conflict-of-law rules.
+          <strong className="text-foreground/[0.78]">India</strong>.
         </p>
         <p className={legalPClass}>
-          Subject to mandatory forums (such as consumer commissions or labour
-          courts where they apply), the courts at{" "}
-          <strong className="text-foreground/78">{LEGAL_VENUE_CITY}</strong>{" "}
-          have exclusive jurisdiction over disputes arising from the website or
-          these Terms, unless you are a consumer who may sue in your home
-          jurisdiction under non-waivable law.
+          Subject to mandatory statutory forums (including consumer commissions
+          where a transaction qualifies under the Consumer Protection Act, 2019,
+          or non-waivable foreign consumer law), the courts at{" "}
+          <strong className="text-foreground/[0.78]">{LEGAL_VENUE_CITY}</strong>{" "}
+          have exclusive jurisdiction over disputes arising from this website or
+          these Terms.
         </p>
         <p className={legalPClass}>
-          International clients may choose in a signed SOW to use mediation,
-          then arbitration seated in {LEGAL_VENUE_CITY} under the Arbitration
-          and Conciliation Act, 1996, with English as the language of the
-          proceeding. If the SOW does not say that, the courts above remain the
-          default forum.
+          Before formal proceedings, both parties agree to attempt good-faith
+          negotiation for thirty (30) days (except where urgent injunctive
+          relief is necessary). For cross-border engagements, a signed SOW may
+          elect arbitration seated in {LEGAL_VENUE_CITY} under the Arbitration
+          and Conciliation Act, 1996, in English.
         </p>
       </LegalSection>
 
       <hr className={legalDividerClass} />
 
-      <LegalSection id="misc" title="13. Miscellaneous">
+      <LegalSection id="misc" title="12. Notices, electronic records, and updates">
         <ul className={legalUlClass}>
           <li>
-            <strong className="text-foreground/78">Assignment:</strong> You may
-            not assign these Terms without our prior written consent. We may
-            assign to an affiliate or as part of a merger or asset sale.
-          </li>
-          <li>
-            <strong className="text-foreground/78">Notices:</strong> Formal
-            notices to Clykur should be sent to the address or email on the
-            invoice or, if none, to{" "}
-            <a
-              href="mailto:info@clykur.com"
-              className="font-medium text-[#ff3b1f] underline-offset-2 hover:underline"
-            >
-              info@clykur.com
-            </a>
-            , and are deemed received when acknowledged in writing.
-          </li>
-          <li>
-            <strong className="text-foreground/78">Electronic records:</strong>{" "}
-            You consent to electronic contracting and records under the
-            Information Technology Act, 2000.
-          </li>
-          <li>
-            <strong className="text-foreground/78">
-              Severability and waiver:
+            <strong className="text-foreground/[0.78]">
+              Electronic contracting:
             </strong>{" "}
-            If a clause is invalid, the rest remains effective. Not enforcing a
-            right once is not a waiver.
+            Electronic communications, emails, and digital acceptance form valid
+            electronic records under the Information Technology Act, 2000 and
+            the Indian Contract Act, 1872, subject to statutory execution
+            formalities for specific instruments (such as signed copyright
+            assignments under Section 19 of the Copyright Act, 1957).
+          </li>
+          <li>
+            <strong className="text-foreground/[0.78]">Assignment:</strong>{" "}
+            Neither party may assign an active SOW without prior written consent
+            of the other, except in connection with a documented business
+            reorganisation or succession where permitted by law.
+          </li>
+          <li>
+            <strong className="text-foreground/[0.78]">Formal notices:</strong>{" "}
+            Send notices to{" "}
+            <a
+              href={LEGAL_MAILTO.general}
+              className="font-medium text-brand hover:underline"
+            >
+              {LEGAL_ENTITY.email}
+            </a>{" "}
+            or to the notice address stated on your signed SOW or invoice.
+          </li>
+          <li>
+            <strong className="text-foreground/[0.78]">
+              Severability &amp; updates:
+            </strong>{" "}
+            If any clause is unenforceable, the remaining clauses continue in
+            effect. Updated Terms carry a revised &quot;Last updated&quot; date
+            and do not retroactively alter signed SOWs without written mutual
+            agreement.
           </li>
         </ul>
-      </LegalSection>
-
-      <hr className={legalDividerClass} />
-
-      <LegalSection id="changes" title="14. Changes to these Terms">
-        <p className={legalPClass}>
-          We may revise these Terms by posting a new version with an updated
-          “Last updated” date.
-        </p>
-        <p className={legalPClass}>
-          Continued use of the website after changes take effect means you
-          accept them where the law allows. For active paid work, material
-          adverse changes do not apply retroactively without your written
-          consent, unless the law requires otherwise.
-        </p>
       </LegalSection>
     </LegalPageShell>
   );

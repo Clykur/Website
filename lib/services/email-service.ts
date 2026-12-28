@@ -3,6 +3,19 @@ import { env } from "@/lib/env";
 
 const resend = env.RESEND_API_KEY ? new Resend(env.RESEND_API_KEY) : null;
 
+function escapeHtml(value: string): string {
+  return value
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+function stripHeaderNewlines(value: string): string {
+  return value.replace(/[\r\n]+/g, " ").trim();
+}
+
 export async function sendApplicantConfirmationEmail(
   name: string,
   email: string,
@@ -21,37 +34,41 @@ export async function sendApplicantConfirmationEmail(
       .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
       .join(" ");
 
-    const jobId = roleSlug.split("-").pop();
+    const jobId = roleSlug.split("-").pop() ?? "";
+    const safeName = escapeHtml(name);
+    const safeRoleTitle = escapeHtml(roleTitle);
+    const safeJobId = escapeHtml(jobId);
 
     const textContent = `
 Hi ${name},
 
-Thank you for applying for the ${roleTitle} role at Clykur.
+Thank you for applying for the ${roleTitle} role at CLYKUR.
 
-We have successfully received your application and our hiring team is currently reviewing your profile.
+We have successfully received your application and the founder will review your profile directly.
 
 Role: ${roleTitle}
 Job ID: ${jobId}
 
-If your qualifications align with our current requirements, our team will reach out regarding the next steps in the process.
+If your qualifications align with current requirements, CLYKUR will reach out regarding next steps.
 
-We appreciate your interest in becoming part of Clykur and thank you for taking the time to apply.
+We appreciate your interest in becoming part of CLYKUR and thank you for taking the time to apply.
 
 --------------------------------------------------
 
 Disclaimer:
 This is an automated acknowledgment email confirming receipt of your application.
 
-Submission of an application does not guarantee selection, interview scheduling, employment, internship, compensation, or future engagement with Clykur.
+Submission of an application does not guarantee selection, interview scheduling, employment, internship, compensation, or future engagement with CLYKUR.
 
 Applications are reviewed based on current project requirements, role availability, and candidate suitability.
 
-Clykur reserves the right to modify, pause, or discontinue hiring processes at any time without prior notice.
+CLYKUR reserves the right to modify, pause, or discontinue hiring processes at any time without prior notice.
 
 --------------------------------------------------
 
 Warm Regards,
-Clykur Hiring Team
+Founder
+CLYKUR
 www.clykur.com
 LinkedIn: https://www.linkedin.com/company/clykur
     `.trim();
@@ -59,30 +76,30 @@ LinkedIn: https://www.linkedin.com/company/clykur
     const htmlContent = `
 <div style="font-family: Arial, sans-serif; color:#111111; line-height:1.7; max-width:600px; margin:auto;">
 
-  <p>Hi ${name},</p>
+  <p>Hi ${safeName},</p>
 
   <p>
     Thank you for applying for the
-    <strong>${roleTitle}</strong> role at Clykur.
+    <strong>${safeRoleTitle}</strong> role at CLYKUR.
   </p>
 
   <p>
-    We have successfully received your application and our hiring team
-    is currently reviewing your profile.
+    We have successfully received your application and the founder
+    will review your profile directly.
   </p>
 
   <p>
-    <strong>Role:</strong> ${roleTitle}<br />
-    <strong>Job ID:</strong> ${jobId}
+    <strong>Role:</strong> ${safeRoleTitle}<br />
+    <strong>Job ID:</strong> ${safeJobId}
   </p>
 
   <p>
-    If your qualifications align with our current requirements,
-    our team will reach out regarding the next steps in the process.
+    If your qualifications align with current requirements,
+    CLYKUR will reach out regarding next steps.
   </p>
 
   <p>
-    We appreciate your interest in becoming part of Clykur
+    We appreciate your interest in becoming part of CLYKUR
     and thank you for taking the time to apply.
   </p>
 <br/>
@@ -118,12 +135,12 @@ LinkedIn: https://www.linkedin.com/company/clykur
           color:#111111;
         "
       >
-        Clykur Hiring Team
+        CLYKUR
       </div>
 
       <img
         src="https://www.clykur.com/ClykurLogo.png"
-        alt="Clykur Logo"
+        alt="CLYKUR Logo"
         width="120"
         style="
           display:block;
@@ -183,22 +200,22 @@ LinkedIn: https://www.linkedin.com/company/clykur
 
     This is an automated acknowledgment email confirming receipt of your application.
     Submission of an application does not guarantee selection, interview scheduling,
-    employment, internship, compensation, or future engagement with Clykur.
+    employment, internship, compensation, or future engagement with CLYKUR.
     Applications are reviewed based on current project requirements, role availability,
     and candidate suitability.
 
     <br /><br />
 
-    Clykur reserves the right to modify, pause, or discontinue hiring processes
+    CLYKUR reserves the right to modify, pause, or discontinue hiring processes
     at any time without prior notice.
   </div>
 </div>
     `.trim();
 
     const { error } = await resend.emails.send({
-      from: "Clykur Careers <info@clykur.com>",
+      from: "CLYKUR Careers <info@clykur.com>",
       to: email,
-      subject: `Application Received | ${roleTitle} Role`,
+      subject: stripHeaderNewlines(`Application Received | ${roleTitle} Role`),
       headers: {
         "X-Idempotency-Key": `application-${applicationId}`,
       },

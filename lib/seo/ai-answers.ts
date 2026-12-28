@@ -8,12 +8,12 @@ export function buildAiAnswers(page: SeoLandingPage): SeoFaqItem[] {
   const base: SeoFaqItem[] = [
     {
       question: `What is ${serviceLabel}?`,
-      answer: `${serviceLabel} at Clykur means ${page.lede}`,
+      answer: `${serviceLabel} at CLYKUR means ${page.lede}`,
     },
     {
-      question: "What does Clykur offer?",
+      question: "What does CLYKUR offer?",
       answer:
-        "Clykur offers web development, mobile app development, UI/UX design, product engineering, and MVP development for startups and enterprises.",
+        "CLYKUR offers web development, mobile app development, UI/UX design, product engineering, and MVP development for startups and enterprises.",
     },
   ];
 
@@ -21,7 +21,7 @@ export function buildAiAnswers(page: SeoLandingPage): SeoFaqItem[] {
     base.push({
       question: "How much does MVP development cost?",
       answer:
-        "MVP cost depends on scope, integrations, and timeline. Clykur provides a written proposal after discovery, typically with phased milestones rather than open-ended billing.",
+        "MVP cost depends on scope, integrations, and timeline. CLYKUR provides a written proposal after discovery, typically with phased milestones rather than open-ended billing.",
     });
   }
 

@@ -1,9 +1,6 @@
 import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
 import { LEGAL_MAILTO } from "@/lib/legal-entity";
-import {
-  legalCalloutClass,
-  legalPClass,
-} from "@/components/legal/legal-page-shell";
 import { cn } from "@/lib/utils";
 
 const trustLinks = [
@@ -18,45 +15,49 @@ export function LegalTrustBanner({ className }: { className?: string }) {
   return (
     <section
       className={cn(
-        legalCalloutClass,
-        "border-l-[#ff3b1f]/50 bg-gradient-to-br from-[#ff3b1f]/[0.05] via-white to-white",
+        "rounded-2xl border border-foreground/[0.08] bg-surface-muted/70 p-6 md:p-7",
         className,
       )}
       aria-labelledby="legal-trust-banner-heading"
     >
+      <p className="mb-2 font-mono text-[10px] font-semibold uppercase tracking-[0.22em] text-foreground/[0.45]">
+        Procurement
+      </p>
       <h2
         id="legal-trust-banner-heading"
-        className="font-poppins text-[15px] font-semibold tracking-[-0.02em] text-foreground md:text-base"
+        className="font-poppins text-base font-medium tracking-[-0.02em] text-foreground md:text-lg"
       >
         Questions about compliance?
       </h2>
-      <p className={cn(legalPClass, "mt-2 text-[13px] md:text-[14px]")}>
-        Contact us for procurement, security review, or vendor onboarding:
+      <p className="mt-1.5 text-[13.5px] leading-relaxed text-foreground/[0.6]">
+        Request documents directly for procurement, security review, or vendor
+        onboarding:
       </p>
-      <ul className="mt-4 flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:gap-x-4 sm:gap-y-2">
+      <ul className="mt-4 flex flex-wrap gap-2">
         {trustLinks.map((item) => (
           <li key={item.label}>
             <a
               href={item.href}
-              className="inline-flex min-h-[44px] items-center text-[13px] font-semibold text-[#ff3b1f] underline-offset-2 hover:underline"
+              className="inline-flex min-h-[38px] items-center gap-1 rounded-lg border border-foreground/[0.11] bg-surface-base px-3 text-[12.5px] font-medium text-foreground/80 transition-colors hover:border-brand/40 hover:text-brand"
             >
               {item.label}
+              <ArrowUpRight className="h-3.5 w-3.5" aria-hidden />
             </a>
           </li>
         ))}
       </ul>
-      <p className={cn(legalPClass, "mt-4 text-[12px] text-foreground/48")}>
+      <p className="mt-4 text-[12.5px] text-foreground/[0.52]">
         Or visit our{" "}
         <Link
           href="/compliance"
-          className="font-medium text-[#ff3b1f] hover:underline"
+          className="font-medium text-brand hover:underline"
         >
           Compliance
         </Link>{" "}
         and{" "}
         <Link
           href="/security"
-          className="font-medium text-[#ff3b1f] hover:underline"
+          className="font-medium text-brand hover:underline"
         >
           Security
         </Link>{" "}

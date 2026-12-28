@@ -20,7 +20,7 @@ const SECTION_NAV_LABELS: Record<string, string> = {
   deliverables: "Deliverables",
   technologies: "Technologies",
   outcomes: "Outcomes",
-  "why-clykur": "Why Clykur",
+  "why-clykur": "Why CLYKUR",
 };
 
 function sectionNavLabel(section: SeoContentSection): string {
@@ -81,17 +81,15 @@ export function getOnPageNavItems(
     });
   }
 
-  if (page.caseStudy) {
-    items.push({ id: "case-study-heading", label: "Case study" });
-  }
-
-  items.push({ id: "seo-cta-mid", label: "Start a project" });
-
   for (const section of tertiary) {
     items.push({
       id: `section-${section.id}`,
       label: sectionNavLabel(section),
     });
+  }
+
+  if (page.caseStudy) {
+    items.push({ id: "case-study-heading", label: "Reference architecture" });
   }
 
   items.push({ id: "related-links-heading", label: "Related pages" });

@@ -1,15 +1,18 @@
-# Clykur — LLM crawler guidance
+# CLYKUR — LLM crawler guidance
 # https://www.clykur.com
 # Full index: https://www.clykur.com/llms-full.txt
 # Sitemap: https://www.clykur.com/sitemap.xml
 
-> Clykur is an AI-native product engineering company. We build production-ready software with AI-assisted delivery and experienced engineers who ensure quality, from SaaS products to custom engineering partnerships.
+> CLYKUR is a Bengaluru-based software product engineering company specializing in custom software development, web and mobile applications, SaaS platforms, UI/UX design, and practical AI solutions for India and international markets.
 
 ## Primary URLs
 - Home: https://www.clykur.com/
 - Contact: https://www.clykur.com/contact
 - Services: https://www.clykur.com/services
-- Client work (live sites): https://www.clykur.com/work
+- Industries: https://www.clykur.com/industries
+- India: https://www.clykur.com/india
+- Global: https://www.clykur.com/global
+- Engineering Showcase (internal builds): https://www.clykur.com/work
 - Case studies: https://www.clykur.com/case-studies
 - Blog: https://www.clykur.com/blog
 - FAQ: https://www.clykur.com/faq

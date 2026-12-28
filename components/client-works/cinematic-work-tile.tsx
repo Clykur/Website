@@ -32,9 +32,9 @@ export function CinematicWorkTile({
   const frameClass = cn(
     "group relative isolate block w-full overflow-hidden transition-[transform,box-shadow,ring-color] duration-500 [transition-timing-function:cubic-bezier(0.22,1,0.36,1)]",
     isGallery
-      ? "rounded-xl ring-1 ring-foreground/[0.08] shadow-[0_1px_0_rgba(255,255,255,1)_inset,0_24px_48px_-32px_rgba(10,10,10,0.1)] hover:-translate-y-0.5 hover:shadow-[0_1px_0_rgba(255,255,255,1)_inset,0_32px_64px_-28px_rgba(255,59,31,0.1)] hover:ring-[#ff3b1f]/15 md:rounded-2xl"
-      : "rounded-[1.5rem] ring-1 ring-black/[0.06] shadow-[0_1px_0_rgba(255,255,255,0.08)_inset,0_40px_80px_-48px_rgba(10,10,10,0.35)] hover:-translate-y-1 hover:shadow-[0_1px_0_rgba(255,255,255,0.1)_inset,0_48px_90px_-40px_rgba(255,59,31,0.18)] hover:ring-[#ff3b1f]/20 md:rounded-[2rem]",
-    "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff3b1f]/45 focus-visible:ring-offset-2 focus-visible:ring-offset-[#fafaf9]",
+      ? "rounded-xl ring-1 ring-foreground/[0.08] shadow-[0_1px_0_rgba(255,255,255,1)_inset,0_24px_48px_-32px_rgba(10,10,10,0.1)] hover:-translate-y-0.5 hover:shadow-[0_1px_0_rgba(255,255,255,1)_inset,0_32px_64px_-28px_rgba(var(--brand-rgb),0.1)] hover:ring-brand/15 md:rounded-2xl"
+      : "rounded-[1.5rem] ring-1 ring-black/[0.06] shadow-[0_1px_0_rgba(255,255,255,0.08)_inset,0_40px_80px_-48px_rgba(10,10,10,0.35)] hover:-translate-y-1 hover:shadow-[0_1px_0_rgba(255,255,255,0.1)_inset,0_48px_90px_-40px_rgba(var(--brand-rgb),0.18)] hover:ring-brand/20 md:rounded-[2rem]",
+    "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/45 focus-visible:ring-offset-2 focus-visible:ring-offset-[#fafaf9]",
   );
 
   const aspectClass = isGallery
@@ -63,7 +63,7 @@ export function CinematicWorkTile({
             <div className="absolute inset-0 sm:transition-[filter,transform] sm:duration-500 sm:ease-out motion-reduce:sm:transition-none sm:group-hover:blur-[4px] sm:group-hover:scale-[1.01] sm:group-focus-visible:blur-[4px] sm:group-focus-visible:scale-[1.01]">
               <Image
                 src={work.image}
-                alt=""
+                alt={`${work.name}: ${work.category} (${work.projectType.toLowerCase()})`}
                 fill
                 sizes={sizes}
                 className="object-contain object-top p-1 sm:p-1.5"
@@ -80,16 +80,16 @@ export function CinematicWorkTile({
                 "sm:translate-y-full sm:group-hover:translate-y-0 sm:group-focus-visible:translate-y-0",
               )}
             >
-              <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.24em] text-[#ff3b1f]">
-                {work.category}
+              <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.24em] text-brand">
+                {work.category} · {work.projectType}
               </p>
               <h3 className="mt-1.5 font-poppins text-lg font-medium leading-snug tracking-[-0.02em] text-foreground">
                 {work.name}
               </h3>
-              <p className="mt-1.5 line-clamp-2 text-[13px] leading-relaxed text-foreground/62">
+              <p className="mt-1.5 line-clamp-2 text-[13px] leading-relaxed text-foreground/[0.62]">
                 {work.tagline}
               </p>
-              <span className="mt-3 inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#ff3b1f]">
+              <span className="mt-3 inline-flex items-center gap-1.5 text-[13px] font-semibold text-brand">
                 Visit live site
                 <ArrowUpRight
                   className="h-4 w-4"
@@ -135,7 +135,7 @@ export function CinematicWorkTile({
               {n}
             </span>
             <span
-              className="absolute right-4 top-4 flex h-11 w-11 items-center justify-center rounded-full border border-white/20 bg-white/10 text-white backdrop-blur-md transition-[background-color,border-color,color,transform] duration-300 group-hover:scale-105 group-hover:border-white/35 group-hover:bg-white/18 md:right-8 md:top-8"
+              className="absolute right-4 top-4 flex h-11 w-11 items-center justify-center rounded-full border border-white/20 bg-white/10 text-white backdrop-blur-md transition-[background-color,border-color,color,transform] duration-300 group-hover:scale-105 group-hover:border-white/35 group-hover:bg-white/[0.18] md:right-8 md:top-8"
               aria-hidden
             >
               <ArrowUpRight className="h-[18px] w-[18px]" strokeWidth={1.85} />
@@ -144,7 +144,7 @@ export function CinematicWorkTile({
             <div className="absolute inset-x-0 bottom-0 p-6 md:p-8 lg:p-10">
               <div className="max-w-xl">
                 <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.28em] text-[#ffb4a8]/95">
-                  {work.category}
+                  {work.category} · {work.projectType}
                 </p>
                 <h3
                   className={cn(
@@ -156,7 +156,7 @@ export function CinematicWorkTile({
                 >
                   {work.name}
                 </h3>
-                <p className="mt-3 text-[14px] leading-relaxed text-white/78 md:text-[15px]">
+                <p className="mt-3 text-[14px] leading-relaxed text-white/[0.78] md:text-[15px]">
                   {work.tagline}
                 </p>
                 <span className="mt-5 inline-flex items-center gap-2 text-[13px] font-semibold tracking-[-0.01em] text-white/95 opacity-90 transition-[gap,opacity] duration-300 group-hover:gap-3 group-hover:opacity-100">

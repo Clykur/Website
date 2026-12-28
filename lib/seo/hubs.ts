@@ -1,3 +1,4 @@
+import { getCanonicalFaqSchemaItems } from "@/lib/faqs";
 import type { SeoFaqItem } from "@/lib/seo/types";
 
 export type HubPageContent = {
@@ -12,31 +13,32 @@ export type HubPageContent = {
 
 export const ABOUT_HUB: HubPageContent = {
   path: "/about",
-  title: "About Clykur",
+  title: "About",
   description:
-    "Learn about Clykur, an AI-native product engineering partner building client systems worldwide.",
-  h1: "About Clykur",
-  lede: "We partner with teams that need execution done right, remote-first, global, and long-term oriented.",
+    "Learn about CLYKUR, a one-person, founder-led software product engineering sole proprietorship in Bengaluru serving India and international markets.",
+  h1: "About CLYKUR",
+  lede: "You work directly with the founder throughout discovery, engineering and delivery.",
   sections: [
     {
-      title: "What Clykur does",
+      title: "What CLYKUR does",
       paragraphs: [
-        "Clykur is an AI-native product engineering studio. We embed with companies to deliver web development, mobile UI, UI/UX design, and product engineering with AI-assisted workflows and experienced engineers who review every release.",
-        "Our clients include startups validating MVPs and established teams modernizing complex interfaces. We favor clear scope, written milestones, and code your team can own after handoff.",
+        "CLYKUR is a one-person, founder-led software product engineering business operated as an Indian sole proprietorship. Core work covers custom software development, web and mobile applications, SaaS and MVP builds, UI/UX design, and practical AI integrations.",
+        "AI-assisted workflows are used to speed up scaffolding, documentation, and exploration, while architecture, code review, and every release are handled directly in-house. Projects shown on this site are internal builds, prototypes, and reference architectures rather than paid client engagements.",
       ],
     },
     {
-      title: "Where we work",
+      title: "How CLYKUR works & registration",
       paragraphs: [
-        "We are remote-first with roots in India and clients worldwide. Business verification (MSME UDYAM) and transparent legal policies are published on this site so you can evaluate us with confidence.",
+        "Every project follows clear scope, written milestones, and clean code you can own after handoff. CLYKUR is based in Bengaluru, Karnataka, India and works remotely with businesses in India and international markets.",
+        "CLYKUR is registered as an MSME Micro enterprise under Udyam (UDYAM-KR-03-0640844). GST registration is separate from Udyam; current GST portal status must be verified prior to invoicing, and no GSTIN is published on this site.",
       ],
     },
   ],
   faqs: [
     {
-      question: "What services does Clykur provide?",
+      question: "What services does CLYKUR provide?",
       answer:
-        "Clykur provides web development, mobile app development, UI/UX design, cloud-ready product engineering, and startup MVP development.",
+        "CLYKUR provides custom software development, web and mobile app development, UI/UX design, SaaS and startup MVP development, product engineering, and practical AI integrations.",
     },
   ],
 };
@@ -45,14 +47,14 @@ export const SERVICES_HUB: HubPageContent = {
   path: "/services",
   title: "Services",
   description:
-    "Explore Clykur services: web development, mobile apps, UI/UX design, product engineering, and startup MVP development.",
+    "Explore CLYKUR services: web development, mobile apps, UI/UX design, product engineering, and startup MVP development.",
   h1: "Engineering services",
   lede: "Production-grade software partnerships with clear scope, steady delivery, and outcomes you can plan around.",
   sections: [
     {
-      title: "What services does Clykur provide?",
+      title: "What services does CLYKUR provide?",
       paragraphs: [
-        "Clykur provides web development, mobile app development, UI/UX design, product engineering, and startup MVP development. Each service page describes deliverables, process, FAQs, and case study highlights.",
+        "CLYKUR provides web development, mobile app development, UI/UX design, product engineering, and startup MVP development. Each service page describes deliverables, process, FAQs, and case study highlights.",
         "Use the links below to explore a specific offering or contact us for a tailored proposal.",
       ],
     },
@@ -63,7 +65,7 @@ export const PROCESS_HUB: HubPageContent = {
   path: "/process",
   title: "Our Process",
   description:
-    "Clykur's five-stage delivery process: consultation, design review, development, QA, and delivery, with explicit checkpoints.",
+    "CLYKUR's five-stage delivery process: consultation, design review, development, QA, and delivery, with explicit checkpoints.",
   h1: "How we work",
   lede: "One pipeline, five stages, same order on every engagement so you always know what happens next.",
   sections: [
@@ -81,36 +83,11 @@ export const FAQ_HUB: HubPageContent = {
   path: "/faq",
   title: "FAQ",
   description:
-    "Frequently asked questions about Clykur services, process, and engagements.",
+    "Frequently asked questions about CLYKUR services, process, and engagements.",
   h1: "Frequently asked questions",
-  lede: "Direct answers about Clykur services and how we partner with teams.",
+  lede: "Direct answers about CLYKUR services and how we partner with teams.",
   sections: [],
-  faqs: [
-    {
-      question: "What services does Clykur provide?",
-      answer:
-        "Web development, mobile app development, UI/UX design, product engineering, and startup MVP development.",
-    },
-    {
-      question: "How do I contact Clykur?",
-      answer: "Visit /contact for WhatsApp, email, and project inquiries.",
-    },
-    {
-      question: "Who owns the code and IP?",
-      answer:
-        "Clients own deliverables per the statement of work. See /engagement-terms for IP and confidentiality.",
-    },
-    {
-      question: "How does Clykur quote projects?",
-      answer:
-        "Discovery, written milestones, and budget alignment. Use /contact with timeline and budget band fields.",
-    },
-    {
-      question: "Do you work with US and EU startups?",
-      answer:
-        "Yes. Remote-first delivery with overlap hours and English as the primary language.",
-    },
-  ],
+  faqs: getCanonicalFaqSchemaItems(),
 };
 
 export const SERVICE_INDEX_LINKS = [
@@ -122,5 +99,4 @@ export const SERVICE_INDEX_LINKS = [
     href: "/services/startup-mvp-development",
     label: "Startup MVP development",
   },
-  { href: "/services/mvp-development", label: "MVP development" },
 ] as const;

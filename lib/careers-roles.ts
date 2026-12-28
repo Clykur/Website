@@ -12,6 +12,8 @@ export interface CareerRole {
   employmentType: EmploymentType;
   location: LocationType;
   industry: string;
+  datePosted?: string;
+  validThrough?: string;
   description: string[];
   requirements: string[];
   qualifications: string[];
@@ -21,14 +23,14 @@ export function getApplicationEmail(role: CareerRole): {
   subject: string;
   body: string;
 } {
-  const subject = `Application: ${role.title} - Clykur`;
+  const subject = `Application: ${role.title} - CLYKUR`;
   const requirementLines =
     role.requirements.length > 0
       ? role.requirements.map((r, i) => `${i + 1}. ${r}: `).join("\n")
       : "";
   const body = `Hi,
 
-I'd like to apply for the ${role.title} role at Clykur. My resume is attached.
+I'd like to apply for the ${role.title} role at CLYKUR. My resume is attached.
 
 How I meet the requirements:
 ${requirementLines}
@@ -97,33 +99,9 @@ export const EMPLOYMENT_TYPES = [
 ] as const;
 export const LOCATIONS = ["All", "Remote", "Hybrid", "On-site"] as const;
 
-export const ROLES: CareerRole[] = [
-  {
-    title: "Software Engineer",
-    team: "Engineering",
-    employmentType: "Full-time",
-    location: "Remote",
-    industry: "Technology, Information and Internet",
-    description: [
-      "This is a full-time remote role for a Software Engineer. You will design, develop, and maintain software applications with a focus on back-end development and programming.",
-      "Key responsibilities include implementing object-oriented programming (OOP) concepts, working with cross-functional teams, and contributing to software solutions that align with project goals and client requirements.",
-      "You will work independently in a remote environment while staying aligned with the team and delivery timelines.",
-    ],
-    requirements: [
-      "Bachelor's degree in Computer Science, Software Engineering, or a related field",
-      "1+ year hands-on experience with Next.js",
-      "1+ year hands-on experience with React.js",
-      "1+ year hands-on experience with Python",
-      "1+ year experience with databases (SQL or NoSQL)",
-      "Comfortable working in a fully remote setting",
-    ],
-    qualifications: [
-      "Strong foundation in Computer Science: data structures, algorithms, and software design",
-      "Experience in back-end web development and software development frameworks",
-      "Proficiency in programming and object-oriented programming (OOP)",
-      "Problem-solving mindset, analytical thinking, and collaborative teamwork",
-      "Familiarity with cloud technologies and AI (plus)",
-      "Ability to work independently and meet project deadlines",
-    ],
-  },
-];
+/**
+ * Currently no confirmed open positions.
+ * CLYKUR operates as a one-person, founder-led sole proprietorship.
+ * Add a role here only when recruitment is formally opened.
+ */
+export const ROLES: CareerRole[] = [];

@@ -1,110 +1,78 @@
 "use client";
 
-import { useLayoutEffect, useRef } from "react";
-import {
-  MOBILE_VIEWPORT_MQ,
-  ULTRA_SMALL_VIEWPORT_MQ,
-} from "@/hooks/use-performance-mode";
+import { useEffect, useRef } from "react";
 import { cn } from "@/lib/utils";
-
-const MOBILE_MAX_REVEAL_ITEMS = 8;
 
 type ScrollRevealProps = {
   children: React.ReactNode;
   className?: string;
 };
 
+/**
+ * Lightweight GPU-composited reveal using IntersectionObserver + CSS transitions.
+ * Replaces GSAP ScrollTrigger scrub loops to eliminate scroll-jank and bundle weight.
+ * Elements stay readable immediately if JS is delayed or reduced motion is preferred.
+ */
 export function ScrollReveal({ children, className }: ScrollRevealProps) {
   const ref = useRef<HTMLDivElement>(null);
 
-  useLayoutEffect(() => {
+  useEffect(() => {
     const element = ref.current;
     if (!element) return;
 
-    let cancelled = false;
-    let ctxRevert: (() => void) | undefined;
+    const items = Array.from(
+      element.querySelectorAll<HTMLElement>("[data-reveal-item]"),
+    );
+    if (items.length === 0) return;
 
-    const all = Array.from(element.querySelectorAll("[data-reveal-item]"));
-    const mobile = window.matchMedia(MOBILE_VIEWPORT_MQ).matches;
-    const ultra = window.matchMedia(ULTRA_SMALL_VIEWPORT_MQ).matches;
-
-    if (ultra) {
-      all.forEach((child) => {
-        const el = child as HTMLElement;
+    const prefersReduced = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+    if (prefersReduced || typeof IntersectionObserver === "undefined") {
+      for (const el of items) {
         el.style.opacity = "1";
-        el.style.transform = "translate3d(0,0,0)";
-      });
+        el.style.transform = "translate3d(0, 0, 0)";
+      }
       return;
     }
 
-    const overflowStatic =
-      mobile && all.length > MOBILE_MAX_REVEAL_ITEMS
-        ? all.slice(MOBILE_MAX_REVEAL_ITEMS)
-        : [];
-    if (overflowStatic.length) {
-      overflowStatic.forEach((child) => {
-        const el = child as HTMLElement;
+    const revealItems = () => {
+      items.forEach((el, index) => {
+        const delayMs = Math.min(index * 45, 220);
+        el.style.transition = `transform 520ms cubic-bezier(0.22, 1, 0.36, 1) ${delayMs}ms, opacity 420ms cubic-bezier(0.22, 1, 0.36, 1) ${delayMs}ms`;
+        el.style.transform = "translate3d(0, 0, 0)";
         el.style.opacity = "1";
-        el.style.transform = "translate3d(0,0,0)";
       });
+    };
+
+    const rect = element.getBoundingClientRect();
+    const alreadyVisible =
+      rect.top < window.innerHeight * 0.95 && rect.bottom > 0;
+    if (alreadyVisible) {
+      revealItems();
+      return;
     }
 
-    const childrenToAnimate =
-      mobile && all.length > MOBILE_MAX_REVEAL_ITEMS
-        ? all.slice(0, MOBILE_MAX_REVEAL_ITEMS)
-        : all;
+    for (const el of items) {
+      el.style.transform = "translate3d(0, 18px, 0)";
+      el.style.opacity = "0.01";
+    }
 
-    void (async () => {
-      const [{ gsap }, { ScrollTrigger }] = await Promise.all([
-        import("gsap"),
-        import("gsap/ScrollTrigger"),
-      ]);
-      if (cancelled || !ref.current) return;
-      gsap.registerPlugin(ScrollTrigger);
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            revealItems();
+            observer.disconnect();
+            break;
+          }
+        }
+      },
+      { rootMargin: "0px 0px -6% 0px", threshold: 0.01 },
+    );
 
-      const ctx = gsap.context(() => {
-        childrenToAnimate.forEach((child: Element) => {
-          const rect = child.getBoundingClientRect();
-          const isInViewport = rect.top < window.innerHeight && rect.bottom > 0;
-
-          gsap.set(
-            child,
-            isInViewport
-              ? { opacity: 1, y: 0, scale: 1 }
-              : mobile
-                ? { y: 22, opacity: 1 }
-                : { y: 40, opacity: 1, scale: 0.95 },
-          );
-        });
-
-        gsap.to(childrenToAnimate, {
-          y: 0,
-          ...(!mobile ? { scale: 1 } : {}),
-          ease: "power2.out",
-          duration: mobile ? 0.55 : 0.9,
-          stagger: mobile ? 0.06 : 0.14,
-          scrollTrigger: mobile
-            ? {
-                trigger: element,
-                start: "top 90%",
-                once: true,
-              }
-            : {
-                trigger: element,
-                start: "top 82%",
-                end: "bottom 20%",
-                scrub: 0.8,
-              },
-        });
-      }, element);
-
-      ctxRevert = () => ctx.revert();
-    })();
-
-    return () => {
-      cancelled = true;
-      ctxRevert?.();
-    };
+    observer.observe(element);
+    return () => observer.disconnect();
   }, []);
 
   return (

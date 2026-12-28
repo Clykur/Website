@@ -1,68 +1,26 @@
-"use client";
+import { About } from "@/components/sections/about";
+import { CaseStudies } from "@/components/sections/case-studies";
+import { ClientWorks } from "@/components/sections/client-works";
+import { Contact } from "@/components/sections/contact";
+import { FAQ } from "@/components/sections/faq";
+import { TrustVerification } from "@/components/sections/trust-verification";
+import { SocialProofStrip } from "@/components/marketing/social-proof-strip";
+import { DEFAULT_MARKET, type Market } from "@/lib/market";
 
-import dynamic from "next/dynamic";
-
-function BelowFoldPlaceholder() {
-  return <div className="min-h-[28vh] w-full" aria-hidden />;
-}
-
-const ClientWorks = dynamic(
-  () =>
-    import("@/components/sections/client-works").then((m) => ({
-      default: m.ClientWorks,
-    })),
-  { ssr: false, loading: BelowFoldPlaceholder },
-);
-const About = dynamic(
-  () =>
-    import("@/components/sections/about").then((m) => ({
-      default: m.About,
-    })),
-  { ssr: false, loading: BelowFoldPlaceholder },
-);
-const CaseStudies = dynamic(
-  () =>
-    import("@/components/sections/case-studies").then((m) => ({
-      default: m.CaseStudies,
-    })),
-  { ssr: false, loading: BelowFoldPlaceholder },
-);
-const TrustVerification = dynamic(
-  () =>
-    import("@/components/sections/trust-verification").then((m) => ({
-      default: m.TrustVerification,
-    })),
-  { ssr: false, loading: BelowFoldPlaceholder },
-);
-const FAQ = dynamic(
-  () => import("@/components/sections/faq").then((m) => ({ default: m.FAQ })),
-  { ssr: false, loading: BelowFoldPlaceholder },
-);
-const Contact = dynamic(
-  () =>
-    import("@/components/sections/contact").then((m) => ({
-      default: m.Contact,
-    })),
-  { ssr: false, loading: BelowFoldPlaceholder },
-);
-const SocialProofStrip = dynamic(
-  () =>
-    import("@/components/marketing/social-proof-strip").then((m) => ({
-      default: m.SocialProofStrip,
-    })),
-  { ssr: false, loading: BelowFoldPlaceholder },
-);
-
-/** Homepage sales journey: proof, value, trust, FAQ, contact. */
-export function HomeBelowFold() {
+/** Homepage sales journey: proof, value, trust, FAQ, contact (server-rendered). */
+export function HomeBelowFold({
+  market = DEFAULT_MARKET,
+}: {
+  market?: Market;
+}) {
   return (
     <>
       <ClientWorks />
       <About />
       <CaseStudies limit={2} />
       <section className="clykur-story-section border-t border-foreground/[0.05] py-10 md:py-14">
-        <div className="clykur-story-shell max-w-6xl">
-          <SocialProofStrip />
+        <div className="clykur-story-shell">
+          <SocialProofStrip market={market} />
         </div>
       </section>
       <TrustVerification />

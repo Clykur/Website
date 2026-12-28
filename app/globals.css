@@ -2,36 +2,41 @@
 @tailwind components;
 @tailwind utilities;
 
-@font-face {
-  font-family: "Calegar";
-  src: url("/fonts/Calegar.otf") format("opentype");
-  font-weight: normal;
-  font-style: normal;
-  font-display: swap;
-}
-
 @layer base {
   :root {
+    /* 60% Base / Background — crisp white canvas */
     --background: 0 0% 100%;
+    --surface-base: 0 0% 100%;
+
+    /* 30% Secondary / Supporting — soft warm stone & deep neutral ink */
     --foreground: 0 0% 4%;
     --card: 0 0% 100%;
     --card-foreground: 0 0% 4%;
     --popover: 0 0% 100%;
     --popover-foreground: 0 0% 4%;
-    --primary: 8 100% 56%;
-    --primary-foreground: 0 0% 98%;
-    --secondary: 240 8% 97%;
+    --secondary: 40 20% 97%;
     --secondary-foreground: 0 0% 4%;
-    --muted: 240 8% 97%;
+    --surface-muted: 40 16% 95%;
+    --muted: 40 20% 97%;
     --muted-foreground: 220 9% 46%;
-    --accent: 8 100% 56%;
-    --accent-foreground: 0 0% 98%;
+    --border: 30 12% 91%;
+    --input: 30 12% 91%;
+
+    /* 10% Accent — exact CLYKUR logo color (#ff3b20) */
+    --brand: 7.2 100% 56.3%;
+    --brand-soft: 9 100% 62%;
+    --brand-deep: 6 82% 50%;
+    --brand-rgb: 255, 59, 32;
+
+    --primary: var(--brand);
+    --primary-foreground: 0 0% 100%;
+    --accent: var(--brand);
+    --accent-foreground: 0 0% 100%;
+    --ring: var(--brand);
+
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 98%;
-    --border: 240 8% 94%;
-    --input: 240 8% 94%;
-    --ring: 8 100% 56%;
-    --chart-1: 12 76% 61%;
+    --chart-1: var(--brand);
     --chart-2: 173 58% 39%;
     --chart-3: 197 37% 24%;
     --chart-4: 43 74% 66%;
@@ -46,6 +51,7 @@
   }
   html {
     scroll-behavior: auto;
+    overflow-x: clip;
     scroll-padding-top: max(
       4.5rem,
       calc(env(safe-area-inset-top, 0px) + 3.5rem)
@@ -55,34 +61,19 @@
     html {
       -webkit-tap-highlight-color: transparent;
     }
-    /* Native momentum scrolling; avoid extra compositor work from smooth-scroll CSS */
+    /* Native hardware momentum scrolling without content-visibility height pops */
     body {
       -webkit-overflow-scrolling: touch;
       text-rendering: optimizeSpeed;
     }
-    /*
-      Defer full layout/paint for off-screen sections (first section = hero, keep fully painted for LCP).
-      contain-intrinsic-size approximates height so scrollbars stay stable.
-    */
-    #main-content section:not(:first-of-type) {
-      content-visibility: auto;
-      contain-intrinsic-size: auto 480px;
-    }
-    /*
-      Legal pages use many <section>s; content-visibility + intrinsic height breaks scroll,
-      blank regions, and layout on narrow viewports.
-    */
-    #main-content .legal-prose-page section {
-      content-visibility: visible;
-      contain-intrinsic-size: unset;
-    }
   }
   body {
     @apply bg-background text-foreground;
+    overflow-x: clip;
     font-feature-settings:
       "rlig" 1,
       "calt" 1;
-    background: #ffffff;
+    background: hsl(var(--surface-base));
   }
 }
 
@@ -90,43 +81,28 @@
   .text-balance {
     text-wrap: balance;
   }
-  .font-calegar {
-    font-family: "Calegar", sans-serif;
+
+  /* Single canonical site container shared across navbar, footer, marketing, and subpages. */
+  .clykur-container,
+  .clykur-story-shell {
+    @apply mx-auto w-full max-w-7xl px-5 sm:px-6 lg:px-8;
   }
 
   .clykur-story-section {
-    @apply relative w-full px-4 py-[100px] sm:px-6 sm:py-[120px] md:px-8 md:py-[140px] lg:px-12;
-  }
-
-  .clykur-story-shell {
-    @apply mx-auto w-full max-w-6xl;
+    @apply relative w-full py-[100px] sm:py-[120px] md:py-[140px];
   }
 
   /*
-   * Body copy: fill the content column with justified text (main landmark only).
-   * Headings, UI labels, and explicit align utilities stay unchanged.
+   * Default body copy readability: zero-specificity :where() so every Tailwind
+   * text-align utility (text-center, sm:text-left, md:text-right, etc.)
+   * always wins cleanly at its exact breakpoint.
    */
-  #main-content.clykur-content-justify :where(p, li, dd) {
-    text-align: justify;
-    hyphens: auto;
+  :where(#main-content.clykur-content-justify) :where(p, li, dd) {
     text-wrap: pretty;
   }
 
-  #main-content.clykur-content-justify .not-prose :where(p, li, dd),
-  #main-content.clykur-content-justify :where(p, li, dd)[class*="text-center"],
-  #main-content.clykur-content-justify :where(p, li, dd)[class*="text-left"],
-  #main-content.clykur-content-justify
-    p[class*="uppercase"][class*="tracking-"] {
-    text-align: unset;
+  :where(#main-content.clykur-content-justify .not-prose) :where(p, li, dd) {
     hyphens: manual;
-  }
-
-  #main-content.clykur-content-justify :where(p, li, dd)[class*="text-center"] {
-    text-align: center;
-  }
-
-  #main-content.clykur-content-justify :where(p, li, dd)[class*="text-left"] {
-    text-align: left;
   }
 
   .clykur-button-hover {
@@ -154,15 +130,74 @@
   }
 
   .clykur-cta-gradient {
-    background: linear-gradient(135deg, #ff5a3c, #ff3b1f);
+    background: linear-gradient(135deg, hsl(var(--brand-soft)), hsl(var(--brand)));
   }
 
   .clykur-section-soft {
-    background-color: #f7f7f8;
+    background-color: hsl(var(--secondary));
   }
 
   .motion-premium {
     transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  }
+}
+
+/*
+ * Free-flowing Retina canvas oval paintbrush transition (#ff3b20 via --brand).
+ */
+.clykur-scribble-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.clykur-scribble-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.clykur-scribble-label {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-poppins), system-ui, sans-serif;
+  font-size: clamp(2rem, 6vw, 4.5rem);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: hsl(var(--primary-foreground));
+  opacity: 0;
+  transform: translate3d(0, 6px, 0);
+  transition:
+    opacity 260ms cubic-bezier(0.37, 0, 0.63, 1),
+    transform 260ms cubic-bezier(0.37, 0, 0.63, 1);
+}
+
+.clykur-scribble-label[data-visible="true"] {
+  opacity: 0.96;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Subtle 8px upward settle for incoming hero copy */
+html[data-market-entering="true"] .market-hero-settle {
+  animation: clykur-market-hero-settle 480ms cubic-bezier(0.22, 1, 0.36, 1)
+    both;
+}
+
+@keyframes clykur-market-hero-settle {
+  from {
+    opacity: 0.45;
+    transform: translate3d(0, 8px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
   }
 }
 
@@ -174,5 +209,9 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+
+  .clykur-scribble-overlay {
+    display: none !important;
   }
 }

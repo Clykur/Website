@@ -9,14 +9,19 @@ export function buildPageMetadata(input: {
   path: string;
   keywords?: string[];
   noIndex?: boolean;
+  absoluteTitle?: boolean;
+  languages?: Record<string, string>;
 }): Metadata {
   const canonical = `${SITE_URL}${input.path}`;
 
   return {
-    title: input.title,
+    title: input.absoluteTitle ? { absolute: input.title } : input.title,
     description: input.description,
     keywords: input.keywords?.join(", "),
-    alternates: { canonical },
+    alternates: {
+      canonical,
+      ...(input.languages ? { languages: input.languages } : {}),
+    },
     robots: input.noIndex
       ? { index: false, follow: false, nocache: true }
       : {

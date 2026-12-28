@@ -32,6 +32,16 @@ const nextConfig = {
         destination: "/case-studies",
         permanent: true,
       },
+      {
+        source: "/services/mvp-development",
+        destination: "/services/startup-mvp-development",
+        statusCode: 301,
+      },
+      {
+        source: "/nextjs-product-team-extension",
+        destination: "/hire-nextjs-developers",
+        statusCode: 301,
+      },
     ];
   },
   async headers() {
@@ -53,6 +63,23 @@ const nextConfig = {
           {
             key: "Permissions-Policy",
             value: "camera=(), microphone=(), geolocation=()",
+          },
+          {
+            key: "Content-Security-Policy-Report-Only",
+            value: [
+              "default-src 'self'",
+              `script-src 'self' 'unsafe-inline'${process.env.NODE_ENV !== "production" ? " 'unsafe-eval'" : ""} https://challenges.cloudflare.com https://www.googletagmanager.com https://www.clarity.ms https://*.posthog.com https://us-assets.i.posthog.com`,
+              "style-src 'self' 'unsafe-inline'",
+              "img-src 'self' data: blob: https://images.unsplash.com https://www.google-analytics.com https://*.clarity.ms https://c.bing.com",
+              "font-src 'self' data:",
+              "connect-src 'self' https://*.supabase.co https://challenges.cloudflare.com https://www.google-analytics.com https://analytics.google.com https://*.google-analytics.com https://www.clarity.ms https://*.clarity.ms https://*.posthog.com https://*.ingest.us.sentry.io https://*.sentry.io",
+              "frame-src 'self' https://challenges.cloudflare.com",
+              "worker-src 'self' blob:",
+              "object-src 'none'",
+              "base-uri 'self'",
+              "form-action 'self'",
+              "frame-ancestors 'self'",
+            ].join("; "),
           },
         ],
       },
@@ -77,7 +104,7 @@ const nextConfig = {
   serverExternalPackages: ["canvas", "sharp", "cheerio", "@google/genai"],
   images: {
     formats: ["image/avif", "image/webp"],
-    deviceSizes: [640, 750, 828, 1080, 1200],
+    deviceSizes: [640, 750, 828, 1080, 1200, 1920, 2560],
     imageSizes: [16, 32, 48, 64, 96, 128, 256],
     qualities: [25, 50, 75, 80, 90, 100],
     remotePatterns: [

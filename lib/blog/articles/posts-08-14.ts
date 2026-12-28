@@ -34,11 +34,11 @@ export const blogPosts0814: BlogPost[] = [
         ],
       },
       {
-        heading: "Clykur's approach",
+        heading: "How CLYKUR approaches accessibility",
         paragraphs: [
-          "We design components with focus rings, aria attributes, and responsive typography from the start.",
-          "Client launches include a short accessibility notes doc: known limitations, roadmap fixes, and monitoring plan.",
-          "Accessibility is not a separate project, it is part of definition of done for every milestone.",
+          "Components are built with keyboard focus rings, ARIA labels, semantic HTML, and responsive typography as baseline practices.",
+          "Where helpful, launches include a short accessibility notes document outlining known limitations and suggested follow-ups.",
+          "Accessibility is treated as part of normal engineering quality rather than a formal legal certification or audit.",
         ],
       },
     ],
@@ -80,7 +80,7 @@ export const blogPosts0814: BlogPost[] = [
         paragraphs: [
           "OpenAPI or typed SDKs reduce integration time for partners and internal front-end teams.",
           "Contract tests between API and clients catch breaking changes in CI before users do.",
-          "Clykur ships APIs with clear boundaries when we build full-stack software for clients.",
+          "When scoping full-stack APIs, CLYKUR prioritizes clear validation boundaries, structured error responses, and practical documentation so future developers can extend them cleanly.",
         ],
       },
     ],
@@ -118,10 +118,10 @@ export const blogPosts0814: BlogPost[] = [
         ],
       },
       {
-        heading: "Partner for build decisions",
+        heading: "Structuring build-vs-buy decisions",
         paragraphs: [
-          "An experienced product team can map build-vs-buy per module in a roadmap workshop.",
-          "Clykur helps founders avoid both NIH syndrome and vendor lock-in without a migration plan.",
+          "A structured build-vs-buy review can map each module to custom code, SaaS, or thin glue code before committing budget.",
+          "CLYKUR helps founders weigh custom engineering against off-the-shelf tools to avoid both unnecessary rebuilds and opaque lock-in.",
           "Start with the riskiest workflow; buy everything else until pain is measurable.",
         ],
       },
@@ -129,49 +129,49 @@ export const blogPosts0814: BlogPost[] = [
   },
   {
     slug: "how-clykur-runs-client-projects",
-    title: "How Clykur Runs Client Product Projects",
+    title: "How CLYKUR Approaches Software Delivery",
     description:
-      "Our delivery model: discovery, milestones, communication, and what you can expect week to week.",
+      "The founder-led delivery model at CLYKUR: discovery, written milestones, direct communication, and clean handoff.",
     datePublished: "2026-01-08",
     readingMinutes: 11,
     sections: [
       {
         heading: "Engagement shapes",
         paragraphs: [
-          "We work on fixed milestones for MVPs and feature slices, and ongoing partnerships for teams that need sustained velocity.",
-          "Every engagement starts with alignment on outcomes, users, and constraints, not a giant RFP answered with buzzwords.",
-          "You keep product ownership; we bring engineering, UX discipline, and delivery rhythm.",
+          "CLYKUR structures work around focused, milestone-based builds for MVPs and scoped feature slices rather than open-ended agency retainers.",
+          "Every engagement starts with written alignment on outcomes, users, and constraints rather than a lengthy sales deck.",
+          "You keep product ownership and work directly with the founder throughout discovery, engineering and delivery.",
         ],
       },
       {
         heading: "Cadence and transparency",
         paragraphs: [
-          "Regular demos beat long status emails; you see working software on a predictable cadence.",
-          "Backlogs are visible; priorities can shift, but changes are explicit so timeline and scope stay honest.",
-          "We document decisions, environments, and runbooks so you are never hostage to tribal knowledge.",
+          "Working staging demos beat long status emails; progress is reviewed on a predictable cadence.",
+          "Priorities can evolve, but scope changes are documented explicitly so timelines and expectations stay honest.",
+          "Key decisions, environment setup, and runbooks are documented in writing so future hires can inherit the codebase cleanly.",
         ],
       },
       {
         heading: "Quality and launch",
         paragraphs: [
-          "Definition of done includes testing critical paths, performance sanity checks, and deployment runbooks.",
-          "We plan launch support: monitoring, hotfix window, and handoff to your team or our continued care.",
-          "Security and privacy are discussed early, especially when handling customer PII or payments.",
+          "Definition of done covers critical-path checks, metadata and performance basics, and deployment documentation.",
+          "Launch planning addresses monitoring, hotfix handling, and clean repository handoff per the signed statement of work.",
+          "Security and privacy basics are discussed early, especially when handling user inquiries, authentication, or personal data.",
         ],
       },
       {
-        heading: "Who we fit best",
+        heading: "Who this model fits best",
         paragraphs: [
-          "Founders and product leaders who want a partner that thinks in outcomes, not ticket throughput.",
-          "Companies building SaaS, internal platforms, or customer-facing apps where reliability matters.",
-          "Reach out via our contact page with a short brief; we will suggest a sensible first milestone.",
+          "Founders, SMEs, and product owners who prefer working directly with one accountable engineer rather than a multi-layer agency.",
+          "Focused web apps, SaaS MVPs, UI/UX systems, and bounded AI features where scope fits a one-person engineering practice.",
+          "Share a short brief on the contact page (with optional INR or USD qualification bands) to discuss a practical first milestone.",
         ],
       },
     ],
   },
   {
     slug: "remote-first-engineering-clykur",
-    title: "Remote-First Engineering at Clykur",
+    title: "Remote-First Engineering at CLYKUR",
     description:
       "How we collaborate across time zones, maintain quality, and stay close to client goals without an office mandate.",
     datePublished: "2025-12-12",
@@ -188,7 +188,7 @@ export const blogPosts0814: BlogPost[] = [
       {
         heading: "Quality without hallway QA",
         paragraphs: [
-          "Peer review, automated tests on critical paths, and staging environments are non-negotiable.",
+          "Self-review checklists, automated checks on critical paths, and staging previews keep quality high without relying on hallway QA.",
           "Design reviews happen in shared Figma with comments tied to implementation tasks.",
           "We treat production incidents as learning loops, blameless notes, fixes, and guardrails in CI where possible.",
         ],
@@ -196,17 +196,17 @@ export const blogPosts0814: BlogPost[] = [
       {
         heading: "Culture and hiring",
         paragraphs: [
-          "We hire for ownership, clarity in writing, and respect for users, not for proximity to a single city.",
-          "Careers at Clykur emphasize product thinking alongside engineering craft; see our open roles for current needs.",
+          "CLYKUR operates as a one-person, founder-led sole proprietorship. There are currently no open positions.",
+          "Any future role announcements will be posted on the careers page only when hiring is formally opened.",
           "Remote-first does not mean always-on; sustainable pace produces better software over years, not weeks.",
         ],
       },
       {
-        heading: "Working with us",
+        heading: "Working directly with CLYKUR",
         paragraphs: [
-          "Clients get a consistent point of contact plus access to specialists when milestones require them.",
-          "We align with your tools where practical (Slack, Linear, Jira, GitHub) so you do not maintain a parallel universe.",
-          "If you are building a remote-friendly product, we practice what we preach in how we ship.",
+          "You work directly with the founder throughout discovery, engineering and delivery, with no account-manager relay.",
+          "Collaboration adapts to your tools where practical (Slack, Linear, Jira, GitHub) so you do not maintain a parallel universe.",
+          "Remote-first workflows rely on written decisions, predictable demos, and clean documentation you can own after handoff.",
         ],
       },
     ],
@@ -215,40 +215,46 @@ export const blogPosts0814: BlogPost[] = [
     slug: "security-checklist-mvp-launch",
     title: "Security Checklist for MVP Launches",
     description:
-      "Essential security practices before you expose your product to real users and real data.",
+      "Practical security baseline before exposing a new web or SaaS MVP to real users, forms, file uploads, and production credentials.",
     datePublished: "2025-11-28",
-    readingMinutes: 12,
+    readingMinutes: 3,
+    relatedLinks: [
+      { label: "Security overview", href: "/security" },
+      { label: "MVP development", href: "/services/startup-mvp-development" },
+      { label: "CI/CD for early-stage startups", href: "/blog/cicd-early-stage-startups" },
+      { label: "Start a project", href: "/contact#inquiry-form" },
+    ],
     sections: [
       {
-        heading: "Secrets and configuration",
+        heading: "Secrets, environment variables, and separation",
         paragraphs: [
-          "Never commit API keys or database passwords; use environment variables and secret managers in production.",
-          "Rotate keys when team members leave or repos change visibility.",
-          "Separate development, staging, and production credentials; staging should not use production data without masking.",
+          "Never commit API keys, database passwords, or service-role tokens to version control. Store them in your hosting platform's secret manager and keep a clean .env.example with placeholder names only.",
+          "Separate development, staging, and production keys. Staging should never hold live customer PII or live payment keys, so mistakes during testing cannot affect real accounts.",
+          "Review which variables are prefixed for client bundles (for example NEXT_PUBLIC_* in Next.js). Anything sensitive such as database service keys or email API keys must stay strictly server-side.",
         ],
       },
       {
-        heading: "Authentication and authorization",
+        heading: "Authentication, authorization, and server-side checks",
         paragraphs: [
-          "Use battle-tested auth providers or libraries; do not store passwords in plain text, ever.",
-          "Enforce HTTPS everywhere; set secure cookie flags and sensible session timeouts.",
-          "Check authorization on every server route, not only in the UI, clients can be modified.",
+          "Use maintained auth providers or well-tested libraries rather than building password hashing and session management from scratch.",
+          "Enforce authorization on every server route, API endpoint, and server action. Hiding a button in React does not protect an endpoint from direct HTTP requests.",
+          "Protect public forms and endpoints with input schema validation (such as Zod), rate limiting, payload size caps, and bot mitigation (honeypot or Turnstile) where spam is likely.",
         ],
       },
       {
-        heading: "Data handling",
+        heading: "Safe input handling, emails, and file uploads",
         paragraphs: [
-          "Collect only data you need; document retention and deletion in your privacy policy.",
-          "Validate and sanitize inputs server-side; parameterized queries prevent SQL injection.",
-          "Back up databases automatically and test restores before you need them in a crisis.",
+          "Escape user-supplied strings before inserting them into HTML email templates, and strip CR/LF characters from email headers like subject lines to prevent header injection.",
+          "For file uploads, validate file size before buffering into memory, restrict allowed extensions, inspect actual magic bytes/file signatures instead of trusting client-supplied MIME types, and clean up orphaned files if database writes fail.",
+          "Use parameterized queries or typed ORMs for all database access, and return generic public error messages without exposing stack traces or internal file paths.",
         ],
       },
       {
-        heading: "Monitoring and response",
+        heading: "Headers, monitoring, and launch readiness",
         paragraphs: [
-          "Log authentication failures and unusual API patterns; alert on error rate spikes.",
-          "Have a simple incident contact path, even a one-page runbook helps.",
-          "Clykur bakes security review into milestones for client apps handling sensitive workflows.",
+          "Enable HTTPS with HSTS, X-Content-Type-Options: nosniff, Referrer-Policy, and frame protections. Roll out Content-Security-Policy in Report-Only mode first so you catch blocked integrations before enforcing.",
+          "Remove test/debug routes, unused admin endpoints, and error logs from public deployments before launch. Verify database backups and storage bucket privacy rules (keep uploaded resumes or private docs in private buckets).",
+          "Keep a simple one-page incident runbook naming who can rotate keys, roll back a deployment, and respond to security reports.",
         ],
       },
     ],

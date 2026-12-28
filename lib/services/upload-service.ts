@@ -1,22 +1,24 @@
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 
-const RESUMES_BUCKET = "Resumes";
+function getResumesBucket(): string {
+  return process.env.RESUMES_BUCKET?.trim() || "Resumes";
+}
 
 export async function uploadResume(
   buffer: Buffer,
-  filename: string,
+  extension: ".pdf" | ".doc" | ".docx",
   contentType: string,
   roleSlug: string,
   applicationId: string,
 ): Promise<{ path?: string; error?: string }> {
   try {
     const supabase = createServerSupabaseClient();
-    const ext = getExtension(filename);
-    const resumeFileName = `resume${ext}`;
-    const storagePath = `${roleSlug}/${applicationId}/${resumeFileName}`;
+    const safeRoleSegment = roleSlug.replace(/[^a-zA-Z0-9_-]/g, "_");
+    const resumeFileName = `resume${extension}`;
+    const storagePath = `${safeRoleSegment}/${applicationId}/${resumeFileName}`;
 
     const { error: uploadError } = await supabase.storage
-      .from(RESUMES_BUCKET)
+      .from(getResumesBucket())
       .upload(storagePath, buffer, {
         contentType,
         upsert: false,
@@ -34,12 +36,27 @@ export async function uploadResume(
   }
 }
 
+export async function deleteResume(path: string): Promise<void> {
+  try {
+    const supabase = createServerSupabaseClient();
+    const { error } = await supabase.storage
+      .from(getResumesBucket())
+      .remove([path]);
+    if (error) {
+      console.error("Failed to clean up orphaned resume:", error);
+    }
+  } catch (err) {
+    console.error("Unexpected error deleting resume:", err);
+  }
+}
+
 export async function getResumeSignedUrl(path: string): Promise<string | null> {
   try {
     const supabase = createServerSupabaseClient();
+    // Short-lived signed URL (15 minutes) for private bucket access only.
     const { data, error } = await supabase.storage
-      .from(RESUMES_BUCKET)
-      .createSignedUrl(path, 60 * 60 * 24 * 7); // 7 days
+      .from(getResumesBucket())
+      .createSignedUrl(path, 60 * 15);
 
     if (error || !data) {
       console.error("Failed to generate signed URL:", error);
@@ -51,9 +68,4 @@ export async function getResumeSignedUrl(path: string): Promise<string | null> {
     console.error("Unexpected error generating signed URL:", err);
     return null;
   }
-}
-
-function getExtension(name: string): string {
-  const i = name.lastIndexOf(".");
-  return i === -1 ? "" : name.slice(i).toLowerCase();
 }

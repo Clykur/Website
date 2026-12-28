@@ -1,3 +1,5 @@
+import Link from "next/link";
+import { LEGAL_ENTITY, LEGAL_MAILTO } from "@/lib/legal-entity";
 import {
   LEGAL_VENUE_CITY,
   LegalPageShell,
@@ -10,7 +12,7 @@ import {
 } from "./legal-page-shell";
 import { cn } from "@/lib/utils";
 
-const UPDATED = "16 April 2026";
+const UPDATED = "29 December 2026";
 
 const legalOlClass = cn(
   legalUlClass,
@@ -21,26 +23,28 @@ export function EngagementPage() {
   return (
     <LegalPageShell
       title="Engagement Terms"
-      introSummary="These terms set how we define scope, run milestones, accept work, and resolve issues, together with your statement of work."
-      intro={`These Engagement Terms (“Engagement Terms”) apply to professional services we perform for you, unless a master services agreement expressly replaces them. We are based in ${LEGAL_VENUE_CITY}. Together with your statement of work (“SOW”), they explain how scope is fixed, how work moves forward, how acceptance works, and how risk is shared, including when you operate outside India and local rules may also apply to you.`}
+      introSummary="How founder-led engagements with CLYKUR are scoped, delivered, accepted, assigned, and governed together with your statement of work."
+      intro={`These Engagement Terms apply to custom software engineering, web and mobile development, SaaS/MVP, UI/UX, and AI integration services performed by ${LEGAL_ENTITY.legalName}, based in ${LEGAL_VENUE_CITY}. Read them together with your statement of work (“SOW”), our Terms & Conditions, and our Refund Policy.`}
       lastUpdated={UPDATED}
     >
-      <LegalSection id="order" title="1. Order of precedence and incorporation">
+      <LegalSection id="order" title="1. Order of precedence">
         <p className={legalPClass}>
-          The SOW, any order form, and these Engagement Terms form one
-          commercial understanding.
-        </p>
-        <p className={legalPClass}>
-          If documents conflict, this order applies unless you and we expressly
-          change it in writing:
+          If documents conflict on a specific point, the following order
+          controls unless the parties expressly agree otherwise in writing:
         </p>
         <ol className={legalOlClass}>
-          <li>Fully executed master agreement, if there is one.</li>
-          <li>SOW or order form.</li>
+          <li>Fully executed master services agreement (if any).</li>
+          <li>Signed SOW, order form, or accepted change request.</li>
           <li>These Engagement Terms.</li>
           <li>
-            Our general Terms &amp; Conditions on the website, for topics these
-            Engagement Terms do not cover.
+            Our general{" "}
+            <Link
+              href="/terms-and-conditions"
+              className="text-brand hover:underline"
+            >
+              Terms &amp; Conditions
+            </Link>{" "}
+            for topics not covered above.
           </li>
         </ol>
       </LegalSection>
@@ -49,46 +53,27 @@ export function EngagementPage() {
 
       <LegalSection id="scope" title="2. Scope definition and change control">
         <p className={legalPClass}>
-          We do not commit engineering time until the SOW records the following
-          in writing:
+          Engineering starts only after the SOW records the agreed scope in
+          writing, covering:
         </p>
         <ul className={legalUlClass}>
-          <li>Business objectives.</li>
-          <li>In-scope and out-of-scope items.</li>
-          <li>Deliverable descriptions.</li>
-          <li>Technical assumptions.</li>
-          <li>Environment targets (browsers, devices, regions).</li>
-          <li>Third-party dependencies.</li>
-          <li>Acceptance criteria.</li>
-          <li>A communication plan.</li>
+          <li>Business objectives and in-scope / out-of-scope boundaries.</li>
+          <li>Deliverable descriptions and target environments.</li>
+          <li>Technical assumptions and third-party dependencies.</li>
+          <li>Milestone acceptance criteria and review windows.</li>
+          <li>Communication cadence and payment schedule.</li>
         </ul>
         <p className={legalPClass}>
-          Conversations and calls are preliminary until authorised signatories
-          confirm in writing, or email clearly says work is “approved for
-          execution”.
+          Discovery calls and exploratory messages are preliminary until
+          confirmed in a written SOW or approved email change request. Material
+          additions, new integrations, or changed targets require a written
+          change request documenting schedule and fee impact before work begins.
         </p>
-        <p className={legalPClass}>
-          Any material change needs a written change request. Examples include
-          added features, new integrations, different performance targets, or
-          shorter timelines.
-        </p>
-        <p className={legalPClass}>
-          The change request should describe impact on schedule, risk, and fees.
-          We are not required to start changed work until the change is signed
-          or acknowledged in writing.
-        </p>
-        <h3 className={legalH3Class}>Why this matters</h3>
         <div className={legalCalloutClass}>
           <p className={cn(legalPClass, "mt-0")}>
-            Fixed fees and milestones assume scope stays stable.
-          </p>
-          <p className={legalPClass}>
-            Scope that keeps growing without change control hurts
-            predictability, for you and for us.
-          </p>
-          <p className={legalPClass}>
-            Clear change requests keep engagements fair and easier to review if
-            questions come up later.
+            Clear written scope and change control protect both parties on
+            fixed-fee and milestone work by keeping expectations, timelines, and
+            costs transparent.
           </p>
         </div>
       </LegalSection>
@@ -97,145 +82,112 @@ export function EngagementPage() {
 
       <LegalSection
         id="milestones"
-        title="3. Milestones, dependencies, and scheduling"
+        title="3. Milestones, dependencies, and acceptance"
       >
         <p className={legalPClass}>
-          Engagements are usually phased, for example discovery, build,
-          hardening, and launch support.
+          Projects are typically structured in phases (for example discovery,
+          architecture, build, testing, and handover). Each milestone lists
+          deliverables, required client inputs (assets, API keys, approvals, or
+          domain/cloud access), review periods, and invoicing triggers.
         </p>
+        <h3 className={legalH3Class}>Client-side delays</h3>
         <p className={legalPClass}>
-          Each milestone should list outputs, review windows, payment triggers,
-          and what we need from you (such as design sign-off, API keys, or legal
-          clearance for third-party data).
+          If required inputs, access, or feedback are delayed, milestone dates
+          shift accordingly and are not a breach by CLYKUR. Extended pauses
+          beyond the period stated in the SOW may require rescheduling or a
+          written restart fee.
         </p>
-        <h3 className={legalH3Class}>Client delays</h3>
+        <h3 className={legalH3Class}>Review and deemed acceptance</h3>
         <p className={legalPClass}>
-          If you miss agreed dates for inputs, timelines move accordingly. That
-          delay is not a breach by Clykur.
-        </p>
-        <p className={legalPClass}>
-          Long delays may require re-planning fees or pausing the team after we
-          give notice.
-        </p>
-        <h3 className={legalH3Class}>Deemed acceptance</h3>
-        <p className={legalPClass}>
-          If the SOW sets a review period and, after a reminder, you neither
-          approve the deliverable nor send a written defect list in time, the
-          deliverable may be treated as accepted.
-        </p>
-        <p className={legalPClass}>
-          That acceptance can start invoicing and any warranty period the SOW
-          describes.
-        </p>
-        <h3 className={legalH3Class}>Force majeure</h3>
-        <p className={legalPClass}>
-          Events outside reasonable control pause obligations (except payment)
-          for as long as the event lasts.
-        </p>
-        <p className={legalPClass}>
-          Each party must notify the other promptly and use good faith to reduce
-          harm.
+          Where an SOW specifies a written review window, please submit either
+          approval or a consolidated list of reproducible defects against the
+          agreed criteria. If neither is received after the review window and a
+          written reminder, the milestone may be treated as accepted as set out
+          in the SOW (without affecting mandatory consumer rights where
+          applicable).
         </p>
       </LegalSection>
 
       <hr className={legalDividerClass} />
 
-      <LegalSection id="communication" title="4. Communication and governance">
-        <h3 className={legalH3Class}>How we work together</h3>
+      <LegalSection id="communication" title="4. Founder-led delivery and governance">
         <p className={legalPClass}>
-          We are remote-first and use a simple governance model:
+          CLYKUR is a one-person, founder-led sole proprietorship. You work
+          directly with{" "}
+          <strong className="text-foreground/[0.78]">the founder</strong>{" "}
+          throughout discovery, architecture, engineering, and handover, with no
+          account-manager handoffs.
         </p>
         <ul className={legalUlClass}>
-          <li>A named Clykur lead for the engagement.</li>
-          <li>One primary decision-maker on your side.</li>
           <li>
-            Written action items and decisions where it helps avoid ambiguity.
+            One primary decision-maker on the client side for approvals and
+            priorities.
           </li>
-          <li>Channels we agree on, email, chat, calls.</li>
+          <li>
+            Written milestone notes and decisions logged in the agreed shared
+            channel (email, issue tracker, or repository).
+          </li>
+          <li>
+            Working hours anchored to India Standard Time (IST), with scheduled
+            async or live overlap agreed in the SOW for international clients.
+          </li>
+          <li>
+            Post-launch maintenance, SLAs, uptime targets, or on-call support
+            apply only if expressly included in a separate support SOW.
+          </li>
         </ul>
-        <p className={legalPClass}>
-          Unless the SOW says otherwise, we align working hours with India
-          Standard Time.
-        </p>
-        <h3 className={legalH3Class}>Production support and SLAs</h3>
-        <p className={legalPClass}>
-          Severity levels, response times, and on-call coverage belong in a
-          support SOW or SLA add-on.
-        </p>
-        <p className={legalPClass}>
-          Informal chat alone is not enough to define those obligations, we need
-          them in writing so they are measurable.
-        </p>
       </LegalSection>
 
       <hr className={legalDividerClass} />
 
       <LegalSection id="client" title="5. Client responsibilities">
-        <p className={legalPClass}>You agree to:</p>
         <ul className={legalUlClass}>
           <li>
-            Give accurate requirements, lawful data, and timely approvals. Late
-            feedback can use budget or milestone capacity you have already
-            committed.
+            Provide accurate requirements, timely feedback, and lawful access to
+            repositories, cloud accounts, and third-party APIs needed for the
+            SOW.
           </li>
           <li>
-            Keep valid licences and rights for everything you give us, content,
-            fonts, trademarks, and training data.
+            Hold valid rights and licences for all content, trademarks, fonts,
+            datasets, and third-party materials supplied to CLYKUR.
           </li>
           <li>
-            Make sure your planned use of deliverables follows applicable law
-            (privacy, financial promotion, sector licensing, and similar rules).
+            Ensure your product&apos;s end-user privacy notices, terms, tax
+            settings, and sector-specific compliance meet the laws of every
+            market where you launch.
           </li>
           <li>
-            Understand that we do not give legal or regulatory sign-off unless a
-            separate engagement clearly covers that work.
-          </li>
-          <li>
-            Run your own backup, disaster recovery, and security monitoring for
-            production systems, unless the SOW explicitly assigns those duties
-            to us.
+            Maintain production backups, monitoring, credentials rotation, and
+            cloud billing ownership unless the SOW expressly assigns those
+            operations to CLYKUR.
           </li>
         </ul>
       </LegalSection>
 
       <hr className={legalDividerClass} />
 
-      <LegalSection id="delivery" title="6. Delivery, inspection, and warranty">
+      <LegalSection id="delivery" title="6. Handover, warranty, and AI tooling">
         <p className={legalPClass}>
-          We supply deliverables in the formats the SOW names, for example code
-          repositories, build artefacts, or documentation.
+          Deliverables are provided in the format specified in the SOW (such as
+          Git repository handover, build artefacts, deployment configuration, or
+          technical documentation). Any post-delivery defect-fix warranty applies
+          only for the period stated in the SOW and covers reproducible defects
+          against agreed specifications in supported environments.
         </p>
         <p className={legalPClass}>
-          Acceptance follows the written criteria in the SOW. It is not based on
-          subjective taste unless the design specification defines objective
-          standards.
+          A defect warranty does not cover modifications made by the client or
+          third parties after handover, unsupported browsers/devices, or outages
+          and breaking changes in third-party APIs or hosting providers.
         </p>
-        <h3 className={legalH3Class}>Warranty</h3>
+        <h3 className={legalH3Class}>AI-assisted development and data boundaries</h3>
         <p className={legalPClass}>
-          If the SOW includes a warranty against material non-conformity, it
-          runs for the period stated there.
-        </p>
-        <p className={legalPClass}>
-          It covers defects that are reproducible in supported environments.
-        </p>
-        <p className={legalPClass}>It does not cover issues that arise from:</p>
-        <ul className={legalUlClass}>
-          <li>
-            Changes you or others make after handover without our written
-            agreement.
-          </li>
-          <li>Platforms or configurations the SOW does not support.</li>
-          <li>Failures of third-party services or APIs outside our control.</li>
-          <li>Data loss or corruption not caused by us.</li>
-        </ul>
-        <h3 className={legalH3Class}>Out-of-scope work and estimates</h3>
-        <p className={legalPClass}>
-          Rework, redesign, or polish outside the SOW needs a new estimate and
-          usually a change order.
-        </p>
-        <p className={legalPClass}>
-          We may share good-faith effort guidance, but numbers are not binding
-          unless we fix them in a signed change order.
+          CLYKUR may use AI coding assistants to speed up scaffolding, testing,
+          and documentation, while reviewing all code and architecture before
+          delivery. Confidential client source code, credentials, and personal
+          data are not placed into public model-training tiers or unapproved
+          personal tools. Any third-party AI APIs built into your product (such
+          as LLM or embedding services) operate under your own provider account
+          and API terms unless agreed otherwise.
         </p>
       </LegalSection>
 
@@ -243,100 +195,88 @@ export function EngagementPage() {
 
       <LegalSection id="outcomes" title="7. No guarantee of business outcomes">
         <p className={legalPClass}>
-          Clykur provides engineering execution, architecture judgment, and
-          product craft.
-        </p>
-        <p className={legalPClass}>
-          Unless the SOW includes an explicit, measurable guarantee signed by
-          Clykur leadership, we do{" "}
-          <strong className="text-foreground/78">not</strong> promise:
-        </p>
-        <ul className={legalUlClass}>
-          <li>Revenue, profit, or user growth.</li>
-          <li>Search rankings or fundraising results.</li>
-          <li>Regulatory approval or market adoption.</li>
-          <li>Uptime of third-party APIs or platforms.</li>
-        </ul>
-        <p className={legalPClass}>
-          Those results depend on strategy, capital, compliance, competition,
-          and much more than code alone.
-        </p>
-        <p className={legalPClass}>
-          You stay responsible for business, legal, tax, and compliance choices.
-          Our technical input is not a replacement for advice from your lawyers,
-          accountants, or auditors.
-        </p>
-      </LegalSection>
-
-      <hr className={legalDividerClass} />
-
-      <LegalSection id="personnel" title="8. Personnel and subcontractors">
-        <p className={legalPClass}>
-          We may use employees or qualified subcontractors under equivalent
-          confidentiality and security obligations.
-        </p>
-        <p className={legalPClass}>
-          We remain responsible to you for performance of the Services as a
-          whole.
-        </p>
-        <p className={legalPClass}>
-          You may not solicit for hire our personnel who materially worked on
-          your engagement during the engagement and for twelve (12) months
-          after, except through a mutually agreed conversion fee in writing.
-        </p>
-        <p className={legalPClass}>
-          A <strong className="text-foreground/78">conversion fee</strong> means
-          a one-time fee you and we fix in writing if you want to employ someone
-          from our team who worked on your project. It helps cover handover,
-          replacement, and transition costs for Clykur.
+          CLYKUR provides software engineering execution, design, and technical
+          guidance. We do <strong className="text-foreground/[0.78]">not</strong>{" "}
+          guarantee revenue, user growth, fundraising results, search engine
+          rankings, app-store approval, third-party API uptime, or regulatory
+          approval unless a specific measurable obligation is expressly signed
+          in an SOW.
         </p>
       </LegalSection>
 
       <hr className={legalDividerClass} />
 
       <LegalSection
-        id="confidential"
-        title="9. Confidentiality and intellectual property"
+        id="subcontractors"
+        title="8. Subcontractors and personnel"
       >
         <p className={legalPClass}>
-          Each party protects the other’s confidential information with at least
-          reasonable care.
+          Work is delivered directly by the founder in-house. If specialist
+          subcontractors are ever proposed for a specific component (for example
+          external security testing or niche media production), CLYKUR will
+          disclose that in writing and obtain prior client approval, binding any
+          subcontractor to equivalent confidentiality and IP assignment terms
+          while remaining responsible for the contracted deliverable.
         </p>
         <p className={legalPClass}>
-          Ownership, licences, and open-source obligations for deliverables are
-          set out in the SOW and in our general Terms.
-        </p>
-        <p className={legalPClass}>
-          You grant Clykur a limited licence to use your marks and materials
-          only to perform the SOW.
-        </p>
-        <p className={legalPClass}>
-          If you separately approve it, we may also list you in a reasonable
-          client reference format.
+          Non-solicitation clauses apply only if additional named personnel or
+          subcontractors are mutually engaged on a project under an SOW.
         </p>
       </LegalSection>
 
       <hr className={legalDividerClass} />
 
-      <LegalSection id="law" title="10. Governing law and disputes">
+      <LegalSection
+        id="ip"
+        title="9. Confidentiality, copyright assignment, and references"
+      >
         <p className={legalPClass}>
-          These Engagement Terms are governed by the laws of India.
+          Both parties protect confidential information shared during discovery
+          and delivery. Mutual NDAs are available on request via{" "}
+          <a
+            href={LEGAL_MAILTO.nda}
+            className="font-medium text-brand hover:underline"
+          >
+            {LEGAL_ENTITY.email}
+          </a>
+          .
         </p>
         <p className={legalPClass}>
-          Subject to mandatory consumer or employment forums, the courts at{" "}
-          <strong className="text-foreground/78">{LEGAL_VENUE_CITY}</strong>{" "}
-          have exclusive jurisdiction over disputes arising from the Services.
+          Because software copyright under Sections 17 and 19 of the Indian{" "}
+          <strong className="text-foreground/[0.78]">
+            Copyright Act, 1957
+          </strong>{" "}
+          does not assign automatically on a contract for services, custom
+          foreground code assignment takes effect only via a signed written
+          assignment clause in the SOW upon full cleared payment, clearly
+          specifying assigned rights, perpetual duration (if agreed), and
+          worldwide or agreed territory. Pre-existing background IP and
+          open-source packages remain governed by their respective terms.
         </p>
         <p className={legalPClass}>
-          The SOW may instead provide for arbitration seated in{" "}
-          {LEGAL_VENUE_CITY} under the Arbitration and Conciliation Act, 1996.
-          Many international clients choose that path for cross-border
-          enforcement.
+          CLYKUR will never publish a client&apos;s name, logo, project details,
+          or testimonial as a client case study without prior written client
+          authorisation.
+        </p>
+      </LegalSection>
+
+      <hr className={legalDividerClass} />
+
+      <LegalSection id="law" title="10. Payment timelines, governing law, and disputes">
+        <p className={legalPClass}>
+          Where applicable to eligible Micro Enterprise supplies under the
+          MSMED Act, 2006 (Sections 15 and 16), agreed written credit periods
+          cannot exceed 45 days from acceptance or deemed acceptance.
         </p>
         <p className={legalPClass}>
-          Before filing suit or starting arbitration, both sides will try
-          good-faith negotiation for thirty (30) days, unless urgent injunctive
-          relief is needed to prevent irreparable harm.
+          These Engagement Terms are governed by the laws of India, with
+          exclusive jurisdiction in the courts at{" "}
+          <strong className="text-foreground/[0.78]">{LEGAL_VENUE_CITY}</strong>{" "}
+          unless the signed SOW elects arbitration seated in {LEGAL_VENUE_CITY}{" "}
+          under the Arbitration and Conciliation Act, 1996 (recommended for
+          cross-border contracts). Both sides will attempt good-faith
+          negotiation for thirty (30) days before initiating formal dispute
+          proceedings, except for urgent injunctive relief.
         </p>
       </LegalSection>
     </LegalPageShell>

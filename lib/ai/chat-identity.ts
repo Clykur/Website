@@ -34,13 +34,13 @@ export function getIdentityCanonicalResponse(): {
   const p2 = ABOUT_HUB.sections[0]?.paragraphs[1] ?? ABOUT_HUB.lede;
 
   const text = sanitizeAssistantCopy(
-    `**Clykur** is an AI-native product engineering company.
+    `**CLYKUR** is a one-person, founder-led software product engineering sole proprietorship.
 
 ${p1}
 
 ${p2}
 
-Learn more on our [About](/about) page, explore [Services](/services), or [start a project](/contact).`,
+Learn more on the [About](/about) page, explore [Services](/services), or [start a project](/contact).`,
   );
 
   return {
@@ -66,8 +66,8 @@ export function getCanonicalAboutIngestContent(baseUrl: string): {
   const what = ABOUT_HUB.sections[0]?.paragraphs.join("\n\n") ?? "";
   return {
     url: `${baseUrl.replace(/\/$/, "")}/about`,
-    title: "About Clykur",
-    section_title: "About Clykur (canonical)",
+    title: "About CLYKUR",
+    section_title: "About CLYKUR (canonical)",
     content: [
       "what is clykur",
       "who is clykur",
@@ -78,7 +78,7 @@ export function getCanonicalAboutIngestContent(baseUrl: string): {
       ABOUT_HUB.description,
       ABOUT_HUB.lede,
       what,
-      "Founders: Chandu Kalluru (Founder), Karthik Naramala (Co-founder).",
+      "Legal structure: Sole proprietorship (one-person, founder-led, in-house engineering). You work directly with the founder throughout discovery, engineering and delivery.",
     ].join("\n\n"),
     page_type: "page",
     slug: "about",

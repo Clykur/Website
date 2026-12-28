@@ -1,6 +1,7 @@
 import {
   CONTACT_EMAIL,
-  CONTACT_PHONE_WHATSAPP,
+  CONTACT_PHONE_E164,
+  DEFAULT_OG_IMAGE,
   SITE_NAME,
   SITE_URL,
 } from "@/lib/site-config";
@@ -13,7 +14,7 @@ import type {
   SeoLandingPage,
 } from "@/lib/seo/types";
 
-const LOGO_URL = `${SITE_URL}/ClykurLogo.webp`;
+const LOGO_URL = `${SITE_URL}/icon-512.png`;
 export const ORGANIZATION_ID = `${SITE_URL}/#organization`;
 export const WEBSITE_ID = `${SITE_URL}/#website`;
 
@@ -23,18 +24,26 @@ export function organizationSchema() {
     "@type": "Organization",
     "@id": ORGANIZATION_ID,
     name: SITE_NAME,
+    alternateName: LEGAL_ENTITY.tradeName,
     legalName: LEGAL_ENTITY.legalName,
+    founder: {
+      "@type": "Person",
+      name: LEGAL_ENTITY.proprietorName,
+    },
     url: SITE_URL,
-    logo: LOGO_URL,
+    logo: {
+      "@type": "ImageObject",
+      url: LOGO_URL,
+      width: 512,
+      height: 512,
+    },
     description:
-      "Clykur builds software products and provides web development, mobile app development, UI/UX design, and product engineering services.",
+      "CLYKUR is a founder-led software product engineering sole proprietorship offering custom software development, web and mobile app development, UI/UX design, SaaS/MVP builds, and practical AI integrations.",
     sameAs: getSocialUrlsForSchema(),
     address: {
       "@type": "PostalAddress",
-      streetAddress: LEGAL_ENTITY.registeredAddressLines.slice(0, 2).join(", "),
       addressLocality: "Bengaluru",
       addressRegion: "Karnataka",
-      postalCode: "560016",
       addressCountry: "IN",
     },
     identifier: {
@@ -46,7 +55,7 @@ export function organizationSchema() {
       "@type": "ContactPoint",
       contactType: "sales",
       email: CONTACT_EMAIL,
-      telephone: `+91${CONTACT_PHONE_WHATSAPP}`,
+      telephone: CONTACT_PHONE_E164,
       availableLanguage: ["English"],
       areaServed: "Worldwide",
     },
@@ -63,10 +72,7 @@ export function productSchema(input: {
     "@type": "Product",
     name: input.name,
     description: input.description,
-    brand: {
-      "@type": "Organization",
-      name: SITE_NAME,
-    },
+    brand: { "@id": ORGANIZATION_ID },
     url: input.url,
   };
 }
@@ -77,28 +83,23 @@ export function articleSchema(input: {
   path: string;
   datePublished: string;
   dateModified?: string;
+  image?: string;
 }) {
+  const url = `${SITE_URL}${input.path}`;
   return {
     "@context": "https://schema.org",
     "@type": "Article",
     headline: input.title,
     description: input.description,
+    image: input.image ?? DEFAULT_OG_IMAGE,
     datePublished: input.datePublished,
     dateModified: input.dateModified ?? input.datePublished,
-    author: {
-      "@type": "Organization",
-      name: SITE_NAME,
-      url: SITE_URL,
+    author: { "@id": ORGANIZATION_ID },
+    publisher: { "@id": ORGANIZATION_ID },
+    mainEntityOfPage: {
+      "@type": "WebPage",
+      "@id": url,
     },
-    publisher: {
-      "@type": "Organization",
-      name: SITE_NAME,
-      logo: {
-        "@type": "ImageObject",
-        url: LOGO_URL,
-      },
-    },
-    mainEntityOfPage: `${SITE_URL}${input.path}`,
   };
 }
 
@@ -108,6 +109,8 @@ export function jobPostingSchema(role: CareerRole, url: string) {
     "@type": "JobPosting",
     title: role.title,
     description: role.description.join("\n"),
+    ...(role.datePosted ? { datePosted: role.datePosted } : {}),
+    ...(role.validThrough ? { validThrough: role.validThrough } : {}),
     employmentType:
       role.employmentType === "Full-time"
         ? "FULL_TIME"
@@ -118,19 +121,13 @@ export function jobPostingSchema(role: CareerRole, url: string) {
       "@type": "Place",
       address: {
         "@type": "PostalAddress",
+        addressLocality: "Bengaluru",
+        addressRegion: "Karnataka",
         addressCountry: "IN",
       },
     },
-    jobLocationType: role.location === "Remote" ? "TELECOMMUTE" : undefined,
-    hiringOrganization: {
-      "@type": "Organization",
-      name: SITE_NAME,
-      sameAs: SITE_URL,
-    },
-    applicantLocationRequirements: {
-      "@type": "Country",
-      name: "Worldwide",
-    },
+    ...(role.location === "Remote" ? { jobLocationType: "TELECOMMUTE" } : {}),
+    hiringOrganization: { "@id": ORGANIZATION_ID },
     url,
   };
 }
@@ -142,11 +139,7 @@ export function serviceSchema(page: SeoLandingPage) {
     "@type": "Service",
     name,
     description: page.description,
-    provider: {
-      "@type": "Organization",
-      name: SITE_NAME,
-      url: SITE_URL,
-    },
+    provider: { "@id": ORGANIZATION_ID },
     areaServed: "Worldwide",
     url: `${SITE_URL}${page.path}`,
   };
@@ -193,11 +186,7 @@ export function webPageSchemaFromPath(input: {
     name: input.title,
     description: input.description,
     url: `${SITE_URL}${input.path}`,
-    isPartOf: {
-      "@type": "WebSite",
-      name: SITE_NAME,
-      url: SITE_URL,
-    },
+    isPartOf: { "@id": WEBSITE_ID },
   };
 }
 

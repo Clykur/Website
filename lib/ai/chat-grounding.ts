@@ -1,4 +1,9 @@
-import { CONTACT_EMAIL } from "@/lib/site-config";
+import {
+  CONTACT_EMAIL,
+  CONTACT_PHONE_DISPLAY,
+  CONTACT_WHATSAPP_URL,
+} from "@/lib/site-config";
+import { LEGAL_ENTITY } from "@/lib/legal-entity";
 import {
   CLYKUR_SOCIAL_LINKS,
   formatSocialLinksMarkdown,
@@ -7,7 +12,7 @@ import type { ChatMessageExtras } from "@/lib/ai/chat-types";
 import { CLYKUR_FOUNDING_TEAM } from "@/lib/site-founding-team";
 import { BLOG_POSTS } from "@/lib/blog/posts";
 
-/** Compact block injected into every chat system prompt (token-light). */
+/** Compact block injected into every chat system prompt (verified facts only). */
 export function getChatCanonicalFactsBlock(): string {
   const socialLines = CLYKUR_SOCIAL_LINKS.map(
     (s) => `- ${s.label}: ${s.href}`,
@@ -15,13 +20,24 @@ export function getChatCanonicalFactsBlock(): string {
   const founders = CLYKUR_FOUNDING_TEAM.map(
     (m) => `${m.name} (${m.role})`,
   ).join(", ");
-  return `CANONICAL FACTS (always true; use for social/contact/founders/blog questions):
+  return `CANONICAL FACTS (always true; never invent GSTIN, certifications, client names, revenue, or team counts):
+- Trade name: ${LEGAL_ENTITY.tradeName}
+- Legal identity: ${LEGAL_ENTITY.legalName} (${LEGAL_ENTITY.businessStructure}, one-person, founder-led)
+- Proprietor and founder: ${founders}
+- Delivery model: ${LEGAL_ENTITY.deliveryModel} engineering (you work directly with the founder throughout discovery, engineering and delivery)
+- Markets: ${LEGAL_ENTITY.markets}
+- Public location: ${LEGAL_ENTITY.publicLocation} (do not publish or invent a street address; formal notice address is confirmed in written engagement documents via /compliance or ${CONTACT_EMAIL})
+- Udyam MSME: ${LEGAL_ENTITY.udyamRegistrationNumber} (${LEGAL_ENTITY.enterpriseType} enterprise, ${LEGAL_ENTITY.majorActivity}; verify at ${LEGAL_ENTITY.udyamVerificationUrl})
+- GST status: ${LEGAL_ENTITY.gstStatus} Never invent a GSTIN, never imply GST is approved, and never conflate Udyam with GST.
+- Core capabilities: Software product engineering, custom software development, web and mobile applications, SaaS/MVP development, UI/UX design, and practical AI solutions/automation (including OpenAI, Anthropic/Claude, and Gemini integrations).
+- Portfolio (/work): 10 internal builds and web demonstrations built in-house, NOT paid client engagements. Case studies are internal reference architectures, prototypes, or internal builds.
+- Careers (/careers): Currently no open positions (one-person sole proprietorship; no confirmed hiring).
 - Email: ${CONTACT_EMAIL}
-- WhatsApp: +91 8179299096 (also on /contact)
-- Founding team: ${founders}. More on /about
+- Phone / WhatsApp: ${CONTACT_PHONE_DISPLAY} (${CONTACT_WHATSAPP_URL})
+- About: /about
 - Blog: ${BLOG_POSTS.length} articles at /blog (list titles with links when users ask what blogs you have)
 ${socialLines}
-Never say you lack access to these links or that you cannot list blog posts.`;
+Never claim SOC 2, ISO 27001, HIPAA, or other unverified certifications. Never imply CLYKUR is an incorporated company, has multiple directors, a co-founder, a large engineering team, paid client case studies, or live commercial SaaS products. Never say you lack access to these links or that you cannot list blog posts.`;
 }
 
 const SOCIAL_QUESTION =
@@ -41,7 +57,7 @@ export function getSocialCanonicalChatResponse(): {
   extras: ChatMessageExtras;
 } {
   return {
-    text: `Here are Clykur's official profiles:
+    text: `Here are CLYKUR's official profiles:
 
 ${formatSocialLinksMarkdown()}
 

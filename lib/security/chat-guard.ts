@@ -35,41 +35,71 @@ const INJECTION_PATTERNS: RegExp[] = [
   /\bsystem\s*:\s*/i,
 ];
 
+function normalizeHost(value: string | undefined): string | null {
+  if (!value) return null;
+  const trimmed = value.trim();
+  if (!trimmed) return null;
+  try {
+    const url = /^https?:\/\//i.test(trimmed)
+      ? new URL(trimmed)
+      : new URL(`https://${trimmed}`);
+    return url.host.toLowerCase();
+  } catch {
+    return null;
+  }
+}
+
 export function isAllowedChatOrigin(req: Request): boolean {
   if (!CHAT_SECURITY.requireSameOrigin) return true;
 
-  const site = process.env.NEXT_PUBLIC_DOMAIN?.replace(/^https?:\/\//, "");
-  if (!site) return true;
+  const isProd = process.env.NODE_ENV === "production";
+  const allowedHosts = new Set<string>();
+
+  const configuredDomain = normalizeHost(process.env.NEXT_PUBLIC_DOMAIN);
+  const configuredSiteUrl = normalizeHost(process.env.NEXT_PUBLIC_SITE_URL);
+  for (const host of [configuredDomain, configuredSiteUrl]) {
+    if (!host) continue;
+    allowedHosts.add(host);
+    if (host.startsWith("www.")) {
+      allowedHosts.add(host.slice(4));
+    } else {
+      allowedHosts.add(`www.${host}`);
+    }
+  }
+
+  if (!isProd) {
+    allowedHosts.add("localhost:3000");
+    allowedHosts.add("127.0.0.1:3000");
+  }
+
+  // Fail closed in production when no canonical site host is configured.
+  if (isProd && allowedHosts.size === 0) {
+    return false;
+  }
 
   const origin = req.headers.get("origin");
   const referer = req.headers.get("referer");
-  const host = req.headers.get("host");
-
-  const allowedHosts = new Set([
-    site,
-    `www.${site}`,
-    `localhost:3000`,
-    "127.0.0.1:3000",
-  ]);
-
-  if (host && allowedHosts.has(host)) {
-    if (!origin && !referer) return true;
-  }
 
   const checkUrl = (url: string | null): boolean => {
     if (!url) return false;
     try {
       const u = new URL(url);
-      return allowedHosts.has(u.host);
+      if (isProd && u.protocol !== "https:") return false;
+      return allowedHosts.has(u.host.toLowerCase());
     } catch {
       return false;
     }
   };
 
-  if (checkUrl(origin) || checkUrl(referer)) return true;
-  if (host && allowedHosts.has(host) && !origin) return true;
+  if (origin) {
+    return checkUrl(origin);
+  }
+  if (referer) {
+    return checkUrl(referer);
+  }
 
-  return false;
+  // Reject browserless/missing Origin+Referer requests in production.
+  return !isProd;
 }
 
 export function parseChatRequestBody(body: unknown): ChatBodyParseResult {

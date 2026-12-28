@@ -4,7 +4,7 @@ import { cn } from "@/lib/utils";
 /** Flaticon bot icon (free license; attribution in chat footer). */
 export const CHATBOT_ICON_SRC = "/chatbot-bot.png";
 
-/** Tint icon to Clykur brand orange (#ff3b1f). */
+/** Tint icon to CLYKUR brand color (defined via --brand in app/globals.css). */
 export const chatBotIconOrangeClass =
   "brightness-0 saturate-100 [filter:brightness(0)_saturate(100%)_invert(36%)_sepia(93%)_saturate(4200%)_hue-rotate(353deg)_brightness(102%)_contrast(101%)]";
 

@@ -10,8 +10,8 @@ export const ecosystemVisualTypes = [
 export type EcosystemVisualType = (typeof ecosystemVisualTypes)[number];
 
 const inkM = "rgba(10,10,10,0.22)";
-const accent = "#ff3b1f";
-const accentSoft = "rgba(255,59,31,0.14)";
+const accent = "hsl(var(--brand))";
+const accentSoft = "rgba(var(--brand-rgb),0.14)";
 const label = "rgba(10,10,10,0.42)";
 
 function SvgLabel({
@@ -67,7 +67,7 @@ export function EcosystemVisual({
             aria-hidden
           />
           <div
-            className="absolute inset-0 bg-[radial-gradient(ellipse_80%_70%_at_70%_20%,rgba(255,59,31,0.07),transparent_55%)]"
+            className="absolute inset-0 bg-[radial-gradient(ellipse_80%_70%_at_70%_20%,rgba(var(--brand-rgb),0.07),transparent_55%)]"
             aria-hidden
           />
           <div
@@ -250,7 +250,7 @@ export function EcosystemVisual({
               rx="3"
               stroke={accent}
               strokeWidth="1.15"
-              fill="rgba(255,59,31,0.06)"
+              fill="rgba(var(--brand-rgb),0.06)"
             />
             <SvgLabel x="120" y="110">
               Data & integrations
@@ -399,7 +399,7 @@ export function EcosystemVisual({
 
 const archInk = "rgba(10,10,10,0.14)";
 const archInkFaint = "rgba(10,10,10,0.08)";
-const archAccent = "rgba(255,59,31,0.45)";
+const archAccent = "rgba(var(--brand-rgb),0.45)";
 const archInkFill = (a: number) => `rgba(10,10,10,${a})`;
 
 /** Portfolio tile wireframes: same metaphors as portfolio section. */
@@ -937,7 +937,7 @@ export function ServicesPipelineSvg({
           orient="auto"
           markerUnits="strokeWidth"
         >
-          <polygon points="0 0, 6 3, 0 6" fill="rgba(255,59,31,0.65)" />
+          <polygon points="0 0, 6 3, 0 6" fill="rgba(var(--brand-rgb),0.65)" />
         </marker>
       </defs>
       <rect
@@ -972,7 +972,7 @@ export function ServicesPipelineSvg({
         y1="44"
         x2="118"
         y2="44"
-        stroke="rgba(255,59,31,0.45)"
+        stroke="rgba(var(--brand-rgb),0.45)"
         strokeWidth="1.25"
         markerEnd={`url(#${m})`}
       />
@@ -982,15 +982,15 @@ export function ServicesPipelineSvg({
         width="88"
         height="56"
         rx="10"
-        stroke="rgba(255,59,31,0.4)"
+        stroke="rgba(var(--brand-rgb),0.4)"
         strokeWidth="1.35"
-        fill="rgba(255,59,31,0.06)"
+        fill="rgba(var(--brand-rgb),0.06)"
       />
       <text
         x="164"
         y="36"
         textAnchor="middle"
-        fill="rgba(255,59,31,0.75)"
+        fill="rgba(var(--brand-rgb),0.75)"
         style={{ fontSize: "7px", fontWeight: 700, letterSpacing: "0.12em" }}
       >
         CORE
@@ -1018,7 +1018,7 @@ export function ServicesPipelineSvg({
         y1="44"
         x2="234"
         y2="44"
-        stroke="rgba(255,59,31,0.45)"
+        stroke="rgba(var(--brand-rgb),0.45)"
         strokeWidth="1.25"
         markerEnd={`url(#${m})`}
       />
@@ -1080,15 +1080,15 @@ export function ProcessPipelineSvg() {
             cx={xs[i]}
             cy="26"
             r="14"
-            stroke={i === 2 ? "rgba(255,59,31,0.45)" : "rgba(10,10,10,0.14)"}
+            stroke={i === 2 ? "rgba(var(--brand-rgb),0.45)" : "rgba(10,10,10,0.14)"}
             strokeWidth={i === 2 ? "1.35" : "1"}
-            fill={i === 2 ? "rgba(255,59,31,0.07)" : "white"}
+            fill={i === 2 ? "rgba(var(--brand-rgb),0.07)" : "white"}
           />
           <text
             x={xs[i]}
             y="30"
             textAnchor="middle"
-            fill={i === 2 ? "rgba(255,59,31,0.9)" : "rgba(10,10,10,0.45)"}
+            fill={i === 2 ? "rgba(var(--brand-rgb),0.9)" : "rgba(10,10,10,0.45)"}
             style={{
               fontSize: "8.5px",
               fontWeight: 600,

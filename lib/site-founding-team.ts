@@ -9,23 +9,15 @@ export type FoundingTeamMember = {
   imagePosition?: string;
 };
 
+/** Public proprietor roster. CLYKUR is a one-person, founder-led sole proprietorship. */
 export const CLYKUR_FOUNDING_TEAM: FoundingTeamMember[] = [
   {
     id: "chandu-kalluru",
     name: "Chandu Kalluru",
-    role: "Founder",
+    role: "Founder & Proprietor",
     linkedIn: "https://www.linkedin.com/in/chandu-kalluru/",
     imageSrc: "/images/founding-team/chandu-kalluru.jpg",
-    imageAlt: "Chandu Kalluru, Founder of Clykur",
+    imageAlt: "Chandu Kalluru, Founder and Proprietor of CLYKUR",
     imagePosition: "center 22%",
-  },
-  {
-    id: "karthik-naramala",
-    name: "Karthik Naramala",
-    role: "Co-founder",
-    linkedIn: "https://www.linkedin.com/in/venkata-karthik-naramala/",
-    imageSrc: "/images/founding-team/karthik-naramala.jpg",
-    imageAlt: "Karthik Naramala, Co-founder of Clykur",
-    imagePosition: "center 8%",
   },
 ];

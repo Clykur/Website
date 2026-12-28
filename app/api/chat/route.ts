@@ -29,7 +29,11 @@ import {
   parseChatRequestBody,
 } from "@/lib/security/chat-guard";
 import { verifyTurnstileToken } from "@/lib/security/turnstile";
-import { isOversizedApiBody } from "@/lib/security/api-request-limits";
+import {
+  PayloadTooLargeError,
+  isOversizedApiBody,
+  readJsonWithLimit,
+} from "@/lib/security/api-request-limits";
 
 export const maxDuration = 30;
 export const runtime = "nodejs";
@@ -51,11 +55,11 @@ export async function POST(req: Request) {
     const apiKey = process.env.GOOGLE_GENERATIVE_AI_API_KEY;
     if (!apiKey) {
       console.error("[Chat API] Missing GOOGLE_GENERATIVE_AI_API_KEY");
-      return new Response("API configuration error", { status: 500 });
+      return new Response("Service unavailable", { status: 503 });
     }
 
     const clientKey = getChatClientKey(req);
-    const rate = await limitChatRequest(clientKey);
+    const rate = await limitChatRequest(clientKey, req);
     if (!rate.ok) {
       return staticAssistantUIMessageResponse(
         sanitizeAssistantCopy(rateLimitUserMessage(rate.reason)),
@@ -64,8 +68,11 @@ export async function POST(req: Request) {
 
     let body: unknown;
     try {
-      body = await req.json();
-    } catch {
+      body = await readJsonWithLimit(req);
+    } catch (err) {
+      if (err instanceof PayloadTooLargeError) {
+        return new Response("Payload too large", { status: 413 });
+      }
       return new Response("Invalid JSON", { status: 400 });
     }
 
@@ -84,7 +91,7 @@ export async function POST(req: Request) {
     if (looksLikePromptInjection(userQuestion)) {
       return staticAssistantUIMessageResponse(
         sanitizeAssistantCopy(
-          "I can only answer questions about Clykur. Try [Services](/services), [Process](/process), or [Contact](/contact).",
+          "I can only answer questions about CLYKUR. Try [Services](/services), [Process](/process), or [Contact](/contact).",
         ),
       );
     }
@@ -158,7 +165,14 @@ export async function POST(req: Request) {
         );
       }
     } else if (parsed.turnstileToken) {
-      await verifyTurnstileToken(parsed.turnstileToken);
+      const ok = await verifyTurnstileToken(parsed.turnstileToken);
+      if (!ok) {
+        return staticAssistantUIMessageResponse(
+          sanitizeAssistantCopy(
+            "Verification failed. Please refresh the chat panel or use [Contact](/contact).",
+          ),
+        );
+      }
     }
 
     const llmRate = await limitChatLlmRequest(clientKey);

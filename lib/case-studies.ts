@@ -21,8 +21,8 @@ export type CaseStudy = {
     attribution: string;
   };
   projectUrl?: string;
-  featuredImage: string;
-  featuredImageAlt: string;
+  featuredImage?: string;
+  featuredImageAlt?: string;
   featured?: boolean;
   seoTitle: string;
   seoDescription: string;
@@ -33,7 +33,7 @@ const SERVICE_PATH: Record<string, string> = {
   "web-development": "/services/web-development",
   "product-engineering": "/services/product-engineering",
   "ui-ux-design": "/services/ui-ux-design",
-  "mvp-development": "/services/mvp-development",
+  "mvp-development": "/services/startup-mvp-development",
   "mobile-app-development": "/services/mobile-app-development",
 };
 
@@ -43,9 +43,9 @@ export function getServiceHref(slug: string): string {
 
 export const CASE_STUDIES: CaseStudy[] = [
   {
-    title: "Enterprise SaaS design system rollout",
+    title: "Enterprise SaaS design system architecture",
     slug: "enterprise-saas-design-system",
-    client: "Enterprise SaaS (NDA)",
+    client: "Internal reference architecture",
     industry: "SaaS",
     services: ["Web development", "Product engineering", "UI/UX design"],
     serviceSlugs: ["web-development", "product-engineering", "ui-ux-design"],
@@ -57,39 +57,32 @@ export const CASE_STUDIES: CaseStudy[] = [
       "Next.js",
     ],
     challenge:
-      "A multi-surface design system had to become a scalable React application without blocking feature squads or introducing visual drift across the product.",
+      "Multi-surface web products often struggle to turn a growing design system into a scalable React application without blocking feature work or introducing visual drift.",
     solution:
-      "Clykur introduced a token-backed component library, phased migration behind feature flags, and visual regression on revenue-critical flows.",
+      "A token-backed component library approach, phased migration behind feature flags, and visual regression checks on critical flows.",
     implementation: [
-      "Audited Figma libraries and mapped components to a prioritized build order.",
-      "Shipped foundational primitives and layout shells with documented usage.",
-      "Migrated high-traffic surfaces incrementally with QA sign-off per release.",
-      "Established Storybook and acceptance criteria tied to WCAG-oriented patterns.",
+      "Audit Figma libraries and map components to a prioritized build order.",
+      "Ship foundational primitives and layout shells with documented usage.",
+      "Migrate high-traffic surfaces incrementally with QA sign-off per release.",
+      "Establish Storybook and acceptance criteria tied to accessibility-oriented patterns.",
     ],
     results:
-      "Teams shipped new UI faster with fewer review cycles, and stakeholders saw consistent branding across web surfaces.",
+      "Demonstrates a maintainable component-library structure designed to keep web surfaces consistent and easier to extend.",
     metrics: [
-      { label: "UI delivery speed", value: "~40% faster feature UI" },
-      { label: "Surfaces unified", value: "Core product + marketing" },
-      { label: "Regression coverage", value: "Critical flows automated" },
+      { label: "Type", value: "Reference architecture" },
+      { label: "Surfaces covered", value: "Product + marketing" },
+      { label: "Structure", value: "Token-backed system" },
     ],
-    testimonial: {
-      quote:
-        "We finally had a system our engineers could extend without reinventing buttons every sprint.",
-      attribution: "Product engineering lead",
-    },
-    featuredImage: "/client-works/greylabs-ai.webp",
-    featuredImageAlt: "Enterprise SaaS interface rollout by Clykur",
     featured: true,
-    seoTitle: "Enterprise SaaS Design System Case Study | Clykur",
+    seoTitle: "SaaS Design System Architecture Case Study",
     seoDescription:
-      "How Clykur rolled out a scalable React design system for an enterprise SaaS product with faster delivery and consistent UI.",
+      "How CLYKUR approaches scalable React design system architecture for multi-surface SaaS products.",
     datePublished: "2025-11-01",
   },
   {
-    title: "E-commerce marketplace frontend",
+    title: "E-commerce marketplace frontend architecture",
     slug: "ecommerce-marketplace-frontend",
-    client: "Marketplace brand (NDA)",
+    client: "Internal reference architecture",
     industry: "Retail",
     services: ["Web development", "UI/UX design"],
     serviceSlugs: ["web-development", "ui-ux-design"],
@@ -100,96 +93,217 @@ export const CASE_STUDIES: CaseStudy[] = [
       "Accessibility testing",
     ],
     challenge:
-      "High-traffic catalog, filters, and checkout needed pixel fidelity, fast LCP, and accessible patterns under real launch load.",
+      "Catalogs, filters, and checkout flows require responsive layout fidelity, fast image delivery, and keyboard-accessible patterns across devices.",
     solution:
-      "Responsive component architecture, optimized media pipelines, and checkout flows validated against accessibility checkpoints.",
+      "Responsive component architecture, optimized AVIF/WebP media pipelines, and checkout flows structured around accessibility checkpoints.",
     implementation: [
-      "Built listing, filter, and PDP components aligned to the approved design system.",
-      "Tuned image delivery and lazy loading for catalog performance.",
-      "Ran keyboard and screen-reader passes on checkout before go-live.",
-      "Load-tested critical paths ahead of the marketing launch window.",
+      "Build listing, filter, and PDP components aligned to an approved design system.",
+      "Tune image delivery and lazy loading for catalog performance.",
+      "Run keyboard and screen-reader checks on checkout before release.",
+      "Profile critical paths ahead of launch windows.",
     ],
     results:
-      "The storefront held up under launch traffic with smooth UX on mobile and desktop.",
+      "Outlines a clean storefront architecture focused on responsive UX, accessible checkout, and media optimization.",
     metrics: [
-      { label: "Launch traffic", value: "Stable under peak load" },
-      { label: "Checkout", value: "WCAG-oriented patterns" },
+      { label: "Type", value: "Reference architecture" },
+      { label: "Checkout", value: "Accessibility-oriented" },
       { label: "Media", value: "AVIF/WebP delivery" },
     ],
-    featuredImage: "/client-works/elevatum.webp",
-    featuredImageAlt: "E-commerce marketplace frontend case study",
     featured: true,
-    seoTitle: "E-commerce Marketplace Frontend Case Study | Clykur",
+    seoTitle: "E-commerce Marketplace Frontend Case Study",
     seoDescription:
-      "Clykur delivered a high-performance marketplace frontend with accessible checkout and launch-ready performance.",
+      "How CLYKUR structures responsive marketplace frontends with accessible checkout and optimized media delivery.",
     datePublished: "2025-10-15",
   },
   {
     title: "Yogisthaan Cafe digital experience",
     slug: "yogisthaan-cafe-website",
-    client: "Yogisthaan Cafe",
+    client: "Internal build",
     industry: "Hospitality",
     services: ["Web development", "UI/UX design"],
     serviceSlugs: ["web-development", "ui-ux-design"],
     technologies: ["Next.js", "React", "Tailwind CSS"],
     challenge:
-      "The cafe needed a calm, premium web presence that communicated sanctuary and wellness while staying fast on mobile.",
+      "Designing a calm, editorial cafe web experience that communicates sanctuary and wellness while staying fast on mobile.",
     solution:
-      "A narrative-led marketing site with strong typography, photography hierarchy, and performance-tuned delivery.",
+      "An in-house narrative-led site with strong typography, photography hierarchy, and responsive delivery.",
     implementation: [
       "Translated brand mood into layout, spacing, and motion restraint.",
       "Built responsive pages for menu, story, and visit information.",
-      "Integrated analytics-ready structure for future campaigns.",
-      "Deployed on a reliable edge-friendly hosting stack.",
+      "Structured metadata and performance-friendly image handling.",
+      "Deployed on an edge-friendly hosting stack.",
     ],
     results:
-      "A live site that matches the in-store experience and supports discovery from search and social.",
+      "A live internal build demonstrating hospitality branding, mobile-first layout, and editorial typography.",
     metrics: [
-      { label: "Delivery", value: "Production launch" },
+      { label: "Type", value: "Internal build" },
       { label: "Focus", value: "Mobile-first UX" },
-      { label: "Brand", value: "Wellness positioning" },
+      { label: "Domain", value: "Hospitality & wellness" },
     ],
     projectUrl: "https://yogisthaancafe.clykur.com",
     featuredImage: "/client-works/yogisthaan-cafe.webp",
-    featuredImageAlt: "Yogisthaan Cafe website hero",
+    featuredImageAlt: "Yogisthaan Cafe internal build website preview",
     featured: true,
-    seoTitle: "Yogisthaan Cafe Website Case Study | Clykur",
+    seoTitle: "Yogisthaan Cafe Digital Experience Build",
     seoDescription:
-      "Clykur designed and built the Yogisthaan Cafe marketing website for hospitality and wellness branding.",
+      "An internal Next.js build by CLYKUR exploring hospitality and wellness web design.",
     datePublished: "2025-07-12",
   },
   {
-    title: "Live collaboration workspace",
+    title: "Live collaboration workspace architecture",
     slug: "live-collaboration-workspace",
-    client: "Collaboration SaaS (NDA)",
+    client: "Internal reference architecture",
     industry: "SaaS",
     services: ["Web development", "Product engineering"],
     serviceSlugs: ["web-development", "product-engineering"],
     technologies: ["React", "WebSockets", "CRDT", "TypeScript"],
     challenge:
-      "Real-time presence, cursors, and document updates had to feel instant without data loss when networks fluctuated.",
+      "Real-time presence, cursors, and document updates need clear sync and conflict states when network connections fluctuate.",
     solution:
-      "CRDT-backed synchronization, payload batching, and UX that always showed sync and conflict state clearly.",
+      "CRDT-backed synchronization patterns, payload batching, and explicit UI feedback for sync and reconnection states.",
     implementation: [
-      "Prototyped sync strategy with the client's backend team.",
-      "Built presence indicators and optimistic UI with safe rollback.",
-      "Stress-tested concurrent editors in staging.",
-      "Documented operational limits and monitoring hooks.",
+      "Define sync strategy and state boundaries cleanly with backend services.",
+      "Build presence indicators and optimistic UI with safe rollback paths.",
+      "Test concurrent editor behavior in staging environments.",
+      "Document operational limits and monitoring hooks.",
     ],
     results:
-      "Users reported reliable collaboration with fewer sync-related support tickets after launch.",
+      "Details a resilient real-time frontend architecture designed for predictable state handling during network drops.",
     metrics: [
-      { label: "Update latency", value: "Sub-second in testing" },
-      { label: "Support load", value: "Fewer sync tickets" },
+      { label: "Type", value: "Reference architecture" },
+      { label: "State model", value: "Optimistic + rollback" },
       { label: "Architecture", value: "CRDT + WebSockets" },
     ],
-    featuredImage: "/client-works/phygitall-library.webp",
-    featuredImageAlt: "Live collaboration workspace interface",
     featured: false,
-    seoTitle: "Live Collaboration Workspace Case Study | Clykur",
+    seoTitle: "Live Collaboration Workspace Architecture Study",
     seoDescription:
-      "How Clykur engineered a real-time collaboration workspace with CRDT sync and clear user feedback.",
+      "How CLYKUR approaches real-time collaboration interfaces with CRDT sync and explicit state feedback.",
     datePublished: "2025-05-10",
+  },
+  {
+    title: "Market-aware Next.js platform & switching architecture",
+    slug: "market-aware-nextjs-platform",
+    client: "Internal build",
+    industry: "Web Platform",
+    services: ["Web development", "Product engineering", "UI/UX design"],
+    serviceSlugs: ["web-development", "product-engineering", "ui-ux-design"],
+    technologies: ["Next.js", "TypeScript", "Tailwind CSS", "Canvas API"],
+    challenge:
+      "Serving India and international visitors from one codebase requires consistent server-rendered market context, matching INR/USD enquiry qualification, and smooth switching without duplicating routes.",
+    solution:
+      "Edge proxy header and cookie resolution for SSR parity, centralized market configuration, fail-closed opt-in analytics consent, and a Retina-scaled canvas transition between markets.",
+    implementation: [
+      "Centralized market config for India (INR) and Global (USD outside India) without duplicated route trees.",
+      "Forwarded market context through Next.js 16 proxy headers so SSR HTML and client UI never mismatch.",
+      "Configured high-resolution AVIF/WebP image breakpoints and exact aspect-ratio hero banners.",
+      "Implemented fail-closed analytics gating and privacy-scrubbed error reporting.",
+    ],
+    results:
+      "Powers CLYKUR's live India-first and international market experience from a single maintainable repository.",
+    metrics: [
+      { label: "Type", value: "Internal build" },
+      { label: "Markets", value: "India + outside India" },
+      { label: "Privacy", value: "Opt-in analytics only" },
+    ],
+    projectUrl: "https://www.clykur.com",
+    featured: true,
+    seoTitle: "Market-Aware Next.js Platform Architecture",
+    seoDescription:
+      "How CLYKUR engineered one India-first and international Next.js platform with SSR market context and opt-in privacy.",
+    datePublished: "2026-12-28",
+  },
+  {
+    title: "Grounded RAG knowledge assistant architecture",
+    slug: "grounded-rag-knowledge-assistant",
+    client: "Internal reference architecture",
+    industry: "AI & Search",
+    services: ["Product engineering", "Web development"],
+    serviceSlugs: ["product-engineering", "web-development"],
+    technologies: ["Next.js", "TypeScript", "Gemini API", "Supabase pgvector", "Upstash Redis"],
+    challenge:
+      "Public website assistants often hallucinate unsupported policies, invent pricing, or expose endpoints to abuse and oversized requests when left unguarded.",
+    solution:
+      "Retrieval-augmented generation anchored to verified site sources, strict scope checks, server-side origin validation, chunked body-size caps, and Upstash rate limiting with safe fallbacks.",
+    implementation: [
+      "Indexed approved canonical documents into vector embeddings with strict source separation.",
+      "Added pre-LLM scope guards and explicit human escalation links for out-of-scope or missing facts.",
+      "Hardened API routes with production origin validation, Turnstile verification hooks, and stream byte limits.",
+      "Designed clear fallback responses when upstream model quotas or credentials are unavailable.",
+    ],
+    results:
+      "Demonstrates a bounded, safety-minded assistant architecture that stays grounded in verified business facts.",
+    metrics: [
+      { label: "Type", value: "Reference architecture" },
+      { label: "Grounding", value: "Verified docs only" },
+      { label: "Protection", value: "Rate limit + origin checks" },
+    ],
+    featured: false,
+    seoTitle: "Grounded RAG Knowledge Assistant Architecture",
+    seoDescription:
+      "Architecture notes for building bounded, rate-limited RAG assistants grounded in verified business content.",
+    datePublished: "2026-12-10",
+  },
+  {
+    title: "B2B client & approval portal architecture",
+    slug: "b2b-client-approval-portal",
+    client: "Internal reference architecture",
+    industry: "Operations",
+    services: ["Product engineering", "Web development", "UI/UX design"],
+    serviceSlugs: ["product-engineering", "web-development", "ui-ux-design"],
+    technologies: ["Next.js", "PostgreSQL", "Supabase", "TypeScript", "Zod"],
+    challenge:
+      "Replacing email threads and spreadsheets for approvals and file handoffs requires strict role boundaries, safe private uploads, and clear auditability across internal and external users.",
+    solution:
+      "Server-enforced role-based access control, magic-byte file signature checks, private storage buckets with short-lived signed download URLs, and structured status histories.",
+    implementation: [
+      "Modeled tenant, role, request, approval event, and attachment entities in PostgreSQL.",
+      "Validated uploads by actual file signature rather than trusting client-supplied MIME types.",
+      "Added orphan storage cleanup when downstream database or notification steps fail.",
+      "Escaped all user-submitted content before rendering HTML email notifications.",
+    ],
+    results:
+      "Provides a secure blueprint for operational client, vendor, and internal approval portals.",
+    metrics: [
+      { label: "Type", value: "Reference architecture" },
+      { label: "Uploads", value: "Private + signed URLs" },
+      { label: "Access", value: "Server-side RBAC" },
+    ],
+    featured: false,
+    seoTitle: "B2B Client & Approval Portal Architecture",
+    seoDescription:
+      "How to architect secure B2B client portals with RBAC, validated private uploads, and clean audit trails.",
+    datePublished: "2026-11-18",
+  },
+  {
+    title: "Timezone-safe appointment booking workflow",
+    slug: "appointment-booking-platform-architecture",
+    client: "Internal reference architecture",
+    industry: "Healthcare",
+    services: ["Web development", "Product engineering", "Mobile app development"],
+    serviceSlugs: ["web-development", "product-engineering", "mobile-app-development"],
+    technologies: ["Next.js", "PostgreSQL", "TypeScript", "Tailwind CSS"],
+    challenge:
+      "Service and clinic booking flows break when double-bookings race under concurrent traffic, slots ignore user time zones, or mobile rescheduling feels clunky.",
+    solution:
+      "Database-enforced slot uniqueness with transactional reservations, UTC storage rendered cleanly in local time zones (including IST), and a compact mobile-first booking flow.",
+    implementation: [
+      "Stored all timestamps in UTC with explicit provider schedule timezone rules.",
+      "Enforced constraint-level conflict prevention inside database transactions rather than UI-only locks.",
+      "Designed accessible, touch-friendly slot picking and reschedule links for mobile browsers.",
+      "Separated notification dispatch cleanly so email or WhatsApp reminders stay decoupled.",
+    ],
+    results:
+      "Outlines a reliable booking foundation suited for clinics, consultancies, and service businesses.",
+    metrics: [
+      { label: "Type", value: "Reference architecture" },
+      { label: "Consistency", value: "Transactional locking" },
+      { label: "Mobile UX", value: "Touch-first scheduling" },
+    ],
+    featured: false,
+    seoTitle: "Timezone-Safe Appointment Booking Architecture",
+    seoDescription:
+      "Engineering blueprint for conflict-free appointment booking with UTC storage, transactional locking, and mobile UX.",
+    datePublished: "2026-10-02",
   },
 ];
 
@@ -206,7 +320,7 @@ export function getCaseStudySlugs(): string[] {
 }
 
 export function getFeaturedCaseStudies(): CaseStudy[] {
-  return CASE_STUDIES.filter((s) => s.featured);
+  return CASE_STUDIES.filter((s) => s.featured).slice(0, 2);
 }
 
 export function getRelatedCaseStudies(slug: string, limit = 3): CaseStudy[] {

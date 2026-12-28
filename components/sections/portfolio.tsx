@@ -52,7 +52,7 @@ type Item = (typeof portfolioItems)[number];
 
 const archInk = "rgba(10,10,10,0.14)";
 const archInkFaint = "rgba(10,10,10,0.08)";
-const archAccent = "rgba(255,59,31,0.45)";
+const archAccent = "rgba(var(--brand-rgb),0.45)";
 const archInkFill = (a: number) => `rgba(10,10,10,${a})`;
 
 /**
@@ -637,7 +637,7 @@ function PortfolioVisual({ index }: { index: number }) {
       />
 
       <motion.div
-        className="absolute -right-6 -top-8 h-[min(55%,220px)] w-[min(70%,280px)] rounded-full bg-[#ff3b1f]/[0.14] blur-3xl"
+        className="absolute -right-6 -top-8 h-[min(55%,220px)] w-[min(70%,280px)] rounded-full bg-brand/[0.14] blur-3xl"
         animate={
           staticAmbient
             ? false
@@ -661,7 +661,7 @@ function PortfolioVisual({ index }: { index: number }) {
         aria-hidden
       />
       <motion.div
-        className="absolute left-1/2 top-1/2 h-[min(90%,320px)] w-[min(90%,400px)] -translate-x-1/2 -translate-y-1/2 rounded-full bg-gradient-to-tr from-[#ff3b1f]/[0.07] via-transparent to-foreground/[0.04] blur-2xl"
+        className="absolute left-1/2 top-1/2 h-[min(90%,320px)] w-[min(90%,400px)] -translate-x-1/2 -translate-y-1/2 rounded-full bg-gradient-to-tr from-brand/[0.07] via-transparent to-foreground/[0.04] blur-2xl"
         animate={
           staticAmbient
             ? false
@@ -680,7 +680,7 @@ function PortfolioVisual({ index }: { index: number }) {
         className="pointer-events-none absolute -inset-[40%] opacity-[0.55]"
         style={{
           background:
-            "linear-gradient(105deg, transparent 35%, rgba(255,255,255,0.5) 48%, rgba(255,59,31,0.06) 52%, transparent 65%)",
+            "linear-gradient(105deg, transparent 35%, rgba(255,255,255,0.5) 48%, rgba(var(--brand-rgb),0.06) 52%, transparent 65%)",
         }}
         animate={staticAmbient ? { x: "0%" } : { x: ["-20%", "25%", "-20%"] }}
         transition={{
@@ -693,7 +693,7 @@ function PortfolioVisual({ index }: { index: number }) {
 
       {phase === 0 && (
         <div
-          className="absolute inset-0 opacity-[0.5] [background-image:linear-gradient(135deg,transparent_46%,rgba(255,59,31,0.08)_48%,transparent_50%),linear-gradient(-45deg,transparent_46%,rgba(10,10,10,0.045)_48%,transparent_50%)] [background-size:13px_13px]"
+          className="absolute inset-0 opacity-[0.5] [background-image:linear-gradient(135deg,transparent_46%,rgba(var(--brand-rgb),0.08)_48%,transparent_50%),linear-gradient(-45deg,transparent_46%,rgba(10,10,10,0.045)_48%,transparent_50%)] [background-size:13px_13px]"
           aria-hidden
         />
       )}
@@ -711,7 +711,7 @@ function PortfolioVisual({ index }: { index: number }) {
       )}
 
       <div
-        className="absolute inset-0 bg-[radial-gradient(ellipse_100%_80%_at_50%_100%,rgba(255,59,31,0.1),transparent_62%)]"
+        className="absolute inset-0 bg-[radial-gradient(ellipse_100%_80%_at_50%_100%,rgba(var(--brand-rgb),0.1),transparent_62%)]"
         aria-hidden
       />
 
@@ -738,7 +738,7 @@ function PortfolioVisual({ index }: { index: number }) {
 
 function portfolioArticleClass(featured?: boolean) {
   return cn(
-    "group relative flex h-full min-h-0 flex-col overflow-hidden rounded-2xl border border-foreground/[0.07] bg-white shadow-[0_1px_0_rgba(255,255,255,0.9)_inset,0_20px_50px_-28px_rgba(10,10,10,0.12)] transition-shadow duration-500 hover:shadow-[0_1px_0_rgba(255,255,255,0.95)_inset,0_28px_60px_-24px_rgba(255,59,31,0.12)]",
+    "group relative flex h-full min-h-0 flex-col overflow-hidden rounded-2xl border border-foreground/[0.07] bg-white shadow-[0_1px_0_rgba(255,255,255,0.9)_inset,0_20px_50px_-28px_rgba(10,10,10,0.12)] transition-shadow duration-500 hover:shadow-[0_1px_0_rgba(255,255,255,0.95)_inset,0_28px_60px_-24px_rgba(var(--brand-rgb),0.12)]",
     featured && "min-h-[300px] lg:min-h-0",
   );
 }
@@ -780,13 +780,13 @@ function PortfolioCardContent({
           featured && "lg:w-[44%] lg:justify-center lg:py-8",
         )}
       >
-        <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.22em] text-[#ff3b1f]/90">
+        <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.22em] text-brand/90">
           {item.category}
         </p>
         <h3 className="font-poppins text-lg font-medium leading-snug tracking-[-0.02em] text-foreground md:text-xl">
           {item.title}
         </h3>
-        <p className="mt-3 line-clamp-2 text-[13px] leading-relaxed text-foreground/48 md:line-clamp-3 md:text-[14px]">
+        <p className="mt-3 line-clamp-2 text-[13px] leading-relaxed text-foreground/[0.48] md:line-clamp-3 md:text-[14px]">
           {item.description}
         </p>
       </div>
@@ -855,7 +855,7 @@ const PortfolioInteractiveCardDesktop = memo(
       setTilt({ x: 0, y: 0 });
     }, [mx, my]);
 
-    const spotlight = useMotionTemplate`radial-gradient(520px circle at ${mx}% ${my}%, rgba(255, 59, 31, 0.2), transparent 55%)`;
+    const spotlight = useMotionTemplate`radial-gradient(520px circle at ${mx}% ${my}%, rgba(var(--brand-rgb), 0.2), transparent 55%)`;
 
     return (
       <div className={cn("[perspective:1100px] h-full min-h-0", gridClassName)}>
@@ -918,7 +918,7 @@ export function Portfolio() {
       aria-labelledby="portfolio-heading"
     >
       <div
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_100%_60%_at_50%_-20%,rgba(255,59,31,0.06),transparent_50%)]"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_100%_60%_at_50%_-20%,rgba(var(--brand-rgb),0.06),transparent_50%)]"
         aria-hidden
       />
       <div
@@ -926,16 +926,16 @@ export function Portfolio() {
         aria-hidden
       />
 
-      <ScrollReveal className="clykur-story-shell relative z-10 max-w-6xl">
+      <ScrollReveal className="clykur-story-shell relative z-10">
         <header data-reveal-item className="mb-14 md:mb-20">
           <div className="flex flex-col gap-10 lg:flex-row lg:items-end lg:justify-between lg:gap-12">
             <div className="max-w-2xl">
               <div className="mb-5 flex items-center gap-4">
                 <span
-                  className="h-px w-12 shrink-0 bg-gradient-to-r from-[#ff3b1f] to-[#ff3b1f]/0"
+                  className="h-px w-12 shrink-0 bg-gradient-to-r from-brand to-brand/0"
                   aria-hidden
                 />
-                <p className="text-[10px] font-semibold uppercase tracking-[0.28em] text-foreground/42">
+                <p className="text-[10px] font-semibold uppercase tracking-[0.28em] text-foreground/[0.42]">
                   Work samples
                 </p>
               </div>
@@ -945,7 +945,7 @@ export function Portfolio() {
               >
                 Portfolio
               </h2>
-              <p className="mt-5 max-w-xl text-[15px] leading-[1.75] text-foreground/48 md:text-base">
+              <p className="mt-5 max-w-xl text-[15px] leading-[1.75] text-foreground/[0.48] md:text-base">
                 Motion, light, and depth do the heavy lifting. You get the feel
                 of our craft first. Copy stays tight because the work speaks for
                 itself.
@@ -958,7 +958,7 @@ export function Portfolio() {
                   strokeWidth={1.5}
                   aria-hidden
                 />
-                <p className="text-[12.5px] leading-relaxed text-foreground/48">
+                <p className="text-[12.5px] leading-relaxed text-foreground/[0.48]">
                   We honor every NDA. What you see here is how we work category,
                   scope, and outcome without naming clients.
                 </p>

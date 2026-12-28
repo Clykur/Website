@@ -63,11 +63,15 @@ export function getChatClientKey(req: Request): string {
   const forwarded = req.headers.get("x-forwarded-for");
   const realIp = req.headers.get("x-real-ip");
   const ip = forwarded?.split(",")[0]?.trim() || realIp?.trim() || "127.0.0.1";
+  return `ip:${ip}`;
+}
+
+function getChatBurstKey(req: Request, ipKey: string): string {
   const session = req.headers.get("x-chat-session");
   if (session && /^[a-zA-Z0-9_-]{8,64}$/.test(session)) {
-    return `${ip}:s:${session}`;
+    return `${ipKey}:s:${session}`;
   }
-  return `ip:${ip}`;
+  return ipKey;
 }
 
 async function limitWithUpstash(
@@ -94,27 +98,52 @@ async function limitWithUpstash(
 
 export async function limitChatRequest(
   clientKey: string,
+  req?: Request,
 ): Promise<ChatRateLimitResult> {
-  const burstUpstash = await limitWithUpstash(burstLimiter, clientKey);
+  // Always enforce hourly limit strictly on IP key so rotating x-chat-session cannot bypass limits.
+  const burstKey = req ? getChatBurstKey(req, clientKey) : clientKey;
+  const burstUpstash = await limitWithUpstash(burstLimiter, burstKey);
   if (burstUpstash === false) {
+    return { ok: false, source: "upstash", reason: "burst" };
+  }
+  const ipBurstUpstash =
+    burstKey !== clientKey
+      ? await limitWithUpstash(burstLimiter, clientKey)
+      : burstUpstash;
+  if (ipBurstUpstash === false) {
     return { ok: false, source: "upstash", reason: "burst" };
   }
   const hourlyUpstash = await limitWithUpstash(hourlyLimiter, clientKey);
   if (hourlyUpstash === false) {
     return { ok: false, source: "upstash", reason: "hourly" };
   }
-  if (burstUpstash === true && hourlyUpstash === true) {
+  if (
+    burstUpstash === true &&
+    ipBurstUpstash === true &&
+    hourlyUpstash === true
+  ) {
     return { ok: true, source: "upstash" };
   }
 
   const burstOk = memorySlidingLimit(
     memoryBurst,
-    clientKey,
+    burstKey,
     CHAT_SECURITY.memoryBurstPerMinute,
     60_000,
   );
   if (!burstOk) {
     return { ok: false, source: "memory", reason: "burst" };
+  }
+  if (burstKey !== clientKey) {
+    const ipBurstOk = memorySlidingLimit(
+      memoryBurst,
+      clientKey,
+      CHAT_SECURITY.memoryBurstPerMinute,
+      60_000,
+    );
+    if (!ipBurstOk) {
+      return { ok: false, source: "memory", reason: "burst" };
+    }
   }
   const hourlyOk = memorySlidingLimit(
     memoryHourly,

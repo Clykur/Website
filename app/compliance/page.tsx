@@ -10,17 +10,16 @@ import { LEGAL_ENTITY, LEGAL_MAILTO } from "@/lib/legal-entity";
 import { buildPageMetadata } from "@/lib/seo/metadata";
 import {
   breadcrumbSchema,
-  organizationSchema,
   webPageSchemaFromPath,
 } from "@/lib/seo/schemas";
 
 const PATH = "/compliance";
-const UPDATED = "16 April 2026";
+const UPDATED = "29 December 2026";
 
 export const metadata = buildPageMetadata({
   title: "Compliance",
   description:
-    "Clykur compliance overview: company registration, Udyam MSME, data protection, confidentiality, contracting, and international client practices.",
+    "CLYKUR compliance overview: sole-proprietorship identity, Udyam MSME registration, GST distinction, data protection, contracting, and international client practices.",
   path: PATH,
 });
 
@@ -31,11 +30,10 @@ const breadcrumbs = [
 
 export default function CompliancePage() {
   const schemas = [
-    organizationSchema(),
     webPageSchemaFromPath({
       title: "Compliance",
       description:
-        "Clykur compliance, regulatory, and procurement information for clients in India and internationally.",
+        "CLYKUR compliance, regulatory, and procurement information for clients in India and internationally.",
       path: PATH,
     }),
     breadcrumbSchema(breadcrumbs),
@@ -52,127 +50,157 @@ export default function CompliancePage() {
       ))}
       <TrustPageView
         title="Compliance"
-        introSummary="Transparency for procurement, finance, and legal review when you work with Clykur."
-        intro="This page summarises how we identify our business, handle tax and MSME registration, protect data, and contract with clients in India and abroad. It supplements our Terms, Privacy Policy, and Engagement Terms."
+        introSummary="Transparent business identity, registrations, data-protection posture, and contracting standards for procurement and legal review."
+        intro="This page summarises how CLYKUR identifies its sole proprietorship, distinguishes Udyam MSME registration from GST registration, approaches Indian and international data-protection laws, and contracts with clients. It supplements our Terms & Conditions, Privacy Policy, and Engagement Terms."
         lastUpdated={UPDATED}
         showEntityTop
       >
-        <LegalSection id="company" title="Company information">
+        <LegalSection id="company" title="Business identity">
           <p className={legalPClass}>
-            <strong className="text-foreground/78">
-              {LEGAL_ENTITY.legalName}
+            <strong className="text-foreground/[0.78]">
+              {LEGAL_ENTITY.tradeName}
             </strong>{" "}
-            ({LEGAL_ENTITY.tradeName}) is a micro enterprise registered under
-            India&apos;s Udyam scheme, with major activity in{" "}
-            {LEGAL_ENTITY.majorActivity.toLowerCase()}. Our registered office is
-            in {LEGAL_ENTITY.jurisdiction}.
+            is a trade name operated as a one-person, founder-led Indian sole
+            proprietorship by{" "}
+            <strong className="text-foreground/[0.78]">
+              {LEGAL_ENTITY.legalName}
+            </strong>
+            . It is classified as a{" "}
+            {LEGAL_ENTITY.enterpriseType.toLowerCase()} enterprise under
+            India&apos;s Udyam MSME framework, with major activity in{" "}
+            {LEGAL_ENTITY.majorActivity.toLowerCase()}. Public location:{" "}
+            {LEGAL_ENTITY.publicLocation}.
           </p>
           <p className={legalPClass}>
-            Formal contracting, invoicing, and notices use the entity details
-            shown in our legal entity disclosure on this site and on signed
-            statements of work.
+            CLYKUR is not an incorporated private limited company or LLP, and
+            maintains no foreign subsidiaries or offices outside India. Full
+            contracting and notice particulars are confirmed in writing prior to
+            each engagement.
           </p>
         </LegalSection>
 
         <hr className={legalDividerClass} />
 
-        <LegalSection id="regulatory" title="Regulatory information">
+        <LegalSection id="regulatory" title="Regulatory framework and scope">
           <p className={legalPClass}>
-            We operate under applicable Indian commercial, tax, labour, and
-            information-technology laws. Engagements are documented in writing
-            (statement of work, order form, or master agreement) with clear
-            scope, fees, and acceptance criteria.
+            CLYKUR operates under applicable Indian commercial, tax, contract,
+            intellectual-property, and information-technology laws (including
+            the Indian Contract Act, 1872, Copyright Act, 1957, Information
+            Technology Act, 2000, and MSMED Act, 2006 where applicable).
           </p>
           <p className={legalPClass}>
-            We do not provide legal, tax, or regulatory sign-off unless a
-            separate engagement explicitly covers that work. Clients remain
-            responsible for their own compliance programmes and product
-            obligations in their markets.
+            Applicability of state-level registrations such as the Karnataka
+            Shops and Commercial Establishments Act, 1961 (e-Karmika) depends on
+            premises, staffing, and current business operations and is verified
+            with professional advisers. CLYKUR does not hold or claim SOC 2, ISO
+            27001, HIPAA, or GDPR certification, and does not provide legal,
+            tax, or regulatory sign-off for client products.
           </p>
         </LegalSection>
 
         <hr className={legalDividerClass} />
 
-        <LegalSection id="gst" title="GST registration">
+        <LegalSection id="gst" title="GST registration (separate from Udyam)">
           <p className={legalPClass}>
             {LEGAL_ENTITY.gstin
-              ? `Our GSTIN is ${LEGAL_ENTITY.gstin}.`
-              : "We do not yet display a GSTIN on this site. When GST registration is active, we will update this page and invoices. Until then, contact us for the tax documentation that applies to your engagement."}
+              ? `GSTIN: ${LEGAL_ENTITY.gstin}.`
+              : `${LEGAL_ENTITY.gstStatus} Contact us before engaging for the tax documentation that applies to your transaction.`}
           </p>
           <p className={legalPClass}>
-            Domestic supplies in India may attract GST where applicable. Export
-            of services may be zero-rated or treated under applicable rules when
-            you provide the documentation we need for your jurisdiction.
+            Under Indian GST law (CGST/IGST Acts, 2017 and Notification No.
+            10/2017-Integrated Tax), Karnataka service suppliers generally have
+            an aggregate PAN-based turnover threshold of ₹20 lakh for mandatory
+            registration. Voluntary registration is required if exporting
+            services under a Letter of Undertaking (LUT, FORM GST RFD-11) as a
+            zero-rated supply under Section 16 of the IGST Act. Confirm current
+            GST status before issuing or requesting tax invoices.
           </p>
         </LegalSection>
 
         <hr className={legalDividerClass} />
 
-        <LegalSection id="udyam" title="MSME / Udyam">
+        <LegalSection id="udyam" title="MSME / Udyam registration">
           <p className={legalPClass}>
             Udyam registration number:{" "}
-            <strong className="text-foreground/78">
+            <strong className="text-foreground/[0.78]">
               {LEGAL_ENTITY.udyamRegistrationNumber}
-            </strong>
-            . Classification: {LEGAL_ENTITY.enterpriseType} enterprise.
+            </strong>{" "}
+            ({LEGAL_ENTITY.enterpriseType} enterprise,{" "}
+            {LEGAL_ENTITY.majorActivity}). Verify directly on the official
+            Government of India portal:{" "}
+            <a
+              href={LEGAL_ENTITY.udyamVerificationUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-medium text-brand underline underline-offset-2 hover:opacity-85"
+            >
+              udyamregistration.gov.in
+            </a>
+            .
           </p>
           <p className={legalPClass}>
-            Buyers and partners may verify registration through official
-            Government of India channels. We can provide a registration
-            certificate or letter on reasonable request for vendor onboarding.
+            For eligible Indian B2B contracts with registered Micro Enterprises,
+            Sections 15 and 16 of the MSMED Act, 2006 set a maximum 45-day
+            written payment cycle (15 days without a written agreement) and
+            statutory compound interest on delayed payments.
           </p>
         </LegalSection>
 
         <hr className={legalDividerClass} />
 
-        <LegalSection id="data" title="Data protection">
+        <LegalSection id="data" title="Data protection and cybersecurity">
           <p className={legalPClass}>
-            Our Privacy Policy describes how we collect and process personal
-            data, including under India&apos;s Digital Personal Data Protection
-            Act, 2023, where applicable. We use administrative, technical, and
-            organisational safeguards aligned to risk.
+            Our{" "}
+            <Link
+              href="/privacy-policy"
+              className="font-medium text-brand hover:underline"
+            >
+              Privacy Policy
+            </Link>{" "}
+            documents actual website data flows, processors, opt-in cookie
+            consent, India&apos;s DPDP Act, 2023 / DPDP Rules, 2025 phased
+            commencement timeline (Phase 3 effective 13 May 2027), transitional
+            SPDI Rules, 2011 / Section 43A IT Act status, and relevant
+            international frameworks (EEA GDPR, UK GDPR / Data (Use and Access)
+            Act 2025, US state privacy laws, and UAE PDPL status).
           </p>
           <p className={legalPClass}>
-            <strong className="text-foreground/78">
+            <strong className="text-foreground/[0.78]">
               Data Processing Agreement (DPA):
             </strong>{" "}
-            available upon request for clients who need processor terms,
-            sub-processor transparency, or cross-border transfer language. Email{" "}
+            available on request for clients requiring processor terms or
+            cross-border safeguards. Email{" "}
             <a
               href={LEGAL_MAILTO.dpa}
-              className="font-medium text-[#ff3b1f] hover:underline"
+              className="font-medium text-brand hover:underline"
             >
               {LEGAL_ENTITY.email}
             </a>{" "}
-            with the subject &quot;DPA request&quot; and your company name,
-            product, and regions involved.
+            with subject &quot;DPA request&quot;.
           </p>
           <p className={legalPClass}>
-            See also our{" "}
+            See{" "}
             <Link
               href="/security"
-              className="font-medium text-[#ff3b1f] hover:underline"
+              className="font-medium text-brand hover:underline"
             >
               Security
             </Link>{" "}
-            page for operational security practices.
+            for operational controls and CERT-In Directions (28 April 2022)
+            awareness notes.
           </p>
         </LegalSection>
 
         <hr className={legalDividerClass} />
 
-        <LegalSection id="confidentiality" title="Client confidentiality">
+        <LegalSection id="confidentiality" title="Confidentiality and NDAs">
           <p className={legalPClass}>
-            Confidentiality obligations in our Engagement Terms and general
-            Terms apply to non-public information shared during sales and
-            delivery. We limit access to personnel and subprocessors who need it
-            to perform the work.
-          </p>
-          <p className={legalPClass}>
-            Mutual NDAs are available on request for early-stage discussions:{" "}
+            Non-public information shared during discovery and delivery is
+            handled solely by the founder under contractual confidentiality
+            duties. Mutual NDAs are available on request:{" "}
             <a
               href={LEGAL_MAILTO.nda}
-              className="font-medium text-[#ff3b1f] hover:underline"
+              className="font-medium text-brand hover:underline"
             >
               request an NDA
             </a>
@@ -184,29 +212,22 @@ export default function CompliancePage() {
 
         <LegalSection id="contracting" title="Contracting process">
           <ul className={legalUlClass}>
+            <li>Written discovery scope, assumptions, and deliverables.</li>
             <li>
-              Discovery and scope alignment (written objectives and
-              assumptions).
+              Signed statement of work (including explicit Copyright Act, 1957
+              Section 19 assignment language for custom code upon cleared
+              payment).
             </li>
-            <li>
-              Statement of work or order form referencing Engagement Terms.
-            </li>
-            <li>
-              Optional master services agreement for larger or recurring
-              programmes.
-            </li>
-            <li>
-              Milestone acceptance, change control, and invoicing per the SOW.
-            </li>
-            <li>Handoff, documentation, and support terms as agreed.</li>
+            <li>Optional master services agreement for ongoing programmes.</li>
+            <li>Milestone acceptance, written change control, and handover.</li>
           </ul>
           <p className={legalPClass}>
-            For a service agreement template or MSA discussion:{" "}
+            Request a sample service agreement or vendor pack:{" "}
             <a
-              href={LEGAL_MAILTO.msa}
-              className="font-medium text-[#ff3b1f] hover:underline"
+              href={LEGAL_MAILTO.vendor}
+              className="font-medium text-brand hover:underline"
             >
-              contact us
+              {LEGAL_ENTITY.email}
             </a>
             .
           </p>
@@ -216,48 +237,13 @@ export default function CompliancePage() {
 
         <LegalSection id="international" title="International clients">
           <p className={legalPClass}>
-            We serve clients outside India with the same written scope and
-            delivery practices. Governing law is typically India, with courts in{" "}
-            {LEGAL_ENTITY.jurisdiction}, unless your signed SOW provides for
-            arbitration under the Arbitration and Conciliation Act, 1996.
-          </p>
-          <p className={legalPClass}>
-            You remain responsible for local consumer, privacy, sector, and tax
-            rules in your country. We support reasonable audit and security
-            questionnaires where proportionate to the engagement.
-          </p>
-        </LegalSection>
-
-        <hr className={legalDividerClass} />
-
-        <LegalSection id="contact" title="Compliance contact">
-          <p className={legalPClass}>
-            Email{" "}
-            <a
-              href={LEGAL_MAILTO.compliance}
-              className="font-medium text-[#ff3b1f] hover:underline"
-            >
-              {LEGAL_ENTITY.email}
-            </a>{" "}
-            or call{" "}
-            <a
-              href={`tel:${LEGAL_ENTITY.phoneTel}`}
-              className="font-medium text-[#ff3b1f] hover:underline"
-            >
-              {LEGAL_ENTITY.phoneDisplay}
-            </a>{" "}
-            for compliance, vendor onboarding, GST documentation, or DPA
-            requests.
-          </p>
-          <p className={legalPClass}>
-            Vendor onboarding pack:{" "}
-            <a
-              href={LEGAL_MAILTO.vendor}
-              className="font-medium text-[#ff3b1f] hover:underline"
-            >
-              request documents
-            </a>
-            .
+            CLYKUR serves clients outside India remotely from Bengaluru under
+            written SOWs. Governing law is typically India with exclusive court
+            jurisdiction in {LEGAL_ENTITY.jurisdiction}, unless the signed SOW
+            elects arbitration seated in {LEGAL_ENTITY.jurisdiction} under the
+            Arbitration and Conciliation Act, 1996. Clients remain responsible
+            for local consumer, tax, privacy, and sector compliance in their own
+            jurisdictions.
           </p>
         </LegalSection>
       </TrustPageView>

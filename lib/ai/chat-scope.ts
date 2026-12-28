@@ -1,11 +1,16 @@
 /** Clykur-only scope: block clearly off-site topics before the LLM runs. */
 
 const CLYKUR_SCOPE =
-  /\b(clykur|your (company|team|studio|service|website|site)|this (site|website|page))\b/i;
+  /\b(clykur|your (company|team|studio|service|services|website|site|business)|this (site|website|page))\b/i;
+
+/** Relevant engineering/service queries mentioning AI vendors or models should be answered. */
+const AI_MODEL_TOKENS =
+  /\b(chatgpt|openai|anthropic|gemini|claude|gpt-?\d|llama|copilot|bard|deepseek|large language model|llms?|rag)\b/i;
+
+const AI_SERVICE_INTENT =
+  /\b(build|building|integrat|develop|development|implement|use|using|work with|support|custom|chatbot|agent|automation|api|app|apps|product|software|solution|solutions|feature|features|workflow|workflows|assistant|can you|do you|offer)\b/i;
 
 const OFF_TOPIC_PATTERNS: RegExp[] = [
-  /\b(chatgpt|openai|gemini|claude|gpt-?\d|llama|copilot|bard|deepseek)\b/i,
-  /\b(large language model|llms?)\b/i,
   /\b(chief minister|\bcm\b of|prime minister|\bmp\b of|president of|election|politics|political party)\b/i,
   /\b(andhra|telangana|modi|trump|biden)\b/i,
   /\b(weather|forecast|temperature today)\b/i,
@@ -22,6 +27,12 @@ export function isOffTopicForClykur(message: string): boolean {
   if (!q) return false;
   if (CLYKUR_SCOPE.test(q)) return false;
 
+  // Allow questions about OpenAI, Claude, Gemini, ChatGPT, or LLMs when tied to building/services.
+  if (AI_MODEL_TOKENS.test(q)) {
+    if (AI_SERVICE_INTENT.test(q)) return false;
+    return true;
+  }
+
   if (OFF_TOPIC_PATTERNS.some((re) => re.test(q))) return true;
 
   if (GENERIC_WHO_WHAT.test(q) && !CLYKUR_SCOPE.test(q)) {
@@ -32,11 +43,7 @@ export function isOffTopicForClykur(message: string): boolean {
     ) {
       return true;
     }
-    if (
-      /\b(chatgpt|openai|google|microsoft|apple|amazon|meta|facebook|netflix)\b/i.test(
-        q,
-      )
-    ) {
+    if (/\b(google|microsoft|apple|amazon|meta|facebook|netflix)\b/i.test(q)) {
       return true;
     }
   }
@@ -52,7 +59,7 @@ export function shouldRefuseOutsideClykur(message: string): boolean {
 
 export const OFF_TOPIC_REPLY = `Sorry, I can only help with Clykur.
 
-**Explore Clykur**
+**Explore CLYKUR**
 • [Services](/services)
 • [Case studies](/case-studies)
 • [Process](/process)

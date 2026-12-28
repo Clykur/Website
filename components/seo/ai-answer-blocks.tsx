@@ -25,7 +25,7 @@ export function AiAnswerBlocks({ answers }: AiAnswerBlocksProps) {
             <h3 className="text-[15px] font-semibold leading-snug text-foreground md:text-base">
               {item.question}
             </h3>
-            <p className="mt-2 text-[15px] leading-relaxed text-foreground/62">
+            <p className="mt-2 text-[15px] leading-relaxed text-foreground/[0.62]">
               {item.answer}
             </p>
           </article>

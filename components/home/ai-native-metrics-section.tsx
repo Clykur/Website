@@ -1,8 +1,6 @@
 import { ScrollReveal } from "@/components/landing/scroll-reveal";
-import { homePremiumCardClassName } from "@/components/home/home-premium-card";
 import { HomeSectionHeader } from "@/components/home/home-section-header";
 import { AI_NATIVE_METRICS } from "@/lib/home-ai-native-content";
-import { cn } from "@/lib/utils";
 
 export function AiNativeMetricsSection() {
   return (
@@ -15,32 +13,50 @@ export function AiNativeMetricsSection() {
         aria-hidden
       />
 
-      <ScrollReveal className="clykur-story-shell relative z-10 max-w-6xl">
+      <ScrollReveal className="clykur-story-shell relative z-10">
         <HomeSectionHeader
-          eyebrow="Outcomes"
-          title="Built for speed and production quality"
+          eyebrow="Standards"
+          title="Engineering standards we hold"
           titleId="ai-metrics-heading"
-          description="No vanity metrics. These are the standards we hold every AI-assisted engagement to."
+          descriptionAlign="left"
+          description="Clear principles across custom software, web and mobile apps, SaaS platforms, and AI-assisted delivery."
         />
 
-        <ul
+        <div
           data-reveal-item
-          className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5"
+          className="overflow-hidden rounded-2xl border border-foreground/[0.08] bg-white shadow-[0_1px_0_rgba(255,255,255,1)_inset,0_24px_56px_-36px_rgba(10,10,10,0.09)]"
         >
-          {AI_NATIVE_METRICS.map((label) => (
-            <li
-              key={label}
-              className={cn(
-                homePremiumCardClassName,
-                "flex min-h-[5.5rem] items-center justify-center text-center",
-              )}
-            >
-              <p className="font-poppins text-[15px] font-medium leading-snug tracking-[-0.02em] text-foreground md:text-base">
-                {label}
+          <div className="flex items-center justify-between gap-4 border-b border-foreground/[0.07] bg-[#fafaf9] px-6 py-3.5 md:px-8">
+            <div className="flex items-center gap-3">
+              <span
+                className="h-[2px] w-10 rounded-full bg-gradient-to-r from-brand to-brand/25"
+                aria-hidden
+              />
+              <p className="font-mono text-[10px] font-medium uppercase tracking-[0.16em] text-foreground/[0.45]">
+                Core commitments
               </p>
-            </li>
-          ))}
-        </ul>
+            </div>
+            <p className="font-mono text-[10px] font-medium uppercase tracking-[0.16em] text-foreground/[0.35]">
+              {AI_NATIVE_METRICS.length.toString().padStart(2, "0")} standards
+            </p>
+          </div>
+
+          <ul className="grid grid-cols-1 gap-px bg-foreground/[0.07] sm:grid-cols-2 lg:grid-cols-3">
+            {AI_NATIVE_METRICS.map((label, index) => (
+              <li
+                key={label}
+                className="flex min-h-[5.5rem] items-center gap-4 bg-white px-6 py-7 transition-colors duration-200 hover:bg-[#fafaf9]/80 md:px-8 md:py-8"
+              >
+                <span className="shrink-0 font-mono text-[11px] font-semibold tabular-nums text-brand">
+                  {(index + 1).toString().padStart(2, "0")}
+                </span>
+                <p className="font-poppins text-[15px] font-medium leading-snug tracking-[-0.02em] text-foreground md:text-[15.5px]">
+                  {label}
+                </p>
+              </li>
+            ))}
+          </ul>
+        </div>
       </ScrollReveal>
     </section>
   );

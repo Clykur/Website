@@ -3,18 +3,16 @@
  * Optimized for: software product company, SaaS startup, engineering services.
  */
 export const SITE_URL = "https://www.clykur.com";
-export const SITE_NAME = "Clykur";
+export const SITE_NAME = "CLYKUR";
 export const DEFAULT_OG_IMAGE = `${SITE_URL}/og-image.png`;
 
 export const CONTACT_EMAIL = "info@clykur.com";
+export const CONTACT_PHONE_COUNTRY_CODE = "91";
 export const CONTACT_PHONE_WHATSAPP = "8179299096";
-
-/** Public trust metrics for marketing (update when numbers change). */
-export const COMPANY_TRUST_STATS = {
-  clientProjectsDelivered: 12,
-  industriesServed: 6,
-  yearsBuilding: 3,
-} as const;
+export const CONTACT_WHATSAPP_NUMBER = `${CONTACT_PHONE_COUNTRY_CODE}${CONTACT_PHONE_WHATSAPP}`;
+export const CONTACT_PHONE_E164 = `+${CONTACT_WHATSAPP_NUMBER}`;
+export const CONTACT_PHONE_DISPLAY = `+${CONTACT_PHONE_COUNTRY_CODE} ${CONTACT_PHONE_WHATSAPP}`;
+export const CONTACT_WHATSAPP_URL = `https://wa.me/${CONTACT_WHATSAPP_NUMBER}`;
 
 /** @deprecated Use CLYKUR_SOCIAL_LINKS from @/lib/social-links */
 export const SOCIAL_PROFILES = [
@@ -27,15 +25,16 @@ export const SOCIAL_PROFILES = [
 ] as const;
 
 export const DEFAULT_META = {
-  title: "Clykur - A Click Away",
+  title: "CLYKUR - A Click Away",
   description:
-    "Clykur is an AI-native product engineering company. We build production-ready software with AI-assisted delivery and experienced engineers who ensure quality, from SaaS products to custom engineering partnerships.",
+    "CLYKUR is a Bengaluru-based software product engineering company specializing in custom software development, web and mobile applications, SaaS platforms, UI/UX design, and practical AI solutions for India and international markets.",
   keywords: [
-    "AI-native product engineering",
-    "software engineering services",
-    "product engineering company",
+    "software product engineering",
+    "custom software development",
+    "web and mobile app development",
     "SaaS development",
-    "frontend development company",
     "MVP development",
+    "AI solutions and automation",
+    "UI/UX design",
   ].join(", "),
 };

@@ -19,6 +19,12 @@ type BuildLandingInput = {
   breadcrumbs: SeoLandingPage["breadcrumbs"];
   topic: string;
   audience: string;
+  /** Optional page-specific narrative sections; replaces generic boilerplate. */
+  overview?: string[];
+  problem?: string[];
+  technicalFocus?: string[];
+  processNotes?: string[];
+  whyFit?: string[];
   deliverables: string[];
   outcomes: string[];
   relatedLinks: SeoRelatedLink[];
@@ -35,68 +41,75 @@ function section(
   return { id, title, paragraphs };
 }
 
-/** Expands a landing page with long-form, crawlable copy (~1.2k to 1.8k words). */
 const DEFAULT_TECHNOLOGIES = [
   "React",
   "Next.js",
   "TypeScript",
   "Tailwind CSS",
-  "Node.js integrations",
-  "Vercel",
+  "Node.js",
+  "PostgreSQL",
 ];
 
+/** Builds a landing page using page-specific sections and minimal shared layout structure. */
 export function buildLandingPage(input: BuildLandingInput): SeoLandingPage {
-  const { topic, audience, deliverables, outcomes, technologies, ...rest } =
-    input;
-  const techList = (technologies ?? DEFAULT_TECHNOLOGIES).join(", ");
+  const {
+    topic,
+    audience,
+    overview,
+    problem,
+    technicalFocus,
+    processNotes,
+    whyFit,
+    deliverables,
+    outcomes,
+    technologies,
+    ...rest
+  } = input;
 
+  const techList = (technologies ?? DEFAULT_TECHNOLOGIES).join(", ");
   const deliverableList = deliverables
     .map((d) => d.trim())
     .filter(Boolean)
     .join(", ");
 
-  const outcomeList = outcomes.join(" ");
-
   const sections: SeoContentSection[] = [
-    section("overview", `What ${topic} includes`, [
-      `Clykur delivers ${topic.toLowerCase()} for teams that need production-grade software, not slide decks. We combine product thinking, modern engineering, and clear communication so you always know what is shipping and when.`,
-      `Our work spans discovery, implementation, quality assurance, and handoff. Whether you are validating an MVP or scaling an existing platform, we align scope, milestones, and success metrics before writing code.`,
-      `Clients choose Clykur when they want a partner who can own frontend complexity, integrate cleanly with existing backends, and leave a maintainable codebase your team can extend.`,
+    section(
+      "overview",
+      `Scope of ${topic}`,
+      overview && overview.length > 0
+        ? overview
+        : [
+            `CLYKUR delivers ${topic.toLowerCase()} in-house from Bengaluru for businesses across India and international markets.`,
+            `We focus on clear written scope, maintainable codebases, and predictable handoff rather than open-ended billing.`,
+          ],
+    ),
+    section("who-for", `Who this fits`, [
+      audience,
+      ...(problem && problem.length > 0 ? problem : []),
     ]),
-    section("who-for", `Who ${topic} is for`, [
-      `${audience} We routinely support founders, product leaders, and engineering managers who need additional capacity without sacrificing standards.`,
-      `If your roadmap includes customer-facing interfaces, design systems, or performance-sensitive experiences, this engagement model maps directly to those priorities.`,
-      `We are remote-first and work across time zones with structured async updates, recorded demos, and written decision logs so stakeholders stay aligned.`,
+    section("deliverables", "Deliverables", [
+      `Typical deliverables include: ${deliverableList}.`,
+      "Each deliverable is scoped against written acceptance criteria so you know what is included before implementation starts.",
     ]),
-    section("benefits", "Benefits of working with Clykur", [
-      `You get a partner who communicates in writing, demos frequently, and ties UI work to measurable outcomes, not vanity deliverables.`,
-      `We bring product instincts to service work: fewer dead-end features, clearer prioritization, and pragmatic tradeoffs backed by production experience.`,
-      `Teams report faster stakeholder alignment when specs, edge cases, and acceptance criteria are captured early, reducing expensive rework cycles.`,
+    section("technologies", "Technical approach", [
+      ...(technicalFocus && technicalFocus.length > 0
+        ? technicalFocus
+        : [
+            `Relevant stack options include ${techList}. We adapt to existing repositories, APIs, and design systems where appropriate.`,
+          ]),
+      "Semantic HTML, keyboard usability, focus states, and responsive breakpoints are built into components during implementation.",
     ]),
-    section("deliverables", "Deliverables you can expect", [
-      `Typical deliverables include: ${deliverableList}. Each item is tracked against acceptance criteria tied to your designs or product requirements.`,
-      `We document component usage, responsive behavior, and accessibility expectations. When a design system exists, we extend it; when it does not, we help establish pragmatic tokens and patterns.`,
-      `Security and performance are treated as features: we avoid unnecessary client-side exposure of sensitive data, optimize critical rendering paths, and measure before and after key changes.`,
+    section("process", "How work runs", [
+      ...(processNotes && processNotes.length > 0
+        ? processNotes
+        : [
+            "Every project follows our five-stage pipeline: consultation, design review, development, quality assurance, and delivery.",
+          ]),
+      "Each stage closes with an explicit checkpoint before the next stage begins. See /process for full checkpoint details.",
     ]),
-    section("technologies", "Technologies we use", [
-      `Our default stack includes ${techList}. We integrate with your APIs, auth providers, analytics, and design systems rather than forcing a greenfield approach.`,
-      `For performance-sensitive surfaces we profile critical paths, optimize images and fonts, and validate Core Web Vitals targets before launch.`,
-      `Accessibility is implemented with semantic HTML, keyboard support, visible focus states, and WCAG 2.2 AA-oriented patterns, not retrofitted overlays.`,
-    ]),
-    section("process", "How we execute", [
-      `Engagements follow a five-stage pipeline: consultation, design review, development, quality assurance, and delivery. Each stage ends with an explicit checkpoint so scope creep stays visible and manageable.`,
-      `During development we favor small, reviewable pull requests, visual comparison against approved sources, and automated checks where your repository supports them.`,
-      `At delivery you receive a structured handoff: environment notes, known limitations, and a sensible path for phase two enhancements or internal takeover.`,
-    ]),
-    section("outcomes", "Outcomes and proof points", [
-      outcomeList,
-      `Representative results from similar work include reduced processing time by 62% on a workflow-heavy portal, an estimated 40% faster UI delivery after a design-system migration, and sub-second collaborative updates on a live editing workspace.`,
-      `We honor NDAs on client identities while publishing representative narratives so you can evaluate how we think, not just what we claim.`,
-    ]),
-    section("why-clykur", "Why teams choose Clykur", [
-      `Clykur is an AI-native product engineering studio focused on client delivery. We combine AI-assisted workflows with experienced engineers who review every release for production quality.`,
-      `That focus means you benefit from patterns battle-tested on real engagements: observability habits, pragmatic abstractions, and UX details that reduce support load.`,
-      `When you are ready to move, we make it easy to start: a short discovery call, a written proposal, and a clear first milestone, usually a vertical slice you can demo to stakeholders.`,
+    section("outcomes", "What to expect", [
+      ...outcomes,
+      ...(whyFit && whyFit.length > 0 ? whyFit : []),
     ]),
   ];
 
@@ -113,22 +126,22 @@ export const PROCUREMENT_FAQ: SeoFaqItem[] = [
   {
     question: "Who owns the code and IP?",
     answer:
-      "By default, clients own deliverables created for their engagement as described in our engagement terms and statement of work. We retain rights only to pre-existing tools, libraries, and general know-how.",
+      "By default, clients own engagement deliverables as stated in the agreement and statement of work. CLYKUR retains rights only to pre-existing tools and general know-how.",
   },
   {
-    question: "How does Clykur quote and invoice?",
+    question: "How does CLYKUR quote projects?",
     answer:
-      "We quote after discovery using phased milestones. Invoices align to accepted deliverables; payment terms are stated in your agreement. Share a budget band on the contact form to speed routing.",
+      "We quote after discovery using phased milestones tied to agreed deliverables. Share your timeline and requirements on the contact form to start.",
   },
   {
-    question: "Do you work remote with US and EU teams?",
+    question: "Do you work with international clients?",
     answer:
-      "Yes. We are remote-first with overlap hours for standups and reviews. English is our primary delivery language.",
+      "Yes. Based in Bengaluru, India, we collaborate with businesses in India, the USA, UK, Europe, and the UAE in English with agreed overlap hours.",
   },
   {
-    question: "Typical MVP budget bands?",
+    question: "How are MVP budgets scoped?",
     answer:
-      "Focused MVP slices often start in the low five figures USD depending on surfaces, integrations, and design depth. We publish a detailed cost discussion on our blog and scope honestly in discovery.",
+      "Budgets are scoped after discovery based on workflows, platforms (web vs mobile), integrations, and design readiness. We propose phased milestones rather than fixed guesswork.",
   },
 ];
 
@@ -136,17 +149,17 @@ export const SHARED_SERVICE_FAQ: SeoFaqItem[] = [
   {
     question: "How long does a typical engagement take?",
     answer:
-      "Timelines depend on scope. After discovery we provide a written plan with milestones, most UI-heavy engagements range from a few weeks for a focused slice to several months for multi-surface products.",
+      "Timelines depend on scope. After discovery we provide a written plan with milestones so delivery stays predictable.",
   },
   {
-    question: "Which tools and formats do you support?",
+    question: "Which design formats do you accept?",
     answer:
-      "We work from Figma, Sketch, Adobe XD, or PDF. Engineering defaults to React, Next.js, TypeScript, and Tailwind while adapting to your stack when required.",
+      "We work from Figma, Sketch, Adobe XD, or PDF. Figma is preferred for handoff, and we adapt to your existing format.",
   },
   {
-    question: "Do you sign NDAs and work with existing teams?",
+    question: "Do you sign NDAs and work with existing codebases?",
     answer:
-      "Yes. We embed with in-house product and engineering teams, join your rituals, and hand off code that matches your conventions.",
+      "Yes. Mutual NDAs are available on request, and we can work inside your existing repository conventions and review process.",
   },
   ...PROCUREMENT_FAQ,
 ];
@@ -155,21 +168,21 @@ export const CORE_INTERNAL_LINKS: SeoRelatedLink[] = [
   {
     href: "/services/web-development",
     label: "Web development",
-    description: "Production interfaces and marketing sites.",
+    description: "Custom web applications and sites.",
   },
   {
     href: "/services/product-engineering",
     label: "Product engineering",
-    description: "End-to-end product delivery partnership.",
+    description: "End-to-end software delivery.",
   },
   {
     href: "/services/startup-mvp-development",
-    label: "Startup MVP development",
-    description: "Validate ideas with shippable software.",
+    label: "MVP development",
+    description: "Focused first releases for validation.",
   },
   {
-    href: "/contact",
-    label: "Contact Clykur",
-    description: "Start a project conversation.",
+    href: "/contact#inquiry-form",
+    label: "Start a project",
+    description: "Send a short project brief.",
   },
 ];

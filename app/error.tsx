@@ -1,5 +1,6 @@
 "use client";
 
+import * as Sentry from "@sentry/nextjs";
 import { useEffect } from "react";
 import Link from "next/link";
 
@@ -11,6 +12,7 @@ export default function Error({
   reset: () => void;
 }) {
   useEffect(() => {
+    Sentry.captureException(error);
     console.error(error);
   }, [error]);
 
@@ -29,13 +31,13 @@ export default function Error({
         <button
           type="button"
           onClick={() => reset()}
-          className="rounded-xl border border-foreground/15 bg-foreground/[0.03] px-5 py-2.5 text-[13px] font-medium text-foreground transition-colors hover:border-[#ff3b1f]/35 hover:text-[#ff3b1f]"
+          className="rounded-xl border border-foreground/15 bg-foreground/[0.03] px-5 py-2.5 text-[13px] font-medium text-foreground transition-colors hover:border-brand/35 hover:text-brand"
         >
           Try again
         </button>
         <Link
           href="/"
-          className="rounded-xl bg-[#ff3b1f] px-5 py-2.5 text-[13px] font-medium text-white transition-opacity hover:opacity-90"
+          className="rounded-xl bg-brand px-5 py-2.5 text-[13px] font-medium text-white transition-opacity hover:opacity-90"
         >
           Back to home
         </Link>

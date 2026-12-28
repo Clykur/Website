@@ -3,16 +3,16 @@ import { ArrowUpRight, Mail } from "lucide-react";
 import Image from "next/image";
 import { ScrollReveal } from "@/components/landing/scroll-reveal";
 import { primaryGradientCtaClassName } from "@/lib/cta-styles";
+import { CONTACT_EMAIL, CONTACT_WHATSAPP_URL } from "@/lib/site-config";
 import { cn } from "@/lib/utils";
 
 export function Contact() {
-  const whatsappNumber = "8179299096";
-  const whatsappMessage = `Hello Team Clykur,
+  const whatsappMessage = `Hello CLYKUR,
 I'm interested in engaging your services and would like to connect to discuss my project requirements. Looking forward to your response.`;
-  const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(whatsappMessage)}`;
-  const emailAddress = "info@clykur.com";
+  const whatsappUrl = `${CONTACT_WHATSAPP_URL}?text=${encodeURIComponent(whatsappMessage)}`;
+  const emailAddress = CONTACT_EMAIL;
   const emailSubject = "Inquiry About Your Services";
-  const emailBody = `Hello Team Clykur,
+  const emailBody = `Hello CLYKUR,
 
 I'm interested in engaging your services and would like to connect to discuss my project requirements. Looking forward to your response.
 
@@ -38,7 +38,7 @@ Best regards`;
           </h2>
           <p className="mx-auto mb-8 max-w-xl text-[15px] leading-relaxed text-foreground/55 md:text-lg md:leading-relaxed">
             Building a product or need an engineering partner? Start with a
-            short brief, we respond with a clear next step.
+            short brief; we respond with a clear next step.
           </p>
           <div className="mx-auto mb-8 flex max-w-md flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center">
             <Link
@@ -52,7 +52,7 @@ Best regards`;
             </Link>
             <Link
               href="/contact#inquiry-form"
-              className="inline-flex min-h-[44px] w-full items-center justify-center rounded-xl border border-foreground/15 px-6 text-[13px] font-semibold tracking-[-0.01em] text-foreground/75 transition-colors hover:border-[#ff3b1f]/35 hover:text-[#ff3b1f] sm:w-auto"
+              className="inline-flex min-h-[44px] w-full items-center justify-center rounded-xl border border-foreground/15 px-6 text-[13px] font-semibold tracking-[-0.01em] text-foreground/75 transition-colors hover:border-brand/35 hover:text-brand sm:w-auto"
             >
               Project brief form
             </Link>
@@ -81,7 +81,7 @@ Best regards`;
                     className="h-[22px] w-[22px] opacity-90"
                     unoptimized
                   />
-                  <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#ff3b1f]/90">
+                  <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-brand/90">
                     WhatsApp
                   </span>
                 </div>
@@ -89,7 +89,7 @@ Best regards`;
                   Quick response, instant communication
                 </p>
               </div>
-              <span className="inline-flex shrink-0 items-center gap-1.5 text-sm font-medium text-foreground/80 transition-colors group-hover:text-[#ff3b1f]">
+              <span className="inline-flex shrink-0 items-center gap-1.5 text-sm font-medium text-foreground/80 transition-colors group-hover:text-brand">
                 Send a message
                 <ArrowUpRight
                   className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
@@ -109,7 +109,7 @@ Best regards`;
                     strokeWidth={1.35}
                     aria-hidden
                   />
-                  <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#ff3b1f]/90">
+                  <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-brand/90">
                     Email
                   </span>
                 </div>
@@ -120,7 +120,7 @@ Best regards`;
                   {emailAddress}
                 </p>
               </div>
-              <span className="inline-flex shrink-0 items-center gap-1.5 text-sm font-medium text-foreground/80 transition-colors group-hover:text-[#ff3b1f]">
+              <span className="inline-flex shrink-0 items-center gap-1.5 text-sm font-medium text-foreground/80 transition-colors group-hover:text-brand">
                 Write us
                 <ArrowUpRight
                   className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"

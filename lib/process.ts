@@ -81,7 +81,7 @@ export const PROCESS_PRINCIPLES = [
   },
   {
     title: "Same pipeline",
-    body: "Client work and internal tooling follow the same five stages for predictable delivery.",
+    body: "Project work and internal builds follow the same five stages for predictable delivery.",
   },
 ] as const;
 
